@@ -8,6 +8,8 @@
 
 [채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [날짜별 오류 해결](#날짜별-오류-해결)
 
+**채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** 최신 연구에서 선택한 **V10 Epoch 1**은 별도 API로 검증한 후보이며 기본 게임에 배포하지 않았습니다. [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
+
 ## 수업 제출 자료
 
 채점 자료는 기본 브랜치 `main` 최상위의 **`LLMfinal/`**에 있습니다. 로그인 없이 열 수 있습니다.
@@ -15,7 +17,7 @@
 | 채점 항목 | 들어 있는 자료 |
 | --- | --- |
 | 코드 | [게임 웹·API](LLMfinal/package/Step19_게임_실행/game_runtime/) · [LoRA 학습](LLMfinal/training/RUN_TRAIN.py) · [모델 평가](LLMfinal/package/모델_평가/score_comparison.py) |
-| 데이터 | [가상 사건](LLMfinal/package/Step19_게임_실행/game_runtime/web/game-data.json) · [가상 재무제표](LLMfinal/package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 입력](LLMfinal/package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) · [V04 문답 48개](LLMfinal/training/TRAIN.json) · [학습 입력과 체크포인트](LLMfinal/training/) |
+| 데이터 | [가상 사건 64개](LLMfinal/package/Step19_게임_실행/game_runtime/shareholder_v5/case_catalog.json) · [가상 재무제표](LLMfinal/package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 입력](LLMfinal/package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) · [V04 문답 48개](LLMfinal/training/TRAIN.json) · [전체 데이터 목록과 사용 단계](LLMfinal/docs/data-inventory.md) |
 | 실행·재현 | [환경별 실행 절차](LLMfinal/docs/reproduce.md) · [파일 및 저장된 평가 검증 코드](LLMfinal/verify_submission.py) |
 | 발표자료 | [최종 PPT 22장](LLMfinal/presentation/final-presentation.pptx) · 첫 장 학번을 제외한 공개본 |
 | 최신 실험 | [B12 · V10 Epoch 1](LLMfinal/research/2026-12-14/B12/) · 학습 문답 252개, 체크포인트 5개, 평가 자료와 학교 GPU 검증 보고 |
@@ -52,7 +54,7 @@ python -X utf8 -B verify_submission.py
 
 | 실행 목적 | 필요 환경 | 확인할 수 있는 것 |
 | --- | --- | --- |
-| [CPU 게임·API 테스트](LLMfinal/docs/reproduce.md#2-cpu에서-게임과-api-재현) | Python 3.12, CPU용 PyTorch | 테스트용 멘토 응답으로 사건 진행·가상 거래·결과 집계 확인 |
+| [CPU 게임·API 테스트](LLMfinal/docs/reproduce.md#2-cpu에서-게임과-api-재현) | Python 3.12, CPU용 PyTorch | 실제 앱의 웹 파일·재무 API 확인, 테스트 답변으로 시연 3개 사건의 거래·결과 집계 확인 |
 | [실제 V07 게임 실행](LLMfinal/docs/reproduce.md#3-실제-v07-게임-실행) | Python 3.12, NVIDIA CUDA, 공개 모델 약 11 GB | 모델을 복원하고 실제 두 멘토 답변과 가상 거래 실행 |
 | [B12 저장 결과 확인](LLMfinal/research/2026-12-14/B12/#로컬에서-확인하기) | Python 3.11 이상 | 후속 실험의 공개 데이터·체크포인트·API 기록 확인 |
 
@@ -62,20 +64,25 @@ python -X utf8 -B verify_submission.py
 
 ```mermaid
 flowchart TB
-    input["01 · 가상 사건 확인 및 멘토 요청"]
-    context["02 · 재무 지표 정리 및 RAG 근거 검색"]
-    generate["03 · 가치 중심과 그림자 멘토가 각각 답변 생성"]
-    check["04 · 두 응답의 기술 검사"]
-    confirm["05 · 두 의견을 각각 확인한 뒤 A/B 선택"]
-    outcome["06 · 가상 거래 반영 및 결과 표시"]
+    input["게임 화면 · 사건 및 선택지 표시"]
+    api["FastAPI · 현재 사건과 질문 확인"]
+    context["기준일 재무·시장 맥락과 RAG 근거 준비"]
+    value["가치 중심 멘토 · V04 LIGHT LoRA"]
+    risk["그림자 멘토 · 기본 모델"]
+    check["두 응답의 기술 검사"]
+    confirm["사용자가 두 의견을 각각 확인하고 A/B 선택"]
+    engine["게임 엔진 · 선택 및 거래 가능 조건 검증"]
+    outcome["가상 계좌, 사건 결과와 선택 기록 갱신"]
     blocked["가상 거래 차단 및 재요청 안내"]
 
-    input --> context --> generate --> check
-    check -->|두 응답 통과| confirm --> outcome
+    input -->|의견 요청| api --> context
+    context --> value --> check
+    context --> risk --> check
+    check -->|두 응답 통과| confirm --> engine --> outcome
     check -->|생성 또는 검사 실패| blocked
 ```
 
-기술 검사는 답변이 정상적으로 생성됐는지, 잘리거나 반복되지는 않았는지 등을 확인합니다. **통과해도 금융 판단의 정확성이 검증된 것은 아닙니다.** 실패하면 거래를 차단하고, 사용자가 직접 다시 요청할 수 있습니다.
+두 화살표는 멘토별 입력을 뜻합니다. GPU 한 작업 안에서 두 답변을 **차례로** 생성하며, 그림자 멘토는 가치 중심 멘토의 답변을 입력으로 쓰지 않습니다. 기술 검사는 생성 완료와 잘림·반복 등을 확인합니다. **통과해도 금융 판단의 정확성이 검증된 것은 아닙니다.**
 
 ### 기술 선택
 

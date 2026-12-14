@@ -1,5 +1,7 @@
 # 실행 및 검증 안내
 
+처음 실행할 때는 **1. 제출 파일 확인 → 2. CPU 게임·API 확인 → 3. CUDA 실제 답변 생성** 순서로 진행합니다. 각 단계의 성공 범위는 다릅니다. 최신 연구 V10은 [B12 별도 검증](../research/2026-12-14/B12/)이며, 3단계 실행 명령은 V04를 불러옵니다.
+
 ## 1. 파일 및 저장된 평가 검증
 
 로그인 없이 접근 가능한 공개 제출용 사본입니다. Git과 Python 3.11 이상이 필요합니다. 게임 파일, 학습 문답 48개, 학습 입력 ZIP과 선행 체크포인트, 발표자료, 저장된 6문항 채점을 확인합니다. 외부 모델을 다운로드하거나 학습하지 않습니다.
@@ -24,6 +26,7 @@ $p = '.\.venv-cpu\Scripts\python.exe'
 & $p -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & $p -m pip install -r requirements-smoke.txt
 & $p -X utf8 -B prepare_runtime.py smoke
+& $p -X utf8 -B -m unittest -v test_public_game test_prepare_runtime
 ```
 
 Linux:
@@ -34,9 +37,14 @@ source .venv-cpu/bin/activate
 python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-smoke.txt
 python -X utf8 -B prepare_runtime.py smoke
+python -X utf8 -B -m unittest -v test_public_game test_prepare_runtime
 ```
 
 `Ran 16 tests`와 `OK`가 성공 기준입니다. 실제 게임 코드와 데이터로 API, 시연 3개 사건, 거래 처리와 결과 집계를 점검합니다. AI 답변만 테스트용으로 대체하며, GPU 추론이나 실제 답변 품질을 검증하는 테스트는 아닙니다.
+
+추가 명령은 **공개 앱 진입점 테스트 3개와 복원 도구 테스트 3개**를 실행합니다. 웹 파일과 재무 API를 실제 앱에서 요청하고, GPU 모델을 준비하지 않았을 때는 가짜 답변을 만들거나 거래하지 않는지 확인합니다. 이 추가 명령은 웹 브라우저에서 JavaScript를 실행하는 테스트가 아닙니다. Windows에서 `py -3.12`가 없다면 설치된 64비트 Python 3.12의 실행 파일을 지정하여 같은 방식으로 가상환경을 만드세요.
+
+[제출 데이터 목록](data-inventory.md) · [2026-12-15 새 환경 점검](reproduction-audit-20261215.md)
 
 ## 3. 실제 V07 게임 실행
 
@@ -52,7 +60,7 @@ python -X utf8 -B prepare_runtime.py preflight
 
 `preflight`는 NVIDIA CUDA와 NF4 연산을 작은 텐서로 확인합니다. 통과하지 못하면 GPU·드라이버·설치한 PyTorch 빌드를 먼저 확인하세요. 이 명령은 모델을 받거나 실행하지 않습니다.
 
-2. 저장소 밖에 실행용 폴더를 정하고, `LLMfinal`에서 실행합니다. 아래 `../..`는 저장소와 같은 상위 폴더를 뜻합니다. 공개 모델 파일에 약 11 GB가 필요하므로 가상환경을 포함해 충분한 공간을 확보하세요.
+2. 저장소 밖에 새 실행용 폴더를 정하고, `LLMfinal`에서 실행합니다. 아래 `../..`는 저장소와 같은 상위 폴더를 뜻합니다. 다른 제출 버전의 `v07-game` 실행 복사본이 있는 폴더를 재사용하지 마세요. 공개 모델 파일에 약 11 GB가 필요하므로 가상환경을 포함해 충분한 공간을 확보하세요.
 
 ```powershell
 python -X utf8 -B prepare_runtime.py restore --workspace ../../llmfinal-runtime --download-public
