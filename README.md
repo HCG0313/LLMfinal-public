@@ -6,7 +6,7 @@
 
 **홍찬기 · LLM 기말 프로젝트** | 학습 데이터 구성, 멘토 추가학습과 비교 평가, 게임 API 연동 및 실행 검증을 담당했습니다.
 
-[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [V10 후속 실험](LLMfinal/research/2026-12-14/B12/)
+[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [날짜별 오류 해결](#날짜별-오류-해결)
 
 ## 수업 제출 자료
 
@@ -23,6 +23,20 @@
 <a href="LLMfinal/presentation/final-presentation.pptx"><img src="LLMfinal/presentation/presentation-cover.png" width="560" alt="최종 발표 표지: 투자 판단 비교를 위한 LLM 기반 멘토링 시스템"></a>
 
 *표지를 누르면 전체 발표자료로 이동합니다.*
+
+## 날짜별 오류 해결
+
+개발 중 실제로 겪은 오류와 대응을 [GitHub Issues](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue)에 등록했습니다. 각 이슈에는 **작업일(KST), 오류와 영향, 해결 방법, 검증 결과, 남은 작업**을 남겼습니다.
+
+| 작업일 | 대표 이슈 | 해결 및 검증 |
+| --- | --- | --- |
+| 2026-12-10 | [#3 Python 구문 오류](https://github.com/HCG0313/LLMfinal-public/issues/3) | 중첩 f-string을 수정하고 Python 3.9 파싱을 확인했습니다. |
+| 2026-12-10 | [#6 평가 결과 덮어쓰기](https://github.com/HCG0313/LLMfinal-public/issues/6) | 기존 출력 폴더를 거부하고, 원본 응답을 보존한 채 점수를 재계산했습니다. |
+| 2026-12-13 | [#10 Windows 모델 복원 오류](https://github.com/HCG0313/LLMfinal-public/issues/10) | 파일 배치 방식을 고치고 복원 테스트 3개와 CPU 게임·API 테스트 16개를 통과했습니다. |
+| 2026-12-14 | [#11 V10 금융 계산 오류](https://github.com/HCG0313/LLMfinal-public/issues/11) | 판단 라벨은 개선됐지만 모델 자체 수치 일치는 2/7이어서 이슈를 열어 두었습니다. |
+| 2026-12-15 | [#12 제출 링크 접근 문제](https://github.com/HCG0313/LLMfinal-public/issues/12) | 공개 제출 사본을 마련하고 로그인 없이 채점 폴더와 PPT를 열 수 있음을 확인했습니다. |
+
+[날짜순 이슈 목록 12건](LLMfinal/docs/development-log.md) · [해결 8건](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue+is%3Aclosed) · [추가 검증 4건](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue+is%3Aopen)
 
 ## 실행 및 재현
 
@@ -75,6 +89,6 @@ flowchart TD
 
 **기본 게임은 V07·V04 LIGHT입니다.** V10 Epoch 1은 실제 추가학습과 격리 GPU 실험까지 진행한 후속 후보이며, 기본 게임에는 적용하지 않았습니다.
 
-## 개발 기록
+## 검증 근거 및 출처
 
-[날짜별 문제 해결 기록](LLMfinal/docs/development-log.md) · [실행·재현 검증 기록](LLMfinal/docs/reproduction-audit-20261213.md) · [외부 모델과 자료 출처](LLMfinal/docs/THIRD_PARTY_NOTICES.txt)
+[실행·재현 검증 기록](LLMfinal/docs/reproduction-audit-20261213.md) · [외부 모델과 자료 출처](LLMfinal/docs/THIRD_PARTY_NOTICES.txt)

@@ -1,6 +1,25 @@
 # 날짜별 개발 기록
 
-작업일 기준 KST. 원본 저장소의 비공개 이슈는 이 사본에 옮기지 않았습니다. 공개 가능한 문제·조치·검증 결과를 정리하고 연구 결과와 제출 실행본을 구분했습니다.
+아래 날짜는 GitHub 등록일이 아닌 **실제 작업일(KST)**입니다. 비공개 이력을 그대로 복사하지 않고, 공개 가능한 오류·해결 방법·검증 결과를 이슈별로 다시 작성했습니다. 모델의 성능이나 연구 후보를 아직 검증 중이면 이슈를 열어 두었습니다.
+
+## 날짜별 GitHub 이슈
+
+| 작업일 | 분류 | 이슈 | 상태 |
+| --- | --- | --- | --- |
+| 2026-12-04 | 데이터·집계 | [#1 원천 파일 중복으로 수집량과 학습량이 혼동됨](https://github.com/HCG0313/LLMfinal-public/issues/1) | 해결 |
+| 2026-12-09 | 모델·평가 | [#2 V04 추가학습이 답변 품질을 개선했는지 검증하기 어려움](https://github.com/HCG0313/LLMfinal-public/issues/2) | 열림 |
+| 2026-12-10 | 실행·호환성 | [#3 Python 3.9에서 중첩 f-string 구문 오류](https://github.com/HCG0313/LLMfinal-public/issues/3) | 해결 |
+| 2026-12-10 | 패키지·무결성 | [#4 실행 ZIP의 매니페스트 누락과 일부 파일 미기재](https://github.com/HCG0313/LLMfinal-public/issues/4) | 해결 |
+| 2026-12-10 | 테스트·UI | [#5 생성 검사 UI 테스트가 이전 패널 동작을 기대해 실패](https://github.com/HCG0313/LLMfinal-public/issues/5) | 해결 |
+| 2026-12-10 | 평가·결과 보존 | [#6 새 평가가 보관된 응답 파일을 덮어쓸 수 있음](https://github.com/HCG0313/LLMfinal-public/issues/6) | 해결 |
+| 2026-12-10 | 제3자 고지 | [#7 웹 아이콘 라이선스 고지 파일 누락](https://github.com/HCG0313/LLMfinal-public/issues/7) | 해결 |
+| 2026-12-11 | RAG·출처 검토 | [#8 검토 전 금융 근거가 게임의 확정 근거로 섞일 수 있음](https://github.com/HCG0313/LLMfinal-public/issues/8) | 열림 |
+| 2026-12-12 | LLM·응답 형식 | [#9 긴 입력으로 멘토 응답 JSON과 필수 구조가 자주 깨짐](https://github.com/HCG0313/LLMfinal-public/issues/9) | 열림 |
+| 2026-12-13 | 실행·Windows 복원 | [#10 Windows에서 검증된 모델 파일을 배치하지 못함](https://github.com/HCG0313/LLMfinal-public/issues/10) | 해결 |
+| 2026-12-14 | 모델·금융 정확도 | [#11 V10의 판단 라벨은 개선됐지만 금융 계산 오류가 남음](https://github.com/HCG0313/LLMfinal-public/issues/11) | 열림 |
+| 2026-12-15 | 제출·접근 권한 | [#12 제출 링크를 로그인 없이 열 수 없음](https://github.com/HCG0313/LLMfinal-public/issues/12) | 해결 |
+
+## 개발 경과
 
 | 작업일 | 분류 | 문제와 조치 | 검증 또는 남은 작업 |
 | --- | --- | --- | --- |
