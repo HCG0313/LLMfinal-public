@@ -1,0 +1,23 @@
+{
+  "step": "B8-3-1",
+  "original_training_rows": 48,
+  "corrective_candidate_rows": 27,
+  "combined_candidate_count": 75,
+  "error_types": 9,
+  "protected_evaluation_rows": 90,
+  "exact_evaluation_overlap": 0,
+  "exact_original_overlap": 0,
+  "tests": 216,
+  "passed": 216,
+  "failed": 0,
+  "lexical_similarity_audit_pairs": 3726,
+  "semantic_leakage_review_complete": false,
+  "human_review_complete": false,
+  "offline_dataset_byte_match_verified": false,
+  "new_candidates_authored_on_school_server": true,
+  "training_executed": false,
+  "training_approved": false,
+  "model_weights_modified": false,
+  "production_approved": false,
+  "next_step": "B8-3-2"
+}

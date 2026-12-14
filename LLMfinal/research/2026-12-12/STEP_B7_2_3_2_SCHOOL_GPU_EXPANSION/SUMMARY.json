@@ -1,0 +1,103 @@
+{
+  "previous_bge_top10": {
+    "hit_at_1": {
+      "hits": 68,
+      "total": 120,
+      "percent": 56.67
+    },
+    "hit_at_3": {
+      "hits": 82,
+      "total": 120,
+      "percent": 68.33
+    },
+    "hit_at_5": {
+      "hits": 87,
+      "total": 120,
+      "percent": 72.5
+    },
+    "hit_at_10": {
+      "hits": 89,
+      "total": 120,
+      "percent": 74.17
+    },
+    "mrr_at_10": 0.629306
+  },
+  "actual_bge_top10": {
+    "hit_at_1": {
+      "hits": 68,
+      "total": 120,
+      "percent": 56.67
+    },
+    "hit_at_3": {
+      "hits": 82,
+      "total": 120,
+      "percent": 68.33
+    },
+    "hit_at_5": {
+      "hits": 87,
+      "total": 120,
+      "percent": 72.5
+    },
+    "hit_at_10": {
+      "hits": 89,
+      "total": 120,
+      "percent": 74.17
+    },
+    "mrr_at_10": 0.629306
+  },
+  "actual_bge_top20": {
+    "hit_at_1": {
+      "hits": 73,
+      "total": 120,
+      "percent": 60.83
+    },
+    "hit_at_3": {
+      "hits": 88,
+      "total": 120,
+      "percent": 73.33
+    },
+    "hit_at_5": {
+      "hits": 93,
+      "total": 120,
+      "percent": 77.5
+    },
+    "hit_at_10": {
+      "hits": 100,
+      "total": 120,
+      "percent": 83.33
+    },
+    "mrr_at_10": 0.681432
+  },
+  "actual_bge_top30": {
+    "hit_at_1": {
+      "hits": 74,
+      "total": 120,
+      "percent": 61.67
+    },
+    "hit_at_3": {
+      "hits": 90,
+      "total": 120,
+      "percent": 75.0
+    },
+    "hit_at_5": {
+      "hits": 97,
+      "total": 120,
+      "percent": 80.83
+    },
+    "hit_at_10": {
+      "hits": 104,
+      "total": 120,
+      "percent": 86.67
+    },
+    "mrr_at_10": 0.697543
+  },
+  "total_cases": 130,
+  "blocked_preserved": 4,
+  "actual_bge_cases": 126,
+  "actual_bge_pairs": 3780,
+  "elapsed_seconds": 51.77,
+  "peak_gpu_memory_mib": 2293.42,
+  "independent_evaluation": false,
+  "production_approved": false,
+  "model_weights_modified": false
+}

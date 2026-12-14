@@ -1,0 +1,104 @@
+{
+  "step": "B9-4-3",
+  "evaluation_cases": 10,
+  "attempted_generations": 20,
+  "completed_generations": 20,
+  "actual_llm_inference": true,
+  "actual_adapter_routing_verified": true,
+  "previous": {
+    "attempted": 20,
+    "completed": 20,
+    "json_valid": 15,
+    "structural_match": 5,
+    "eos_reached": 15,
+    "token_limit_reached": 5,
+    "average_input_tokens": 4078.5,
+    "average_output_tokens": 688.0,
+    "average_seconds": 22.833
+  },
+  "upgraded": {
+    "attempted": 20,
+    "completed": 20,
+    "json_valid": 20,
+    "structural_match": 7,
+    "eos_reached": 20,
+    "token_limit_reached": 0,
+    "average_input_tokens": 953.2,
+    "average_output_tokens": 178.8,
+    "average_seconds": 4.338
+  },
+  "per_role_comparison": {
+    "buffett": {
+      "before": {
+        "attempted": 10,
+        "completed": 10,
+        "json_valid": 5,
+        "structural_match": 1,
+        "eos_reached": 5,
+        "token_limit_reached": 5,
+        "average_input_tokens": 4080.0,
+        "average_output_tokens": 821.8,
+        "average_seconds": 27.621
+      },
+      "after": {
+        "attempted": 10,
+        "completed": 10,
+        "json_valid": 10,
+        "structural_match": 5,
+        "eos_reached": 10,
+        "token_limit_reached": 0,
+        "average_input_tokens": 955.7,
+        "average_output_tokens": 143.7,
+        "average_seconds": 3.976
+      }
+    },
+    "shadow": {
+      "before": {
+        "attempted": 10,
+        "completed": 10,
+        "json_valid": 10,
+        "structural_match": 4,
+        "eos_reached": 10,
+        "token_limit_reached": 0,
+        "average_input_tokens": 4077.0,
+        "average_output_tokens": 554.2,
+        "average_seconds": 18.044
+      },
+      "after": {
+        "attempted": 10,
+        "completed": 10,
+        "json_valid": 10,
+        "structural_match": 2,
+        "eos_reached": 10,
+        "token_limit_reached": 0,
+        "average_input_tokens": 950.7,
+        "average_output_tokens": 213.9,
+        "average_seconds": 4.7
+      }
+    }
+  },
+  "previous_valid_pairs": 1,
+  "upgraded_valid_pairs": 2,
+  "previous_structural_rate": 0.25,
+  "upgraded_structural_rate": 0.35,
+  "average_input_token_reduction_percent": 76.63,
+  "compact_prompt_implemented": true,
+  "model_generated_hashes_required": false,
+  "metadata_managed_by_application": true,
+  "model_evidence_selection_verified": false,
+  "repetition_penalty": 1.05,
+  "greedy_generation_requested": true,
+  "output_contract_changed": true,
+  "previous_generation_defaults_differed": true,
+  "comparison_is_pure_model_accuracy_test": false,
+  "new_model_integrity_passed": true,
+  "previous_run_final_integrity_unresolved": true,
+  "model_weights_modified": false,
+  "additional_training_executed": false,
+  "semantic_verified": false,
+  "independent_human_review_completed": false,
+  "game_runtime_modified": false,
+  "production_approved": false,
+  "mentor_delivery_allowed": false,
+  "next_step": "B9-5_COMPACT_SYSTEM_INTEGRATION"
+}

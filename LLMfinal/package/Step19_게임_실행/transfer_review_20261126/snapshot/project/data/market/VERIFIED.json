@@ -1,0 +1,15 @@
+{
+  "verified_at_kst": "2026-11-20T09:17:44+09:00",
+  "trading_rows": 88,
+  "instruments": 13,
+  "observation_cells": 5720,
+  "first_observation": "2021-12-10",
+  "game_start": "2022-01-03",
+  "game_end": "2022-04-18",
+  "no_missing_values": true,
+  "news_items": 9,
+  "prices_sha256": "e3f02ac0f4204c7bd6d156ce49113792c0868462c9cc9c5f704a9995dc3b351c",
+  "news_sha256": "68fde5f1932937cf568bd76cc42662564bf66f6402be5668dbf5e038c8bf4861",
+  "raw_source_hashes_checked": true,
+  "new_training": false
+}

@@ -1,0 +1,25 @@
+{
+  "source": "LLM_Project/transfer_review_20261126/snapshot/project/artifacts/20261126_181411_188855_qlora_training/approved_train.jsonl",
+  "source_sha256": "681e1c2af60c4d396338f03f92f6d82f51cb095cc6c09b36c2c67f11774904f2",
+  "source_rows": 252,
+  "selected_ids": [
+    "C103-e1-r1",
+    "E103-e1-r0",
+    "E104-e1-r0",
+    "KEEP-RW1-BF23-D",
+    "M104-e0-r1",
+    "RW1-BF07-A",
+    "RW1-BF10-A",
+    "RW1-BF10-B",
+    "RW1-BF16-B",
+    "RW1-BF18-B",
+    "RW1-BF19-A",
+    "RW1-BF27-B",
+    "RW1-BF30-D",
+    "RW1-BF31-A",
+    "RW1-BF33-D",
+    "RW1-BF34-A"
+  ],
+  "matched": 16,
+  "text_comparison_performed": false
+}

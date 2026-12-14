@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "historical_train": 664,
+    "historical_eval": 64,
+    "current_eval": 90,
+    "candidate": 27
+  },
+  "groups": {
+    "SFT18": 18,
+    "Finance50": 50,
+    "Finance50_dev": 16,
+    "Judgment50": 50,
+    "Judgment50_dev": 16,
+    "SFT18_eval": 12,
+    "Holdout20": 20,
+    "Pilot48": 48,
+    "V04_48": 48,
+    "B81": 72,
+    "B822": 18,
+    "B833": 27,
+    "Step18_2": 198,
+    "Step18_3": 78,
+    "Step18_4": 42,
+    "Step18_5": 60,
+    "Step18_6": 72
+  },
+  "train_unique_questions": 523,
+  "train_unique_pairs": 526,
+  "train_eval_exact_overlap": 0,
+  "comparisons": 22086,
+  "exact_candidate_matches": 0,
+  "max_train_cosine": 0.2168162520306472,
+  "max_eval_cosine": 0.2452695892536209,
+  "approved": 0,
+  "limitations": [
+    "V4 replay 16 IDs verified but token-only source not decoded; earlier adapter ancestry and other historical runs not exhaustive",
+    "Step18 input packages checked, not independent proof of completed optimizer runs",
+    "Mixed question views; exact comparison is view-dependent, character TF-IDF is not semantic clearance",
+    "No tokenizer execution or training"
+  ]
+}

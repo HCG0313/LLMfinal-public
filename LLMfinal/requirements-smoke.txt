@@ -1,0 +1,5 @@
+fastapi==0.115.14
+httpx==0.28.1
+transformers==4.53.3
+peft==0.16.0
+accelerate==1.8.1

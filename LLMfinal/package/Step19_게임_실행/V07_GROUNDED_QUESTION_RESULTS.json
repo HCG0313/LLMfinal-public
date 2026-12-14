@@ -1,0 +1,288 @@
+[
+  {
+    "question": "이 기업에 투자 가치가 있냐?",
+    "status": "ready",
+    "error": null,
+    "elapsed_seconds": 31.94,
+    "case_id": "SH17",
+    "model": {
+      "status": "ready",
+      "model": "로컬 GPU · Qwen3-4B · 가치 중심 LoRA / 그림자 기본 모델",
+      "active_role_models": {
+        "buffett": "buffett_v5_step19_7_v04_light",
+        "shadow": "base"
+      },
+      "experimental": true,
+      "mode": "integrated_investment",
+      "detail": "준비 완료 · Hybrid RAG 연결"
+    },
+    "actual_llm_generations": 2,
+    "rag_question_topic_matched": false,
+    "mentors": {
+      "buffett": {
+        "raw_answer": "두 분기 연중 영업이익이 증가했지만 가격도 함께 오른 것으로 보입니다.\n내재가치와 가격 차이를 확인하면 투자 결정을 바꿀 수 있습니다.",
+        "generation": {
+          "brief_answer": true,
+          "stopped_at_brief_boundary": true,
+          "input_tokens": 480,
+          "generated_tokens": 48,
+          "elapsed_seconds": 13.329587399959564,
+          "generation_limit_reached": false,
+          "stopped_by_eos": false,
+          "actual_local_llm_generation": true,
+          "adapters_disabled_during_generation": false,
+          "adapter_multiplier": 1.0,
+          "prompt_sha256": "b585f1311d31b4332b29fb2424218079512c2d64705b01134aea6c7ca76bf3ed",
+          "debate_choice_assigned_by_game": null,
+          "opposing_prefix_constrained": false,
+          "provided_reference_id_constrained": null,
+          "uses_evidence_cards": null,
+          "natural_choices": false,
+          "max_new_tokens": 128,
+          "independent_generation": true,
+          "repeat12_fraction": 0.0,
+          "repetition_penalty": 1.12,
+          "no_repeat_ngram_size": 5
+        },
+        "validation": {
+          "technical_checks_passed": true,
+          "issues": [],
+          "generation_quality": {
+            "issues": [],
+            "generated_token_repeat12_fraction": 0.0,
+            "normalized_char_repeat24_fraction": 0.0,
+            "instruction_match_count": 0,
+            "instruction_match_sha256": [],
+            "thresholds": {
+              "token_repeat12": 0.3,
+              "char_repeat24": 0.3
+            },
+            "heuristic_only": true,
+            "semantic_correctness_verified": false
+          },
+          "semantic_correctness_verified": false
+        },
+        "question_grounding": {
+          "calculator": {
+            "label": "단순 FCF",
+            "value": "63.00",
+            "unit": "백만 가상 달러",
+            "source": "K10",
+            "year": 2020,
+            "key": "fcf"
+          },
+          "rag": {
+            "id": "D04",
+            "title": "내재가치 대비 가격과 투자 판단",
+            "body": "좋은 기업이라도 보수적으로 추정한 내재가치보다 비싸면 매수 근거가 약해집니다. 성장 기대는 가치 추정에 반영하되 같은 성장성을 중복 계산하지 않습니다. 가격과 가치의 비교 범위가 같고 추정이 합리적이라는 전제에서 고평가라면 매수를 서두르지 않고 가정을 재검토합니다.",
+            "source_year": null
+          },
+          "calculator_matches": [],
+          "rag_cited": false,
+          "overlaps_other_mentor": false
+        }
+      },
+      "shadow": {
+        "raw_answer": "투자 가치가 있는지 여부는 아직 확정되지 않았습니다.  \n[R] 내재가치가 산출되지 않아 현재 가격이 낮거나 높은지 판단할 수 없습니다.",
+        "generation": {
+          "brief_answer": true,
+          "stopped_at_brief_boundary": true,
+          "input_tokens": 485,
+          "generated_tokens": 47,
+          "elapsed_seconds": 11.68845760077238,
+          "generation_limit_reached": false,
+          "stopped_by_eos": false,
+          "actual_local_llm_generation": true,
+          "adapters_disabled_during_generation": true,
+          "adapter_multiplier": 0.0,
+          "prompt_sha256": "bcce86a752af078df1be1fa87ad9fee7cbd517f28844b4b5856defbca830af87",
+          "debate_choice_assigned_by_game": null,
+          "opposing_prefix_constrained": false,
+          "provided_reference_id_constrained": null,
+          "uses_evidence_cards": null,
+          "natural_choices": false,
+          "max_new_tokens": 128,
+          "independent_generation": true,
+          "repeat12_fraction": 0.0,
+          "repetition_penalty": 1.12,
+          "no_repeat_ngram_size": 5
+        },
+        "validation": {
+          "technical_checks_passed": true,
+          "issues": [],
+          "generation_quality": {
+            "issues": [],
+            "generated_token_repeat12_fraction": 0.0,
+            "normalized_char_repeat24_fraction": 0.0,
+            "instruction_match_count": 0,
+            "instruction_match_sha256": [],
+            "thresholds": {
+              "token_repeat12": 0.3,
+              "char_repeat24": 0.3
+            },
+            "heuristic_only": true,
+            "semantic_correctness_verified": false
+          },
+          "semantic_correctness_verified": false
+        },
+        "question_grounding": {
+          "calculator": {
+            "label": "이자보상배율",
+            "value": "17.08",
+            "unit": "배",
+            "source": "K34",
+            "year": 2020,
+            "key": "interest_coverage"
+          },
+          "rag": {
+            "id": "D04",
+            "title": "내재가치 대비 가격과 투자 판단",
+            "body": "좋은 기업이라도 보수적으로 추정한 내재가치보다 비싸면 매수 근거가 약해집니다. 성장 기대는 가치 추정에 반영하되 같은 성장성을 중복 계산하지 않습니다. 가격과 가치의 비교 범위가 같고 추정이 합리적이라는 전제에서 고평가라면 매수를 서두르지 않고 가정을 재검토합니다.",
+            "source_year": null
+          },
+          "calculator_matches": [],
+          "rag_cited": true,
+          "overlaps_other_mentor": false
+        }
+      }
+    }
+  },
+  {
+    "question": "잉여현금흐름은 얼마고 그 수치는 어떻게 해석해?",
+    "status": "ready",
+    "error": null,
+    "elapsed_seconds": 19.44,
+    "case_id": "SH17",
+    "model": {
+      "status": "ready",
+      "model": "로컬 GPU · Qwen3-4B · 가치 중심 LoRA / 그림자 기본 모델",
+      "active_role_models": {
+        "buffett": "buffett_v5_step19_7_v04_light",
+        "shadow": "base"
+      },
+      "experimental": true,
+      "mode": "integrated_investment",
+      "detail": "준비 완료 · Hybrid RAG 연결"
+    },
+    "actual_llm_generations": 2,
+    "rag_question_topic_matched": true,
+    "mentors": {
+      "buffett": {
+        "raw_answer": "잉여현금을 얻었더라도 미래 투자의 가치는 확인할 수 없습니다.\n잔액만으로 사업 성장을 판단하면 과오정량입니다.",
+        "generation": {
+          "brief_answer": true,
+          "stopped_at_brief_boundary": true,
+          "input_tokens": 161,
+          "generated_tokens": 37,
+          "elapsed_seconds": 7.665404601022601,
+          "generation_limit_reached": false,
+          "stopped_by_eos": false,
+          "actual_local_llm_generation": true,
+          "adapters_disabled_during_generation": false,
+          "adapter_multiplier": 1.0,
+          "prompt_sha256": "cbaa2edb6a4a870c324817d84c68bc22856e8b6bd1ea99fc97d6c75a21f19861",
+          "debate_choice_assigned_by_game": null,
+          "opposing_prefix_constrained": false,
+          "provided_reference_id_constrained": null,
+          "uses_evidence_cards": null,
+          "natural_choices": false,
+          "max_new_tokens": 128,
+          "independent_generation": true,
+          "repeat12_fraction": 0.0,
+          "repetition_penalty": 1.12,
+          "no_repeat_ngram_size": 5
+        },
+        "validation": {
+          "technical_checks_passed": true,
+          "issues": [],
+          "generation_quality": {
+            "issues": [],
+            "generated_token_repeat12_fraction": 0.0,
+            "normalized_char_repeat24_fraction": 0.0,
+            "instruction_match_count": 0,
+            "instruction_match_sha256": [],
+            "thresholds": {
+              "token_repeat12": 0.3,
+              "char_repeat24": 0.3
+            },
+            "heuristic_only": true,
+            "semantic_correctness_verified": false
+          },
+          "semantic_correctness_verified": false
+        },
+        "question_grounding": {
+          "calculator": {
+            "label": "단순 FCF",
+            "value": "63.00",
+            "unit": "백만 가상 달러",
+            "source": "K10",
+            "year": 2020,
+            "key": "fcf"
+          },
+          "rag": null,
+          "calculator_matches": [],
+          "rag_cited": false,
+          "overlaps_other_mentor": false
+        }
+      },
+      "shadow": {
+        "raw_answer": "잉여현금흘름은 기업의 운영 활동에서 발생한 현금을 설비투자 이후 남는 부분을 나타냅니다. 그러나 이 지표만을 보면 기업의 재무 상태나 미래 전망을 완전히 파악할 수 없습니다.",
+        "generation": {
+          "brief_answer": true,
+          "stopped_at_brief_boundary": true,
+          "input_tokens": 163,
+          "generated_tokens": 60,
+          "elapsed_seconds": 9.442273600026965,
+          "generation_limit_reached": false,
+          "stopped_by_eos": false,
+          "actual_local_llm_generation": true,
+          "adapters_disabled_during_generation": true,
+          "adapter_multiplier": 0.0,
+          "prompt_sha256": "3983a331de6568a76f6f90199a0898dfc58c812a70cb48b0be5c514719758503",
+          "debate_choice_assigned_by_game": null,
+          "opposing_prefix_constrained": false,
+          "provided_reference_id_constrained": null,
+          "uses_evidence_cards": null,
+          "natural_choices": false,
+          "max_new_tokens": 128,
+          "independent_generation": true,
+          "repeat12_fraction": 0.0,
+          "repetition_penalty": 1.12,
+          "no_repeat_ngram_size": 5
+        },
+        "validation": {
+          "technical_checks_passed": true,
+          "issues": [],
+          "generation_quality": {
+            "issues": [],
+            "generated_token_repeat12_fraction": 0.0,
+            "normalized_char_repeat24_fraction": 0.0,
+            "instruction_match_count": 0,
+            "instruction_match_sha256": [],
+            "thresholds": {
+              "token_repeat12": 0.3,
+              "char_repeat24": 0.3
+            },
+            "heuristic_only": true,
+            "semantic_correctness_verified": false
+          },
+          "semantic_correctness_verified": false
+        },
+        "question_grounding": {
+          "calculator": {
+            "label": "단순 FCF",
+            "value": "63.00",
+            "unit": "백만 가상 달러",
+            "source": "K10",
+            "year": 2020,
+            "key": "fcf"
+          },
+          "rag": null,
+          "calculator_matches": [],
+          "rag_cited": false,
+          "overlaps_other_mentor": false
+        }
+      }
+    }
+  }
+]

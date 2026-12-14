@@ -1,0 +1,11 @@
+{
+  "adapter_before_after_equal": true,
+  "adapter_checkpoint_equal": true,
+  "all_parameters_frozen": true,
+  "adapter_restored": true,
+  "model_source_files_unchanged": true,
+  "adapter_archive_unchanged": true,
+  "adapter_files_verified": true,
+  "previous_results_unchanged": true,
+  "previous_modules_unchanged": true
+}

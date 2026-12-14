@@ -1,0 +1,15 @@
+{
+  "source_sha256": "e037a0da64c35ab20a257225c74cc28c25ba542a1af20d48d30354b1b4c58dd8",
+  "market_tests": 6,
+  "actual_chart_snapshots_crosschecked": 264,
+  "market_assets": 3,
+  "tape_days": 88,
+  "prior_tests_passed": 58,
+  "total_test_methods_passed": 64,
+  "browser_prepare_executed_in_node": true,
+  "browser_visual_test": false,
+  "gpu_test": false,
+  "token_budget_verified_actual_tokenizer": false,
+  "production_approved": false,
+  "notes": "Browser prepare parity within 0.005 price or percentage point; actual OHLC, volume and SMA, independent 5/20 day returns. Local generation/PEFT and RAG doubles used in other tests. No future data, no changes to model pins."
+}

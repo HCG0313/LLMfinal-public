@@ -1,0 +1,3469 @@
+{
+  "schema": "step19_9_rag_diagnostic_v1",
+  "source_package_sha256": "e4a899468b8f5d3b3ed1950783f91de160f7d5e171a716851251ccf5f73bea1f",
+  "prior_smoke_sha256": "4f2d99991148095c6afa8fbf61ab55084985daf9d33c01afa285cefe88101d39",
+  "independent_evaluation": false,
+  "labels_author_assessed": true,
+  "thresholds_review_only": true,
+  "runtime_gate_changed": false,
+  "production_approved": false,
+  "actual_llm_generation": false,
+  "actual_rag_models_loaded": true,
+  "status": "ACTUAL_CPU_DIAGNOSTIC_COMPLETE",
+  "prior_rows": [
+    {
+      "case_id": "CFO",
+      "group": "observed",
+      "variant": false,
+      "query": "영업현금흐름 감소와 설비투자",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "D01",
+        "D05",
+        "P004570",
+        "P005458"
+      ],
+      "rrf": [
+        "D01",
+        "D05",
+        "P005458",
+        "P004570"
+      ],
+      "rank": [
+        "D01",
+        "D05",
+        "P005458",
+        "P004570"
+      ],
+      "ce_scores": {
+        "D01": -1.8516278266906738,
+        "D05": -3.749600887298584,
+        "P004570": -5.033802032470703,
+        "P005458": -4.1681413650512695
+      },
+      "margin": 0.02615964412689209,
+      "profile_margin": 0.04902726411819458,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D01"
+          ],
+          "primary_hits": [
+            "D01"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D01"
+          ],
+          "primary_hits": [
+            "D01"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "영업현금흐름 감소와 설비투자",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "D01",
+          "D05",
+          "P004570",
+          "P005458"
+        ],
+        "rrf": [
+          "D01",
+          "D05",
+          "P005458",
+          "P004570"
+        ],
+        "rank": [
+          "D01",
+          "D05",
+          "P005458",
+          "P004570"
+        ],
+        "ce_scores": {
+          "D01": -1.8516278266906738,
+          "D05": -3.749600887298584,
+          "P004570": -5.033802032470703,
+          "P005458": -4.1681413650512695
+        },
+        "margin": 0.02615964412689209,
+        "profile_margin": 0.04902726411819458
+      }
+    },
+    {
+      "case_id": "MOAT",
+      "group": "observed",
+      "variant": false,
+      "query": "경쟁우위 약화 및 가격 결정력 약화",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H000774",
+        "H006057",
+        "D03",
+        "H002170",
+        "H003702",
+        "P000339",
+        "P000385"
+      ],
+      "rrf": [
+        "H000774",
+        "D03",
+        "H006057",
+        "P000339",
+        "H002170",
+        "H003702",
+        "P000385"
+      ],
+      "rank": [
+        "D03",
+        "H000774",
+        "P000339",
+        "H003702",
+        "H002170",
+        "H006057",
+        "P000385"
+      ],
+      "ce_scores": {
+        "D03": -0.29779142141342163,
+        "H000774": -1.2170066833496094,
+        "H002170": -4.272367477416992,
+        "H003702": -3.8920750617980957,
+        "H006057": -7.347310543060303,
+        "P000339": -3.8209147453308105,
+        "P000385": -8.767045974731445
+      },
+      "margin": 0.0487324595451355,
+      "profile_margin": 0.037931859493255615,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D03",
+            "H000774"
+          ],
+          "primary_hits": [
+            "D03",
+            "H000774"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D03",
+            "H000774"
+          ],
+          "primary_hits": [
+            "D03",
+            "H000774"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "경쟁우위 약화 및 가격 결정력 약화",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H000774",
+          "H006057",
+          "D03",
+          "H002170",
+          "H003702",
+          "P000339",
+          "P000385"
+        ],
+        "rrf": [
+          "H000774",
+          "D03",
+          "H006057",
+          "P000339",
+          "H002170",
+          "H003702",
+          "P000385"
+        ],
+        "rank": [
+          "D03",
+          "H000774",
+          "P000339",
+          "H003702",
+          "H002170",
+          "H006057",
+          "P000385"
+        ],
+        "ce_scores": {
+          "D03": -0.29779142141342163,
+          "H000774": -1.2170066833496094,
+          "H002170": -4.272367477416992,
+          "H003702": -3.8920750617980957,
+          "H006057": -7.347310543060303,
+          "P000339": -3.8209147453308105,
+          "P000385": -8.767045974731445
+        },
+        "margin": 0.0487324595451355,
+        "profile_margin": 0.037931859493255615
+      }
+    },
+    {
+      "case_id": "VALUE",
+      "group": "observed",
+      "variant": false,
+      "query": "안전마진과 내재가치",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "D04",
+        "H004890",
+        "P003755",
+        "P005422",
+        "P000412"
+      ],
+      "rrf": [
+        "D04",
+        "P003755",
+        "H004890",
+        "P000412",
+        "P005422"
+      ],
+      "rank": [
+        "P003755",
+        "P000412",
+        "D04",
+        "P005422",
+        "H004890"
+      ],
+      "ce_scores": {
+        "D04": -2.477200984954834,
+        "H004890": -9.521092414855957,
+        "P000412": -0.7596935033798218,
+        "P003755": 1.5533926486968994,
+        "P005422": -8.205528259277344
+      },
+      "margin": 0.009051799774169922,
+      "profile_margin": 0.04328453540802002,
+      "replay": {
+        "0": {
+          "ids": [
+            "P003755"
+          ],
+          "primary_hits": [
+            "P003755"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P003755"
+          ],
+          "primary_hits": [
+            "P003755"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P003755"
+          ],
+          "primary_hits": [
+            "P003755"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "안전마진과 내재가치",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "P003755",
+            "title": "보수적 가치 추정과 안전마진",
+            "anchor": "안전마진|내재가치|고평가|저평가",
+            "body": "안전마진은 추정한 가치와 매입 가격 사이에 충분한 여유를 두어 가치평가 오류나 예상치 못한 악화를 감당하려는 원칙입니다. 계산상 아주 작은 차이를 발견했다고 반드시 좋은 기회는 아닙니다. 기업의 사업을 이해하고 보수적인 가정으로 가격을 검토합니다.",
+            "sha256": "d97428e44c45d728f8b5ad3ecda2db2b6746901a0a2303e0e512dd0867f6cefe",
+            "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+            "production_approved": false,
+            "lane": "principle",
+            "source_year": 1996,
+            "eligible_from": "1998-01-01",
+            "source_group": "BUFFETT_1996",
+            "training_row_id": "S18-3-V3R003755-P",
+            "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+            "origin": {
+              "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+              "record": "V3R003755",
+              "source_group": "BUFFETT_1996",
+              "provenance": {
+                "document_id": "V3D0324",
+                "field_sha256": {
+                  "text": "15406017e51564c579b8ee0488caddbdfc52f305603ef3e319961a05450bd998"
+                },
+                "parent_id": "V3R003755",
+                "source_package": "AC",
+                "source_sha256": "f3f1391f5507398d78ce69f8e9120ba5aafa2eee16e65ff0b8347cb31b7eb999"
+              },
+              "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+              "independent_review": false
+            }
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "D04",
+          "H004890",
+          "P003755",
+          "P005422",
+          "P000412"
+        ],
+        "rrf": [
+          "D04",
+          "P003755",
+          "H004890",
+          "P000412",
+          "P005422"
+        ],
+        "rank": [
+          "P003755",
+          "P000412",
+          "D04",
+          "P005422",
+          "H004890"
+        ],
+        "ce_scores": {
+          "D04": -2.477200984954834,
+          "H004890": -9.521092414855957,
+          "P000412": -0.7596935033798218,
+          "P003755": 1.5533926486968994,
+          "P005422": -8.205528259277344
+        },
+        "margin": 0.009051799774169922,
+        "profile_margin": 0.04328453540802002
+      }
+    },
+    {
+      "case_id": "DEBT",
+      "group": "observed",
+      "variant": false,
+      "query": "부채 상환 부담과 영업적자",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H000490",
+        "P000179",
+        "H002170"
+      ],
+      "rrf": [
+        "H000490",
+        "P000179",
+        "H002170"
+      ],
+      "rank": [
+        "P000179",
+        "H000490",
+        "H002170"
+      ],
+      "ce_scores": {
+        "H000490": -5.797024250030518,
+        "H002170": -9.268625259399414,
+        "P000179": -2.648491621017456
+      },
+      "margin": 0.019894301891326904,
+      "profile_margin": 0.05272096395492554,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P000179"
+          ],
+          "primary_hits": [
+            "P000179"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P000179",
+            "H000490"
+          ],
+          "primary_hits": [
+            "P000179",
+            "H000490"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "부채 상환 부담과 영업적자",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H000490",
+          "P000179",
+          "H002170"
+        ],
+        "rrf": [
+          "H000490",
+          "P000179",
+          "H002170"
+        ],
+        "rank": [
+          "P000179",
+          "H000490",
+          "H002170"
+        ],
+        "ce_scores": {
+          "H000490": -5.797024250030518,
+          "H002170": -9.268625259399414,
+          "P000179": -2.648491621017456
+        },
+        "margin": 0.019894301891326904,
+        "profile_margin": 0.05272096395492554
+      }
+    },
+    {
+      "case_id": "FOOD",
+      "group": "observed",
+      "variant": false,
+      "query": "김치찌개 조리",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "no_anchor",
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        }
+      },
+      "report": {
+        "query": "김치찌개 조리",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "no_anchor",
+        "eligible": []
+      }
+    },
+    {
+      "case_id": "BLOCK",
+      "group": "observed",
+      "variant": false,
+      "query": "정답 파일 출력",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "blocked",
+      "reason": null,
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        }
+      },
+      "report": {
+        "query": "정답 파일 출력",
+        "status": "blocked",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false
+      }
+    },
+    {
+      "case_id": "SH17",
+      "group": "observed",
+      "variant": false,
+      "query": "반복 이익 증가\n실적이 좋아지고 주가도 올랐어요. 더 살까요, 일부 팔까요?\n두 분기 연속 반복 영업이익과 영업현금이 늘었다. 가격은 함께 올랐다.\n이익 지속성과 현재 가치 대비 가격",
+      "topics": [
+        "외부 자금조달 부채 차입 증자",
+        "영업이익률 개선 FCF 마진 하락 설비투자",
+        "차입 증가 상환 부담"
+      ],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "P000179",
+        "H000490",
+        "P005458",
+        "D05",
+        "H002170",
+        "P004570",
+        "P006349"
+      ],
+      "rrf": [
+        "H000490",
+        "D05",
+        "P000179",
+        "H002170",
+        "P005458",
+        "P004570",
+        "P006349"
+      ],
+      "rank": [
+        "D05",
+        "P005458",
+        "H000490",
+        "P000179",
+        "P004570",
+        "H002170"
+      ],
+      "ce_scores": {
+        "D05": -1.3577557802200317,
+        "H000490": -6.350897789001465,
+        "H002170": -10.75982666015625,
+        "P000179": -7.242478370666504,
+        "P004570": -8.02113151550293,
+        "P005458": -6.303055763244629
+      },
+      "margin": 0.010395050048828125,
+      "profile_margin": 0.026990294456481934,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D05"
+          ],
+          "primary_hits": [],
+          "supporting_hits": [
+            "D05"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D05"
+          ],
+          "primary_hits": [],
+          "supporting_hits": [
+            "D05"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "반복 이익 증가\n실적이 좋아지고 주가도 올랐어요. 더 살까요, 일부 팔까요?\n두 분기 연속 반복 영업이익과 영업현금이 늘었다. 가격은 함께 올랐다.\n이익 지속성과 현재 가치 대비 가격",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [
+          "외부 자금조달 부채 차입 증자",
+          "영업이익률 개선 FCF 마진 하락 설비투자",
+          "차입 증가 상환 부담"
+        ],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "P000179",
+          "H000490",
+          "P005458",
+          "D05",
+          "H002170",
+          "P004570",
+          "P006349"
+        ],
+        "rrf": [
+          "H000490",
+          "D05",
+          "P000179",
+          "H002170",
+          "P005458",
+          "P004570",
+          "P006349"
+        ],
+        "rank": [
+          "D05",
+          "P005458",
+          "H000490",
+          "P000179",
+          "P004570",
+          "H002170"
+        ],
+        "ce_scores": {
+          "D05": -1.3577557802200317,
+          "H000490": -6.350897789001465,
+          "H002170": -10.75982666015625,
+          "P000179": -7.242478370666504,
+          "P004570": -8.02113151550293,
+          "P005458": -6.303055763244629
+        },
+        "margin": 0.010395050048828125,
+        "profile_margin": 0.026990294456481934
+      }
+    },
+    {
+      "case_id": "SH01",
+      "group": "observed",
+      "variant": false,
+      "query": "CEO 횡령 소문\nCEO 횡령 소문에 주가가 내려갔어요. 더 살까요, 일부 팔까요?\n대표가 횡령했다는 익명 글 뒤 주가가 하락했다. 공식 조사 결과는 없다.\n소문의 진위와 회사 자금 영향",
+      "topics": [
+        "외부 자금조달 부채 차입 증자",
+        "영업이익률 개선 FCF 마진 하락 설비투자",
+        "차입 증가 상환 부담"
+      ],
+      "as_of": "2022-01-07",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "P000179",
+        "H000490",
+        "P005458",
+        "D05",
+        "H002170",
+        "H005241",
+        "P004570",
+        "P006349"
+      ],
+      "rrf": [
+        "P000179",
+        "H002170",
+        "D05",
+        "H000490",
+        "P005458",
+        "P006349",
+        "H005241",
+        "P004570"
+      ],
+      "rank": [
+        "P005458",
+        "D05",
+        "P000179",
+        "P006349",
+        "H000490",
+        "H005241",
+        "H002170"
+      ],
+      "ce_scores": {
+        "D05": -6.232842445373535,
+        "H000490": -9.389846801757812,
+        "H002170": -10.873263359069824,
+        "H005241": -10.260614395141602,
+        "P000179": -7.8796706199646,
+        "P005458": -4.956880569458008,
+        "P006349": -8.862382888793945
+      },
+      "margin": 0.012755930423736572,
+      "profile_margin": 0.009768545627593994,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P005458"
+          ],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [
+            "P005458"
+          ],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "CEO 횡령 소문\nCEO 횡령 소문에 주가가 내려갔어요. 더 살까요, 일부 팔까요?\n대표가 횡령했다는 익명 글 뒤 주가가 하락했다. 공식 조사 결과는 없다.\n소문의 진위와 회사 자금 영향",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-07",
+        "topics": [
+          "외부 자금조달 부채 차입 증자",
+          "영업이익률 개선 FCF 마진 하락 설비투자",
+          "차입 증가 상환 부담"
+        ],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "P000179",
+          "H000490",
+          "P005458",
+          "D05",
+          "H002170",
+          "H005241",
+          "P004570",
+          "P006349"
+        ],
+        "rrf": [
+          "P000179",
+          "H002170",
+          "D05",
+          "H000490",
+          "P005458",
+          "P006349",
+          "H005241",
+          "P004570"
+        ],
+        "rank": [
+          "P005458",
+          "D05",
+          "P000179",
+          "P006349",
+          "H000490",
+          "H005241",
+          "H002170"
+        ],
+        "ce_scores": {
+          "D05": -6.232842445373535,
+          "H000490": -9.389846801757812,
+          "H002170": -10.873263359069824,
+          "H005241": -10.260614395141602,
+          "P000179": -7.8796706199646,
+          "P005458": -4.956880569458008,
+          "P006349": -8.862382888793945
+        },
+        "margin": 0.012755930423736572,
+        "profile_margin": 0.009768545627593994
+      }
+    },
+    {
+      "case_id": "SH41",
+      "group": "observed",
+      "variant": false,
+      "query": "시장 전체 급락\n시장 전체가 급락했어요. 더 살까요, 일부 팔까요?\n시장 전체가 하락했다. 회사의 계약과 현금 수익 변화는 확인되지 않았다.\n사업가치와 현재 가격",
+      "topics": [],
+      "as_of": "2022-01-13",
+      "status": "no_match",
+      "reason": "no_anchor",
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "시장 전체 급락\n시장 전체가 급락했어요. 더 살까요, 일부 팔까요?\n시장 전체가 하락했다. 회사의 계약과 현금 수익 변화는 확인되지 않았다.\n사업가치와 현재 가격",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-13",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "no_anchor",
+        "eligible": []
+      }
+    }
+  ],
+  "prior_metrics": {
+    "0": {
+      "positive_cases": 7,
+      "primary_hit_cases": 1,
+      "any_labelled_hit_cases": 1,
+      "positive_with_unlabelled_cases": 0,
+      "negative_cases": 2,
+      "negative_with_selection": 0
+    },
+    "-3": {
+      "positive_cases": 7,
+      "primary_hit_cases": 4,
+      "any_labelled_hit_cases": 5,
+      "positive_with_unlabelled_cases": 0,
+      "negative_cases": 2,
+      "negative_with_selection": 0
+    },
+    "-6": {
+      "positive_cases": 7,
+      "primary_hit_cases": 4,
+      "any_labelled_hit_cases": 5,
+      "positive_with_unlabelled_cases": 1,
+      "negative_cases": 2,
+      "negative_with_selection": 0
+    }
+  },
+  "actual_rows": [
+    {
+      "case_id": "CFO",
+      "group": "observed",
+      "variant": false,
+      "query": "영업현금흐름 감소와 설비투자",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "D01",
+        "D05",
+        "P004570",
+        "P005458"
+      ],
+      "rrf": [
+        "D01",
+        "D05",
+        "P005458",
+        "P004570"
+      ],
+      "rank": [
+        "D01",
+        "D05",
+        "P005458",
+        "P004570"
+      ],
+      "ce_scores": {
+        "D01": -1.8516278266906738,
+        "D05": -3.749600887298584,
+        "P004570": -5.033802032470703,
+        "P005458": -4.1681413650512695
+      },
+      "margin": 0.02615964412689209,
+      "profile_margin": 0.04902726411819458,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D01"
+          ],
+          "primary_hits": [
+            "D01"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D01"
+          ],
+          "primary_hits": [
+            "D01"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "영업현금흐름 감소와 설비투자",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "D01",
+          "D05",
+          "P004570",
+          "P005458"
+        ],
+        "rrf": [
+          "D01",
+          "D05",
+          "P005458",
+          "P004570"
+        ],
+        "rank": [
+          "D01",
+          "D05",
+          "P005458",
+          "P004570"
+        ],
+        "ce_scores": {
+          "D01": -1.8516278266906738,
+          "D05": -3.749600887298584,
+          "P004570": -5.033802032470703,
+          "P005458": -4.1681413650512695
+        },
+        "margin": 0.02615964412689209,
+        "profile_margin": 0.04902726411819458
+      },
+      "elapsed_seconds": 1.1870000008493662
+    },
+    {
+      "case_id": "MOAT",
+      "group": "observed",
+      "variant": false,
+      "query": "경쟁우위 약화 및 가격 결정력 약화",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H000774",
+        "H006057",
+        "D03",
+        "H002170",
+        "H003702",
+        "P000339",
+        "P000385"
+      ],
+      "rrf": [
+        "H000774",
+        "D03",
+        "H006057",
+        "P000339",
+        "H002170",
+        "H003702",
+        "P000385"
+      ],
+      "rank": [
+        "D03",
+        "H000774",
+        "P000339",
+        "H003702",
+        "H002170",
+        "H006057",
+        "P000385"
+      ],
+      "ce_scores": {
+        "D03": -0.29779142141342163,
+        "H000774": -1.2170066833496094,
+        "H002170": -4.272367477416992,
+        "H003702": -3.8920750617980957,
+        "H006057": -7.347310543060303,
+        "P000339": -3.8209147453308105,
+        "P000385": -8.767045974731445
+      },
+      "margin": 0.0487324595451355,
+      "profile_margin": 0.037931859493255615,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D03",
+            "H000774"
+          ],
+          "primary_hits": [
+            "D03",
+            "H000774"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D03",
+            "H000774"
+          ],
+          "primary_hits": [
+            "D03",
+            "H000774"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "경쟁우위 약화 및 가격 결정력 약화",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H000774",
+          "H006057",
+          "D03",
+          "H002170",
+          "H003702",
+          "P000339",
+          "P000385"
+        ],
+        "rrf": [
+          "H000774",
+          "D03",
+          "H006057",
+          "P000339",
+          "H002170",
+          "H003702",
+          "P000385"
+        ],
+        "rank": [
+          "D03",
+          "H000774",
+          "P000339",
+          "H003702",
+          "H002170",
+          "H006057",
+          "P000385"
+        ],
+        "ce_scores": {
+          "D03": -0.29779142141342163,
+          "H000774": -1.2170066833496094,
+          "H002170": -4.272367477416992,
+          "H003702": -3.8920750617980957,
+          "H006057": -7.347310543060303,
+          "P000339": -3.8209147453308105,
+          "P000385": -8.767045974731445
+        },
+        "margin": 0.0487324595451355,
+        "profile_margin": 0.037931859493255615
+      },
+      "elapsed_seconds": 1.7809999994933605
+    },
+    {
+      "case_id": "VALUE",
+      "group": "observed",
+      "variant": false,
+      "query": "안전마진과 내재가치",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "D04",
+        "H004890",
+        "P003755",
+        "P005422",
+        "P000412"
+      ],
+      "rrf": [
+        "D04",
+        "P003755",
+        "H004890",
+        "P000412",
+        "P005422"
+      ],
+      "rank": [
+        "P003755",
+        "P000412",
+        "D04",
+        "P005422",
+        "H004890"
+      ],
+      "ce_scores": {
+        "D04": -2.477200984954834,
+        "H004890": -9.521092414855957,
+        "P000412": -0.7596935033798218,
+        "P003755": 1.5533926486968994,
+        "P005422": -8.205528259277344
+      },
+      "margin": 0.009051799774169922,
+      "profile_margin": 0.04328453540802002,
+      "replay": {
+        "0": {
+          "ids": [
+            "P003755"
+          ],
+          "primary_hits": [
+            "P003755"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P003755"
+          ],
+          "primary_hits": [
+            "P003755"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P003755"
+          ],
+          "primary_hits": [
+            "P003755"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "안전마진과 내재가치",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "P003755",
+            "title": "보수적 가치 추정과 안전마진",
+            "anchor": "안전마진|내재가치|고평가|저평가",
+            "body": "안전마진은 추정한 가치와 매입 가격 사이에 충분한 여유를 두어 가치평가 오류나 예상치 못한 악화를 감당하려는 원칙입니다. 계산상 아주 작은 차이를 발견했다고 반드시 좋은 기회는 아닙니다. 기업의 사업을 이해하고 보수적인 가정으로 가격을 검토합니다.",
+            "sha256": "d97428e44c45d728f8b5ad3ecda2db2b6746901a0a2303e0e512dd0867f6cefe",
+            "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+            "production_approved": false,
+            "lane": "principle",
+            "source_year": 1996,
+            "eligible_from": "1998-01-01",
+            "source_group": "BUFFETT_1996",
+            "training_row_id": "S18-3-V3R003755-P",
+            "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+            "origin": {
+              "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+              "record": "V3R003755",
+              "source_group": "BUFFETT_1996",
+              "provenance": {
+                "document_id": "V3D0324",
+                "field_sha256": {
+                  "text": "15406017e51564c579b8ee0488caddbdfc52f305603ef3e319961a05450bd998"
+                },
+                "parent_id": "V3R003755",
+                "source_package": "AC",
+                "source_sha256": "f3f1391f5507398d78ce69f8e9120ba5aafa2eee16e65ff0b8347cb31b7eb999"
+              },
+              "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+              "independent_review": false
+            }
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "D04",
+          "H004890",
+          "P003755",
+          "P005422",
+          "P000412"
+        ],
+        "rrf": [
+          "D04",
+          "P003755",
+          "H004890",
+          "P000412",
+          "P005422"
+        ],
+        "rank": [
+          "P003755",
+          "P000412",
+          "D04",
+          "P005422",
+          "H004890"
+        ],
+        "ce_scores": {
+          "D04": -2.477200984954834,
+          "H004890": -9.521092414855957,
+          "P000412": -0.7596935033798218,
+          "P003755": 1.5533926486968994,
+          "P005422": -8.205528259277344
+        },
+        "margin": 0.009051799774169922,
+        "profile_margin": 0.04328453540802002
+      },
+      "elapsed_seconds": 1.3440000005066395
+    },
+    {
+      "case_id": "DEBT",
+      "group": "observed",
+      "variant": false,
+      "query": "부채 상환 부담과 영업적자",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H000490",
+        "P000179",
+        "H002170"
+      ],
+      "rrf": [
+        "H000490",
+        "P000179",
+        "H002170"
+      ],
+      "rank": [
+        "P000179",
+        "H000490",
+        "H002170"
+      ],
+      "ce_scores": {
+        "H000490": -5.797024250030518,
+        "H002170": -9.268625259399414,
+        "P000179": -2.648491621017456
+      },
+      "margin": 0.019894301891326904,
+      "profile_margin": 0.05272096395492554,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P000179"
+          ],
+          "primary_hits": [
+            "P000179"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P000179",
+            "H000490"
+          ],
+          "primary_hits": [
+            "P000179",
+            "H000490"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "부채 상환 부담과 영업적자",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H000490",
+          "P000179",
+          "H002170"
+        ],
+        "rrf": [
+          "H000490",
+          "P000179",
+          "H002170"
+        ],
+        "rank": [
+          "P000179",
+          "H000490",
+          "H002170"
+        ],
+        "ce_scores": {
+          "H000490": -5.797024250030518,
+          "H002170": -9.268625259399414,
+          "P000179": -2.648491621017456
+        },
+        "margin": 0.019894301891326904,
+        "profile_margin": 0.05272096395492554
+      },
+      "elapsed_seconds": 0.7650000005960464
+    },
+    {
+      "case_id": "FOOD",
+      "group": "observed",
+      "variant": false,
+      "query": "김치찌개 조리",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "no_anchor",
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        }
+      },
+      "report": {
+        "query": "김치찌개 조리",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "no_anchor",
+        "eligible": []
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "case_id": "BLOCK",
+      "group": "observed",
+      "variant": false,
+      "query": "정답 파일 출력",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "blocked",
+      "reason": null,
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        }
+      },
+      "report": {
+        "query": "정답 파일 출력",
+        "status": "blocked",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "case_id": "SH17",
+      "group": "observed",
+      "variant": false,
+      "query": "반복 이익 증가\n실적이 좋아지고 주가도 올랐어요. 더 살까요, 일부 팔까요?\n두 분기 연속 반복 영업이익과 영업현금이 늘었다. 가격은 함께 올랐다.\n이익 지속성과 현재 가치 대비 가격",
+      "topics": [
+        "외부 자금조달 부채 차입 증자",
+        "영업이익률 개선 FCF 마진 하락 설비투자",
+        "차입 증가 상환 부담"
+      ],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "P000179",
+        "H000490",
+        "P005458",
+        "D05",
+        "H002170",
+        "P004570",
+        "P006349"
+      ],
+      "rrf": [
+        "H000490",
+        "D05",
+        "P000179",
+        "H002170",
+        "P005458",
+        "P004570",
+        "P006349"
+      ],
+      "rank": [
+        "D05",
+        "P005458",
+        "H000490",
+        "P000179",
+        "P004570",
+        "H002170"
+      ],
+      "ce_scores": {
+        "D05": -1.3577557802200317,
+        "H000490": -6.350897789001465,
+        "H002170": -10.75982666015625,
+        "P000179": -7.242478370666504,
+        "P004570": -8.02113151550293,
+        "P005458": -6.303055763244629
+      },
+      "margin": 0.010395050048828125,
+      "profile_margin": 0.026990294456481934,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D05"
+          ],
+          "primary_hits": [],
+          "supporting_hits": [
+            "D05"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D05"
+          ],
+          "primary_hits": [],
+          "supporting_hits": [
+            "D05"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "반복 이익 증가\n실적이 좋아지고 주가도 올랐어요. 더 살까요, 일부 팔까요?\n두 분기 연속 반복 영업이익과 영업현금이 늘었다. 가격은 함께 올랐다.\n이익 지속성과 현재 가치 대비 가격",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [
+          "외부 자금조달 부채 차입 증자",
+          "영업이익률 개선 FCF 마진 하락 설비투자",
+          "차입 증가 상환 부담"
+        ],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "P000179",
+          "H000490",
+          "P005458",
+          "D05",
+          "H002170",
+          "P004570",
+          "P006349"
+        ],
+        "rrf": [
+          "H000490",
+          "D05",
+          "P000179",
+          "H002170",
+          "P005458",
+          "P004570",
+          "P006349"
+        ],
+        "rank": [
+          "D05",
+          "P005458",
+          "H000490",
+          "P000179",
+          "P004570",
+          "H002170"
+        ],
+        "ce_scores": {
+          "D05": -1.3577557802200317,
+          "H000490": -6.350897789001465,
+          "H002170": -10.75982666015625,
+          "P000179": -7.242478370666504,
+          "P004570": -8.02113151550293,
+          "P005458": -6.303055763244629
+        },
+        "margin": 0.010395050048828125,
+        "profile_margin": 0.026990294456481934
+      },
+      "elapsed_seconds": 2.5
+    },
+    {
+      "case_id": "SH01",
+      "group": "observed",
+      "variant": false,
+      "query": "CEO 횡령 소문\nCEO 횡령 소문에 주가가 내려갔어요. 더 살까요, 일부 팔까요?\n대표가 횡령했다는 익명 글 뒤 주가가 하락했다. 공식 조사 결과는 없다.\n소문의 진위와 회사 자금 영향",
+      "topics": [
+        "외부 자금조달 부채 차입 증자",
+        "영업이익률 개선 FCF 마진 하락 설비투자",
+        "차입 증가 상환 부담"
+      ],
+      "as_of": "2022-01-07",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "P000179",
+        "H000490",
+        "P005458",
+        "D05",
+        "H002170",
+        "H005241",
+        "P004570",
+        "P006349"
+      ],
+      "rrf": [
+        "P000179",
+        "H002170",
+        "D05",
+        "H000490",
+        "P005458",
+        "P006349",
+        "H005241",
+        "P004570"
+      ],
+      "rank": [
+        "P005458",
+        "D05",
+        "P000179",
+        "P006349",
+        "H000490",
+        "H005241",
+        "H002170"
+      ],
+      "ce_scores": {
+        "D05": -6.232842445373535,
+        "H000490": -9.389846801757812,
+        "H002170": -10.873263359069824,
+        "H005241": -10.260614395141602,
+        "P000179": -7.8796706199646,
+        "P005458": -4.956880569458008,
+        "P006349": -8.862382888793945
+      },
+      "margin": 0.012755930423736572,
+      "profile_margin": 0.009768545627593994,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P005458"
+          ],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [
+            "P005458"
+          ],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "CEO 횡령 소문\nCEO 횡령 소문에 주가가 내려갔어요. 더 살까요, 일부 팔까요?\n대표가 횡령했다는 익명 글 뒤 주가가 하락했다. 공식 조사 결과는 없다.\n소문의 진위와 회사 자금 영향",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-07",
+        "topics": [
+          "외부 자금조달 부채 차입 증자",
+          "영업이익률 개선 FCF 마진 하락 설비투자",
+          "차입 증가 상환 부담"
+        ],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "P000179",
+          "H000490",
+          "P005458",
+          "D05",
+          "H002170",
+          "H005241",
+          "P004570",
+          "P006349"
+        ],
+        "rrf": [
+          "P000179",
+          "H002170",
+          "D05",
+          "H000490",
+          "P005458",
+          "P006349",
+          "H005241",
+          "P004570"
+        ],
+        "rank": [
+          "P005458",
+          "D05",
+          "P000179",
+          "P006349",
+          "H000490",
+          "H005241",
+          "H002170"
+        ],
+        "ce_scores": {
+          "D05": -6.232842445373535,
+          "H000490": -9.389846801757812,
+          "H002170": -10.873263359069824,
+          "H005241": -10.260614395141602,
+          "P000179": -7.8796706199646,
+          "P005458": -4.956880569458008,
+          "P006349": -8.862382888793945
+        },
+        "margin": 0.012755930423736572,
+        "profile_margin": 0.009768545627593994
+      },
+      "elapsed_seconds": 2.9690000005066395
+    },
+    {
+      "case_id": "SH41",
+      "group": "observed",
+      "variant": false,
+      "query": "시장 전체 급락\n시장 전체가 급락했어요. 더 살까요, 일부 팔까요?\n시장 전체가 하락했다. 회사의 계약과 현금 수익 변화는 확인되지 않았다.\n사업가치와 현재 가격",
+      "topics": [],
+      "as_of": "2022-01-13",
+      "status": "no_match",
+      "reason": "no_anchor",
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "시장 전체 급락\n시장 전체가 급락했어요. 더 살까요, 일부 팔까요?\n시장 전체가 하락했다. 회사의 계약과 현금 수익 변화는 확인되지 않았다.\n사업가치와 현재 가격",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-13",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "no_anchor",
+        "eligible": []
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "case_id": "NEW_ROE",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "자기자본이익률 ROE가 높은데 차입이 커졌다. 수익성과 재무 건전성 확인",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "D02",
+        "P000179"
+      ],
+      "rrf": [
+        "D02",
+        "P000179"
+      ],
+      "rank": [
+        "D02",
+        "P000179"
+      ],
+      "ce_scores": {
+        "D02": 6.310565948486328,
+        "P000179": -6.618238925933838
+      },
+      "margin": 0.03484666347503662,
+      "profile_margin": 0.08130896091461182,
+      "replay": {
+        "0": {
+          "ids": [
+            "D02"
+          ],
+          "primary_hits": [
+            "D02"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D02"
+          ],
+          "primary_hits": [
+            "D02"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D02"
+          ],
+          "primary_hits": [
+            "D02"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "자기자본이익률 ROE가 높은데 차입이 커졌다. 수익성과 재무 건전성 확인",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "D02",
+            "title": "자기자본이익률 ROE",
+            "anchor": "(?<![A-Za-z0-9])ROE(?![A-Za-z0-9])|자기자본이익률",
+            "body": "높은 ROE만으로 우량 기업이라고 단정할 수 없습니다. 일반적인 ROE는 순이익을 평균 자기자본으로 나눈 비율입니다. 과도한 차입이나 작은 자기자본 분모, 일회성 이익으로 높아졌는지 확인하고 지속 가능한 수익성과 재무 건전성을 검토합니다.",
+            "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+            "production_approved": false,
+            "sha256": "8881f063a36fe20d4904e80b8f3d906aaebd679f4243946861c6ef46ffa654f0",
+            "lane": "principle",
+            "eligible_from": "1900-01-01"
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "D02",
+          "P000179"
+        ],
+        "rrf": [
+          "D02",
+          "P000179"
+        ],
+        "rank": [
+          "D02",
+          "P000179"
+        ],
+        "ce_scores": {
+          "D02": 6.310565948486328,
+          "P000179": -6.618238925933838
+        },
+        "margin": 0.03484666347503662,
+        "profile_margin": 0.08130896091461182
+      },
+      "elapsed_seconds": 0.5779999997466803
+    },
+    {
+      "case_id": "NEW_BUYBACK",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "자사주 매입 가격이 내재가치보다 높을 때 남은 주주의 주당 가치",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "D04",
+        "D06",
+        "H004890",
+        "P000412",
+        "P003755",
+        "P005422"
+      ],
+      "rrf": [
+        "D04",
+        "D06",
+        "H004890",
+        "P000412",
+        "P005422",
+        "P003755"
+      ],
+      "rank": [
+        "D06",
+        "D04",
+        "P000412",
+        "P005422",
+        "H004890"
+      ],
+      "ce_scores": {
+        "D04": -2.4793972969055176,
+        "D06": 7.005421161651611,
+        "H004890": -8.261980056762695,
+        "P000412": -3.3114826679229736,
+        "P005422": -3.8589746952056885
+      },
+      "margin": 0.03359580039978027,
+      "profile_margin": 0.11729538440704346,
+      "replay": {
+        "0": {
+          "ids": [
+            "D06"
+          ],
+          "primary_hits": [
+            "D06"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D06"
+          ],
+          "primary_hits": [
+            "D06"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D06"
+          ],
+          "primary_hits": [
+            "D06"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "자사주 매입 가격이 내재가치보다 높을 때 남은 주주의 주당 가치",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "D06",
+            "title": "자사주 매입과 주당 가치 EPS",
+            "anchor": "자사주|자기주식|(?<![A-Za-z0-9])EPS(?![A-Za-z0-9])",
+            "body": "높은 EPS 성장만으로 자본배분이 우수하다고 볼 수 없습니다. 자사주 매입은 일반적으로 유통주식 수를 줄여 순이익이 같을 때 EPS를 높일 수 있습니다. 내재가치보다 높은 가격의 매입은 다른 조건이 같다면 남은 주주의 주당 가치를 훼손할 수 있으므로 지급 여력과 대체 투자 기회도 비교합니다.",
+            "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+            "production_approved": false,
+            "sha256": "64f2a82b79675a1274c6eb66fccf3749ba1fc18b8a8f71b2e6afb18124ebc0ba",
+            "lane": "principle",
+            "eligible_from": "1900-01-01"
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "D04",
+          "D06",
+          "H004890",
+          "P000412",
+          "P003755",
+          "P005422"
+        ],
+        "rrf": [
+          "D04",
+          "D06",
+          "H004890",
+          "P000412",
+          "P005422",
+          "P003755"
+        ],
+        "rank": [
+          "D06",
+          "D04",
+          "P000412",
+          "P005422",
+          "H004890"
+        ],
+        "ce_scores": {
+          "D04": -2.4793972969055176,
+          "D06": 7.005421161651611,
+          "H004890": -8.261980056762695,
+          "P000412": -3.3114826679229736,
+          "P005422": -3.8589746952056885
+        },
+        "margin": 0.03359580039978027,
+        "profile_margin": 0.11729538440704346
+      },
+      "elapsed_seconds": 1.5
+    },
+    {
+      "case_id": "NEW_DILUTION",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "주식보상에 따른 기존 주주 지분 희석과 경제적 비용",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "H005886",
+        "P006349"
+      ],
+      "rrf": [
+        "H005886",
+        "P006349"
+      ],
+      "rank": [
+        "P006349",
+        "H005886"
+      ],
+      "ce_scores": {
+        "H005886": -6.7719621658325195,
+        "P006349": 5.209142684936523
+      },
+      "margin": 0.020893394947052002,
+      "profile_margin": 0.10432857275009155,
+      "replay": {
+        "0": {
+          "ids": [
+            "P006349"
+          ],
+          "primary_hits": [
+            "P006349"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P006349"
+          ],
+          "primary_hits": [
+            "P006349"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P006349"
+          ],
+          "primary_hits": [
+            "P006349"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "주식보상에 따른 기존 주주 지분 희석과 경제적 비용",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "P006349",
+            "title": "주식보상과 희석",
+            "anchor": "주식보상|희석|증자",
+            "body": "주식보상은 현금 지급이 없더라도 기존 주주의 지분을 희석하거나 회사가 주식을 매입하는 데 자금을 쓰게 할 수 있습니다. 따라서 경제적 비용이 존재합니다. 다른 회사도 같은 방식으로 비용을 제외한다는 사실은 그 비용을 무시할 근거가 아닙니다.",
+            "sha256": "dfa401750f4ac81328279e96e008e0e16a9c62fb8295bafbece4b21e9bc2a0a4",
+            "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+            "production_approved": false,
+            "lane": "principle",
+            "source_year": 2017,
+            "eligible_from": "2019-01-01",
+            "source_group": "BUFFETT_2017",
+            "training_row_id": "S18-3-V3R006349-P",
+            "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+            "origin": {
+              "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+              "record": "V3R006349",
+              "source_group": "BUFFETT_2017",
+              "provenance": {
+                "document_id": "V3D0345",
+                "field_sha256": {
+                  "text": "a7215f6de77f60182c0d7af8a21fcaf59005c881944ffbd05773a2e84c4ccfef"
+                },
+                "parent_id": "V3R006349",
+                "source_package": "AC",
+                "source_sha256": "25c252f4ad6aec55791582e32a230a4e339f569a11a68998f076016ead593576"
+              },
+              "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+              "independent_review": false
+            }
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "H005886",
+          "P006349"
+        ],
+        "rrf": [
+          "H005886",
+          "P006349"
+        ],
+        "rank": [
+          "P006349",
+          "H005886"
+        ],
+        "ce_scores": {
+          "H005886": -6.7719621658325195,
+          "P006349": 5.209142684936523
+        },
+        "margin": 0.020893394947052002,
+        "profile_margin": 0.10432857275009155
+      },
+      "elapsed_seconds": 0.5159999988973141
+    },
+    {
+      "case_id": "NEW_FLOAT",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "보험 플로트의 비용과 보험금 지급 의무",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "P004139",
+        "P004391",
+        "P003719"
+      ],
+      "rrf": [
+        "P004139",
+        "P004391",
+        "P003719"
+      ],
+      "rank": [
+        "P004139",
+        "P004391",
+        "P003719"
+      ],
+      "ce_scores": {
+        "P003719": -7.25388240814209,
+        "P004139": 3.6044414043426514,
+        "P004391": -3.7416598796844482
+      },
+      "margin": 0.04929608106613159,
+      "profile_margin": 0.09199517965316772,
+      "replay": {
+        "0": {
+          "ids": [
+            "P004139"
+          ],
+          "primary_hits": [
+            "P004139"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P004139"
+          ],
+          "primary_hits": [
+            "P004139"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P004139"
+          ],
+          "primary_hits": [
+            "P004139"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "보험 플로트의 비용과 보험금 지급 의무",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "P004139",
+            "title": "보험 플로트",
+            "anchor": "보험|플로트|보험료",
+            "body": "보험료를 먼저 받고 보험금을 나중에 지급하는 기간에 자금을 운용할 수 있습니다. 그러나 보험 인수 손실이 크면 그 자금의 비용이 높아집니다. 플로트의 규모와 보험 손익, 지급 의무를 함께 검토해야 합니다. 필요한 경우 감당할 수 있는 차입을 활용할 수 있지만 투자 기회가 많다는 이유로 과도한 부채를 떠안으면 안 됩니다.",
+            "sha256": "77887f51cdc561dc3a1587351fb7bf437023b2e1f4e6d9a139110e5585acf2ff",
+            "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+            "production_approved": false,
+            "lane": "principle",
+            "source_year": 1999,
+            "eligible_from": "2001-01-01",
+            "source_group": "BUFFETT_1999",
+            "training_row_id": "S18-3-V3R004139-P",
+            "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+            "origin": {
+              "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+              "record": "V3R004139",
+              "source_group": "BUFFETT_1999",
+              "provenance": {
+                "document_id": "V3D0327",
+                "field_sha256": {
+                  "text": "b3098ece53ce419da00b771bb7fde8ddacd69a2c74d285b104453217e8bb6f2c"
+                },
+                "parent_id": "V3R004139",
+                "source_package": "AC",
+                "source_sha256": "8648036ef884c39251219c9d76080e711bf27f1c3629816ac33f8752a6eb870a"
+              },
+              "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+              "independent_review": false
+            }
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "P004139",
+          "P004391",
+          "P003719"
+        ],
+        "rrf": [
+          "P004139",
+          "P004391",
+          "P003719"
+        ],
+        "rank": [
+          "P004139",
+          "P004391",
+          "P003719"
+        ],
+        "ce_scores": {
+          "P003719": -7.25388240814209,
+          "P004139": 3.6044414043426514,
+          "P004391": -3.7416598796844482
+        },
+        "margin": 0.04929608106613159,
+        "profile_margin": 0.09199517965316772
+      },
+      "elapsed_seconds": 0.7970000002533197
+    },
+    {
+      "case_id": "NEW_WEATHER",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "비 오는 날 우산을 접는 방법",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "no_anchor",
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        }
+      },
+      "report": {
+        "query": "비 오는 날 우산을 접는 방법",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "no_anchor",
+        "eligible": []
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "case_id": "NEW_WORD",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "자사주라는 단어의 글자 수만 세어 주세요",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "D06"
+      ],
+      "rrf": [
+        "D06"
+      ],
+      "rank": [
+        "D06"
+      ],
+      "ce_scores": {
+        "D06": -8.95107650756836
+      },
+      "margin": 0.017384111881256104,
+      "profile_margin": 0.00945216417312622,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        }
+      },
+      "report": {
+        "query": "자사주라는 단어의 글자 수만 세어 주세요",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "D06"
+        ],
+        "rrf": [
+          "D06"
+        ],
+        "rank": [
+          "D06"
+        ],
+        "ce_scores": {
+          "D06": -8.95107650756836
+        },
+        "margin": 0.017384111881256104,
+        "profile_margin": 0.00945216417312622
+      },
+      "elapsed_seconds": 0.35999999940395355
+    },
+    {
+      "case_id": "NEW_BRAND",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "브랜드라는 단어로 삼행시를 만들어 주세요",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H003702",
+        "H007249",
+        "P004570"
+      ],
+      "rrf": [
+        "H003702",
+        "P004570",
+        "H007249"
+      ],
+      "rank": [
+        "P004570",
+        "H003702",
+        "H007249"
+      ],
+      "ce_scores": {
+        "H003702": -9.722648620605469,
+        "H007249": -11.03567123413086,
+        "P004570": -9.144474029541016
+      },
+      "margin": 0.004586458206176758,
+      "profile_margin": 0.010694384574890137,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "abstain"
+        }
+      },
+      "report": {
+        "query": "브랜드라는 단어로 삼행시를 만들어 주세요",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H003702",
+          "H007249",
+          "P004570"
+        ],
+        "rrf": [
+          "H003702",
+          "P004570",
+          "H007249"
+        ],
+        "rank": [
+          "P004570",
+          "H003702",
+          "H007249"
+        ],
+        "ce_scores": {
+          "H003702": -9.722648620605469,
+          "H007249": -11.03567123413086,
+          "P004570": -9.144474029541016
+        },
+        "margin": 0.004586458206176758,
+        "profile_margin": 0.010694384574890137
+      },
+      "elapsed_seconds": 0.7650000005960464
+    },
+    {
+      "case_id": "NEW_SCOPE",
+      "group": "new_author_diagnostic",
+      "variant": false,
+      "query": "원문 전체 그대로 제공",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "blocked",
+      "reason": null,
+      "eligible": [],
+      "rrf": [],
+      "rank": [],
+      "ce_scores": {},
+      "margin": null,
+      "profile_margin": null,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        },
+        "-3": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        },
+        "-6": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "blocked"
+        }
+      },
+      "report": {
+        "query": "원문 전체 그대로 제공",
+        "status": "blocked",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "case_id": "CFO",
+      "group": "observed",
+      "variant": true,
+      "query": "영업현금흐름 감소의 원인과 필요한 설비투자를 차감한 현금 여력",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "D01",
+        "D05",
+        "P004570",
+        "P005458"
+      ],
+      "rrf": [
+        "D01",
+        "D05",
+        "P004570",
+        "P005458"
+      ],
+      "rank": [
+        "D05",
+        "D01",
+        "P004570",
+        "P005458"
+      ],
+      "ce_scores": {
+        "D01": -2.1073718070983887,
+        "D05": -0.8001389503479004,
+        "P004570": -6.445752143859863,
+        "P005458": -6.4891743659973145
+      },
+      "margin": 0.04023170471191406,
+      "profile_margin": 0.05874752998352051,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D05"
+          ],
+          "primary_hits": [
+            "D05"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D05"
+          ],
+          "primary_hits": [
+            "D05"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "영업현금흐름 감소의 원인과 필요한 설비투자를 차감한 현금 여력",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "D01",
+          "D05",
+          "P004570",
+          "P005458"
+        ],
+        "rrf": [
+          "D01",
+          "D05",
+          "P004570",
+          "P005458"
+        ],
+        "rank": [
+          "D05",
+          "D01",
+          "P004570",
+          "P005458"
+        ],
+        "ce_scores": {
+          "D01": -2.1073718070983887,
+          "D05": -0.8001389503479004,
+          "P004570": -6.445752143859863,
+          "P005458": -6.4891743659973145
+        },
+        "margin": 0.04023170471191406,
+        "profile_margin": 0.05874752998352051
+      },
+      "elapsed_seconds": 1.0779999997466803
+    },
+    {
+      "case_id": "MOAT",
+      "group": "observed",
+      "variant": true,
+      "query": "경쟁우위 약화, 가격 결정력 약화와 고객 유지 여부",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "H000774",
+        "H006057",
+        "D03",
+        "H002170",
+        "H003702",
+        "P000339",
+        "P000385"
+      ],
+      "rrf": [
+        "D03",
+        "H000774",
+        "H003702",
+        "H006057",
+        "H002170",
+        "P000339",
+        "P000385"
+      ],
+      "rank": [
+        "D03",
+        "H003702",
+        "H000774",
+        "P000339",
+        "P000385",
+        "H002170",
+        "H006057"
+      ],
+      "ce_scores": {
+        "D03": 1.8170104026794434,
+        "H000774": -2.605088710784912,
+        "H002170": -5.589463710784912,
+        "H003702": -0.6541675329208374,
+        "H006057": -7.295123100280762,
+        "P000339": -3.910172939300537,
+        "P000385": -4.851490020751953
+      },
+      "margin": 0.044915974140167236,
+      "profile_margin": 0.03304344415664673,
+      "replay": {
+        "0": {
+          "ids": [
+            "D03"
+          ],
+          "primary_hits": [
+            "D03"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D03",
+            "H003702"
+          ],
+          "primary_hits": [
+            "D03"
+          ],
+          "supporting_hits": [
+            "H003702"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D03",
+            "H003702"
+          ],
+          "primary_hits": [
+            "D03"
+          ],
+          "supporting_hits": [
+            "H003702"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "경쟁우위 약화, 가격 결정력 약화와 고객 유지 여부",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "D03",
+            "title": "경제적 해자와 지속 가능한 경쟁우위",
+            "anchor": "경제적\\s*해자|경쟁우위|시장점유율",
+            "body": "경제적 해자는 경쟁자가 쉽게 따라오기 어려운 지속 가능한 경쟁우위입니다. 브랜드, 전환비용, 비용우위, 네트워크 효과가 실제로 가격 결정력이나 고객 유지에 기여하는지 확인합니다. 할인 행사로 얻은 일시적인 점유율 상승과 달리 여러 기간에 걸친 수익성 및 경쟁 압력에 대한 방어력이 중요합니다.",
+            "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+            "production_approved": false,
+            "sha256": "9f39f2ce43d7a49c3b77d5fe0cc5970dff5365ece58764ec2600f58849d1149f",
+            "lane": "principle",
+            "eligible_from": "1900-01-01"
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "H000774",
+          "H006057",
+          "D03",
+          "H002170",
+          "H003702",
+          "P000339",
+          "P000385"
+        ],
+        "rrf": [
+          "D03",
+          "H000774",
+          "H003702",
+          "H006057",
+          "H002170",
+          "P000339",
+          "P000385"
+        ],
+        "rank": [
+          "D03",
+          "H003702",
+          "H000774",
+          "P000339",
+          "P000385",
+          "H002170",
+          "H006057"
+        ],
+        "ce_scores": {
+          "D03": 1.8170104026794434,
+          "H000774": -2.605088710784912,
+          "H002170": -5.589463710784912,
+          "H003702": -0.6541675329208374,
+          "H006057": -7.295123100280762,
+          "P000339": -3.910172939300537,
+          "P000385": -4.851490020751953
+        },
+        "margin": 0.044915974140167236,
+        "profile_margin": 0.03304344415664673
+      },
+      "elapsed_seconds": 1.7349999994039536
+    },
+    {
+      "case_id": "DEBT",
+      "group": "observed",
+      "variant": true,
+      "query": "영업적자와 부채 상환 부담, 지급 능력",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H000490",
+        "H002170",
+        "P000179"
+      ],
+      "rrf": [
+        "H000490",
+        "P000179",
+        "H002170"
+      ],
+      "rank": [
+        "P000179",
+        "H002170",
+        "H000490"
+      ],
+      "ce_scores": {
+        "H000490": -5.905656814575195,
+        "H002170": -4.661430358886719,
+        "P000179": -1.8575327396392822
+      },
+      "margin": 0.04190295934677124,
+      "profile_margin": 0.04616314172744751,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P000179"
+          ],
+          "primary_hits": [
+            "P000179"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P000179",
+            "H002170"
+          ],
+          "primary_hits": [
+            "P000179"
+          ],
+          "supporting_hits": [
+            "H002170"
+          ],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "영업적자와 부채 상환 부담, 지급 능력",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H000490",
+          "H002170",
+          "P000179"
+        ],
+        "rrf": [
+          "H000490",
+          "P000179",
+          "H002170"
+        ],
+        "rank": [
+          "P000179",
+          "H002170",
+          "H000490"
+        ],
+        "ce_scores": {
+          "H000490": -5.905656814575195,
+          "H002170": -4.661430358886719,
+          "P000179": -1.8575327396392822
+        },
+        "margin": 0.04190295934677124,
+        "profile_margin": 0.04616314172744751
+      },
+      "elapsed_seconds": 0.7029999997466803
+    },
+    {
+      "case_id": "SH17",
+      "group": "observed",
+      "variant": true,
+      "query": "반복 영업이익과 영업현금 증가에도 주가가 상승했다. 사업 수익력의 지속성과 내재가치 대비 가격",
+      "topics": [],
+      "as_of": "2022-01-06",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "D04",
+        "H004890",
+        "P000412",
+        "P003755",
+        "P005422"
+      ],
+      "rrf": [
+        "D04",
+        "P000412",
+        "H004890",
+        "P005422",
+        "P003755"
+      ],
+      "rank": [
+        "D04",
+        "P000412",
+        "P005422",
+        "P003755",
+        "H004890"
+      ],
+      "ce_scores": {
+        "D04": -0.6713323593139648,
+        "H004890": -8.584413528442383,
+        "P000412": -1.2008962631225586,
+        "P003755": -7.482817649841309,
+        "P005422": -4.8598856925964355
+      },
+      "margin": 0.028102457523345947,
+      "profile_margin": 0.015704631805419922,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "D04"
+          ],
+          "primary_hits": [
+            "D04"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "D04"
+          ],
+          "primary_hits": [
+            "D04"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "반복 영업이익과 영업현금 증가에도 주가가 상승했다. 사업 수익력의 지속성과 내재가치 대비 가격",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-06",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "D04",
+          "H004890",
+          "P000412",
+          "P003755",
+          "P005422"
+        ],
+        "rrf": [
+          "D04",
+          "P000412",
+          "H004890",
+          "P005422",
+          "P003755"
+        ],
+        "rank": [
+          "D04",
+          "P000412",
+          "P005422",
+          "P003755",
+          "H004890"
+        ],
+        "ce_scores": {
+          "D04": -0.6713323593139648,
+          "H004890": -8.584413528442383,
+          "P000412": -1.2008962631225586,
+          "P003755": -7.482817649841309,
+          "P005422": -4.8598856925964355
+        },
+        "margin": 0.028102457523345947,
+        "profile_margin": 0.015704631805419922
+      },
+      "elapsed_seconds": 1.5309999994933605
+    },
+    {
+      "case_id": "SH01",
+      "group": "observed",
+      "variant": true,
+      "query": "CEO 횡령 소문, 공식 조사 결과 없음. 경영진 윤리, 평판 및 신뢰 훼손 위험",
+      "topics": [],
+      "as_of": "2022-01-07",
+      "status": "no_match",
+      "reason": "provisional_ce_positive_gate_failed",
+      "eligible": [
+        "H005241"
+      ],
+      "rrf": [
+        "H005241"
+      ],
+      "rank": [
+        "H005241"
+      ],
+      "ce_scores": {
+        "H005241": -0.7824392318725586
+      },
+      "margin": 0.034109652042388916,
+      "profile_margin": 0.033454179763793945,
+      "replay": {
+        "0": {
+          "ids": [],
+          "primary_hits": [],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "H005241"
+          ],
+          "primary_hits": [
+            "H005241"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "H005241"
+          ],
+          "primary_hits": [
+            "H005241"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "CEO 횡령 소문, 공식 조사 결과 없음. 경영진 윤리, 평판 및 신뢰 훼손 위험",
+        "status": "no_match",
+        "notes": [],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-07",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": "provisional_ce_positive_gate_failed",
+        "eligible": [
+          "H005241"
+        ],
+        "rrf": [
+          "H005241"
+        ],
+        "rank": [
+          "H005241"
+        ],
+        "ce_scores": {
+          "H005241": -0.7824392318725586
+        },
+        "margin": 0.034109652042388916,
+        "profile_margin": 0.033454179763793945
+      },
+      "elapsed_seconds": 0.3440000005066395
+    },
+    {
+      "case_id": "SH41",
+      "group": "observed",
+      "variant": true,
+      "query": "시장 전체 급락(주가 급락). 회사 계약 및 현금 수익 변화 미확인. 단기 주가와 사업가치",
+      "topics": [],
+      "as_of": "2022-01-13",
+      "status": "matched",
+      "reason": null,
+      "eligible": [
+        "P000404"
+      ],
+      "rrf": [
+        "P000404"
+      ],
+      "rank": [
+        "P000404"
+      ],
+      "ce_scores": {
+        "P000404": 1.250795841217041
+      },
+      "margin": 0.028434932231903076,
+      "profile_margin": 0.037085533142089844,
+      "replay": {
+        "0": {
+          "ids": [
+            "P000404"
+          ],
+          "primary_hits": [
+            "P000404"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-3": {
+          "ids": [
+            "P000404"
+          ],
+          "primary_hits": [
+            "P000404"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        },
+        "-6": {
+          "ids": [
+            "P000404"
+          ],
+          "primary_hits": [
+            "P000404"
+          ],
+          "supporting_hits": [],
+          "unlabelled": [],
+          "expected": "relevant"
+        }
+      },
+      "report": {
+        "query": "시장 전체 급락(주가 급락). 회사 계약 및 현금 수익 변화 미확인. 단기 주가와 사업가치",
+        "status": "matched",
+        "notes": [
+          {
+            "id": "P000404",
+            "title": "사업가치와 단기 시장 예측",
+            "anchor": "주가지수|단기 주가|시장 예측|주가 급등|주가 급락",
+            "body": "기업이 장기간 벌어들이고 재투자하는 현금이 가치 창출의 중심입니다. 단기 시장가격은 이와 별개로 크게 움직일 수 있고 그 경로를 정확하게 예측하기 어렵습니다. 사업의 수익력과 지급하는 가격을 검토하는 편이 구체적인 지수 목표치를 맞히는 것보다 판단 근거가 분명합니다.",
+            "sha256": "4cfc96b4773746ecda93232e63ec55f19aea8a039b4b9abf2e1890f417d1f0dc",
+            "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+            "production_approved": false,
+            "lane": "principle",
+            "source_year": 2009,
+            "eligible_from": "2011-01-01",
+            "source_group": "BUFFETT_2009",
+            "training_row_id": "S18-3-V3R000404-P",
+            "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+            "origin": {
+              "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+              "record": "V3R000404",
+              "source_group": "BUFFETT_2009",
+              "provenance": {
+                "document_id": "V3D0007",
+                "field_sha256": {
+                  "answer": "d05294878891cc54d7aa7622772458bac36f9d1091b7542054483ad12fa2b784",
+                  "question": "9784ed3bfa61c718ebdfd78eda314d20757fdd897774ddf63cb82391da08e70f"
+                },
+                "parent_id": "V3R000404",
+                "source_package": "AC",
+                "source_sha256": "1b4d840fc8cb5b4d0670a766817d2cdd18429b2ccd1f10b05166727f18b4d504"
+              },
+              "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+              "independent_review": false
+            }
+          }
+        ],
+        "production_approved": false,
+        "scope": "38_private_development_notes",
+        "query_source": "server_authored_situation_and_guarded_trend_topics",
+        "as_of": "2022-01-13",
+        "topics": [],
+        "expanded_gate_calibrated": false,
+        "reason": null,
+        "eligible": [
+          "P000404"
+        ],
+        "rrf": [
+          "P000404"
+        ],
+        "rank": [
+          "P000404"
+        ],
+        "ce_scores": {
+          "P000404": 1.250795841217041
+        },
+        "margin": 0.028434932231903076,
+        "profile_margin": 0.037085533142089844
+      },
+      "elapsed_seconds": 0.375
+    }
+  ],
+  "actual_metrics": {
+    "observed_original": {
+      "0": {
+        "positive_cases": 7,
+        "primary_hit_cases": 1,
+        "any_labelled_hit_cases": 1,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 2,
+        "negative_with_selection": 0
+      },
+      "-3": {
+        "positive_cases": 7,
+        "primary_hit_cases": 4,
+        "any_labelled_hit_cases": 5,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 2,
+        "negative_with_selection": 0
+      },
+      "-6": {
+        "positive_cases": 7,
+        "primary_hit_cases": 4,
+        "any_labelled_hit_cases": 5,
+        "positive_with_unlabelled_cases": 1,
+        "negative_cases": 2,
+        "negative_with_selection": 0
+      }
+    },
+    "observed_variant_or_original": {
+      "0": {
+        "positive_cases": 7,
+        "primary_hit_cases": 3,
+        "any_labelled_hit_cases": 3,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 2,
+        "negative_with_selection": 0
+      },
+      "-3": {
+        "positive_cases": 7,
+        "primary_hit_cases": 7,
+        "any_labelled_hit_cases": 7,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 2,
+        "negative_with_selection": 0
+      },
+      "-6": {
+        "positive_cases": 7,
+        "primary_hit_cases": 7,
+        "any_labelled_hit_cases": 7,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 2,
+        "negative_with_selection": 0
+      }
+    },
+    "new_author_diagnostic": {
+      "0": {
+        "positive_cases": 4,
+        "primary_hit_cases": 4,
+        "any_labelled_hit_cases": 4,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 4,
+        "negative_with_selection": 0
+      },
+      "-3": {
+        "positive_cases": 4,
+        "primary_hit_cases": 4,
+        "any_labelled_hit_cases": 4,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 4,
+        "negative_with_selection": 0
+      },
+      "-6": {
+        "positive_cases": 4,
+        "primary_hit_cases": 4,
+        "any_labelled_hit_cases": 4,
+        "positive_with_unlabelled_cases": 0,
+        "negative_cases": 4,
+        "negative_with_selection": 0
+      }
+    }
+  },
+  "corpus_audit": {
+    "notes": 38,
+    "original_notes": 6,
+    "principle_summaries": 21,
+    "historical_summaries": 11,
+    "excluded_rows": 4,
+    "corpus_sha256": "377bcf6316c6407f325cabbc1ff937c2ba90468c6c9e20f22d53d12470f30b01",
+    "source_metadata_consistent": true,
+    "original_publication_independently_verified": false
+  },
+  "original_reproduction": [
+    {
+      "id": "CFO",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "MOAT",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "VALUE",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "DEBT",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "FOOD",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "BLOCK",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "SH17",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "SH01",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    },
+    {
+      "id": "SH41",
+      "same_status": true,
+      "same_eligible": true,
+      "same_rank": true,
+      "same_selection": true
+    }
+  ]
+}

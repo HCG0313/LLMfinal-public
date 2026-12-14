@@ -1,0 +1,60 @@
+{
+  "stage": "19-9-6-1",
+  "case_id": "SH17",
+  "actual_source_sha256": "8572cd88ee892912d2433000d70b31bf5909ad7a79fdf1a984f544b31cb6cea9",
+  "old_messages_reproduced_exactly": true,
+  "all_five_financial_market_reports_equal": true,
+  "rag_notes_count": 0,
+  "scope": "same recorded SH17 context, character counts of system/user content only; new actual tokenizer counts and actual GPU generations pending",
+  "rows": [
+    {
+      "role": "buffett",
+      "attempt": 1,
+      "old_chars": 4390,
+      "new_chars": 2329,
+      "character_reduction_pct": 46.9476,
+      "old_utf8_bytes": 8354,
+      "new_utf8_bytes": 4442,
+      "old_actual_input_tokens": 3347,
+      "new_input_tokens": null,
+      "old_messages_sha256": "a9dffc85c5dae963f71a323adf9310c687d7ecd07904e00f48cac9b70af9f52b",
+      "new_messages_sha256": "49663634c802f6e77b039a5d28cab5cf0e6b330806c7b583e076abb08984f6e5",
+      "new_user_sha256": "d8e518bd04fb6e7987248d09215535e0605dc823b97ba0a05011035c1ccc1d8c",
+      "old_output_issues": []
+    },
+    {
+      "role": "shadow",
+      "attempt": 1,
+      "old_chars": 4376,
+      "new_chars": 2321,
+      "character_reduction_pct": 46.9607,
+      "old_utf8_bytes": 8318,
+      "new_utf8_bytes": 4420,
+      "old_actual_input_tokens": 3332,
+      "new_input_tokens": null,
+      "old_messages_sha256": "a4c243aa1b9ec6e7496582a2fd9d65e34556f2f4025b2fdc9d49d53f36022d47",
+      "new_messages_sha256": "8c946540b370819d4496d2cfd16cd9b7f3dd9c1c657a9ee58597ec94f437d270",
+      "new_user_sha256": "d8e518bd04fb6e7987248d09215535e0605dc823b97ba0a05011035c1ccc1d8c",
+      "old_output_issues": [
+        "INCOMPLETE_GENERATION"
+      ]
+    },
+    {
+      "role": "shadow",
+      "attempt": 2,
+      "old_chars": 4426,
+      "new_chars": 2389,
+      "character_reduction_pct": 46.0235,
+      "old_utf8_bytes": 8436,
+      "new_utf8_bytes": 4582,
+      "old_actual_input_tokens": 3371,
+      "new_input_tokens": null,
+      "old_messages_sha256": "db9dc1b605e4d37346370050aaa7316fcc5ee0a68824291576fe773d6b89c7eb",
+      "new_messages_sha256": "bb15be06827013aa1baa990ccbc5fb2cb03c66689551cd0305d15acfeb442525",
+      "new_user_sha256": "d8e518bd04fb6e7987248d09215535e0605dc823b97ba0a05011035c1ccc1d8c",
+      "old_output_issues": [
+        "INCOMPLETE_GENERATION"
+      ]
+    }
+  ]
+}

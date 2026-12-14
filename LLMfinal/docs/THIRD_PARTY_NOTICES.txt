@@ -1,0 +1,22 @@
+LLMfinal V07 제출본의 프로젝트 산출물과 외부 구성요소
+
+1. 프로젝트 산출물
+   게임 코드, 가상 사건 및 교육용 가상 재무 입력, 추가학습 문답과 LoRA 어댑터,
+   비교 평가와 최종 발표 자료는 학교 프로젝트 산출물이다.
+   아래 기반 모델·검색 모델, 인용 자료, 외부 라이브러리는 프로젝트가 개발한 것이 아니다.
+
+2. 외부 모델 및 오픈소스 라이브러리
+   Qwen/Qwen3-4B: https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c
+   intfloat/multilingual-e5-small: https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3
+   BAAI/bge-reranker-v2-m3: https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/b9a8f459d786a86f171264d4b075572506495226
+   MODEL_PINS.json 및 rag_runtime/SEARCH_PINS.json에 리비전과 SHA-256을 기록했다.
+   대용량 공개 모델의 원본 가중치는 Git에 복제하지 않고 정해진 리비전에서 복원한다.
+   Python 라이브러리는 requirements-smoke.txt와 requirements-gpu.txt에 기재했다.
+   외부 모델 및 라이브러리에는 원 배포처의 라이선스와 이용 조건이 각각 적용된다.
+
+3. 연구·교육 자료
+   버크셔 해서웨이 주주서한, Investor.gov 등의 출처와 프로젝트 해설·합성 문답을 구분한다.
+   검색 자료 감사 파일: package/Step19_게임_실행/game_runtime/rag_runtime/EXPANDED_SOURCE_AUDIT.json
+   해설·합성 문답은 독립 전문가 검수가 완료된 자료가 아니다.
+   원자료 권리는 각 권리자에게 있으며, 공개 열람은 추가 재배포 권한을 부여하지 않는다.
+   타인의 발표 자료는 제출하지 않으며, 프로젝트 코드에 일괄 라이선스를 새로 부여하지 않았다.

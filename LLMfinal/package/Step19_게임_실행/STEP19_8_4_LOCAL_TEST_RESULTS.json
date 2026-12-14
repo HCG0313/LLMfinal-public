@@ -1,0 +1,51 @@
+{
+  "stage": "19-8-4",
+  "base_package_sha256": "7484863e01ff1cdbd38b0027255653443532c4b7b15660363743a3f991d37e67",
+  "unittest": {
+    "passed": 118,
+    "total": 118,
+    "previous": 111,
+    "new": 7
+  },
+  "generation_markup_checks": 3,
+  "finance_markup_checks": 3,
+  "saved_v04_recall_technical_flags": {
+    "S196-003": [
+      "REPEATED_SENTENCE",
+      "INSTRUCTION_COPY"
+    ],
+    "S196-008": [
+      "REPEATED_SENTENCE"
+    ],
+    "S196-011": [
+      "INCOMPLETE_GENERATION",
+      "REPEATED_SENTENCE",
+      "REPEATED_SPAN",
+      "INSTRUCTION_COPY"
+    ]
+  },
+  "diagnostic_thresholds": {
+    "token_repeat12": 0.3,
+    "char_repeat24": 0.3
+  },
+  "thresholds_calibrated": false,
+  "new_files": [
+    "game_runtime/generation_quality.py",
+    "game_runtime/test_generation_quality.py",
+    "game_runtime/test_generation_review_markup.cjs",
+    "STEP19_8_4_LOCAL_TEST_RESULTS.json"
+  ],
+  "modified": [
+    "README_SCHOOL.txt",
+    "game_runtime/independent_mentors.py",
+    "game_runtime/shareholder_v5/service.py",
+    "game_runtime/web/duel.js"
+  ],
+  "unchanged_previous_files": 100,
+  "excluded_generated_test_sessions": 25,
+  "actual_search_model_run": false,
+  "actual_gpu_generation": false,
+  "actual_browser_run": false,
+  "semantic_correctness_verified": false,
+  "production_approved": false
+}

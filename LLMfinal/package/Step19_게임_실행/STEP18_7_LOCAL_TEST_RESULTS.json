@@ -1,0 +1,12 @@
+{
+  "scope": "local_development_only",
+  "independent_contract_fixture": 7,
+  "judgment": 10,
+  "rag_stub": 9,
+  "actual_finance": 5,
+  "legacy_game_fixture": 27,
+  "total_passed": 58,
+  "actual_gpu": false,
+  "actual_browser_render": false,
+  "production_approved": false
+}

@@ -1,0 +1,2961 @@
+{
+  "stage": "17-3",
+  "scope": "private_development",
+  "school_gpu_executed": false,
+  "rag_connected": false,
+  "semantic_review_completed": false,
+  "original_game_regression_passed": 27,
+  "financial_unittest_passed": 5,
+  "test_environment": "local CPU; original regression uses model test doubles; PEFT stub only for import",
+  "asgi_checks": [
+    "missing cookie denied",
+    "existing HTML 200",
+    "lobby not_started",
+    "demo begin 200",
+    "current published report year 2020 and 7 calculations",
+    "same calculation in both real prompt-builder outputs",
+    "foreign Host denied",
+    "model status loading"
+  ],
+  "reports": [
+    {
+      "status": "ok",
+      "symbol": "LUMI",
+      "as_of": "2020-02-21",
+      "year": 2019,
+      "published": "2020-02-21",
+      "synthetic": true,
+      "calculations": [
+        {
+          "formula_id": "K01",
+          "label": "계산 자본",
+          "display": "583.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2019-K01",
+            "formula_id": "K01",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "assets": {
+                "value": "1033",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:assets; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              },
+              "liabilities": {
+                "value": "450",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:liabilities; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K01",
+            "request_id": "GAME-LUMI-2019-K01",
+            "request_sha256": "58d9ec0bfb526f3e7caecd05f1fba31a9a6e15488160f814eef828227f6cd00f",
+            "results": [
+              {
+                "name": "value",
+                "value": "583000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Accounting identity alone does not establish solvency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "E=A−L",
+            "result_sha256": "59359acf2e6e8208e61fbbad38b8349c316ceeca8fd8876030f102ff06002291"
+          }
+        },
+        {
+          "formula_id": "K03",
+          "label": "매출총이익률",
+          "display": "39.20%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2019-K03",
+            "formula_id": "K03",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "revenue": {
+                "value": "1250",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:revenue; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "cogs": {
+                "value": "760",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:cogs; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K03",
+            "request_id": "GAME-LUMI-2019-K03",
+            "request_sha256": "d8e501bffd01ae27784556570569247dab798897c36cd64d30daf1f469838689",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.392",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Gross margin is not operating margin or cash flow. Negative gross margin is possible.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "(Revenue−COGS)/Revenue",
+            "result_sha256": "9315330053ad17b75aa6cf294a93d8ec917221baf34a3fcd57d1127f8777060b"
+          }
+        },
+        {
+          "formula_id": "K04",
+          "label": "영업이익률",
+          "display": "12.80%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2019-K04",
+            "formula_id": "K04",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "operating_income": {
+                "value": "160",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:operating_income; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "revenue": {
+                "value": "1250",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:revenue; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K04",
+            "request_id": "GAME-LUMI-2019-K04",
+            "request_sha256": "f4e3c810edccce2c83c49ef5eb63c5e6edd46d1382fae751ec186007b2ceeebf",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.128",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Operating margin is not net margin or cash flow.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Operating_income/Revenue",
+            "result_sha256": "66802fa18978673b4df732bc2689eb3713dbb6d07d849f7411fae3706ea48432"
+          }
+        },
+        {
+          "formula_id": "K07",
+          "label": "유동비율",
+          "display": "202.00%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2019-K07",
+            "formula_id": "K07",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "current_assets": {
+                "value": "505",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:current_assets; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              },
+              "current_liabilities": {
+                "value": "250",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:current_liabilities; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K07",
+            "request_id": "GAME-LUMI-2019-K07",
+            "request_sha256": "9e397ee6225cf29725479cfc8444257ba274803062fba4fdad4b132e7a47ff6f",
+            "results": [
+              {
+                "name": "value",
+                "value": "2.02",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Current ratio does not measure payment timing or establish liquidity sufficiency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Current_assets/Current_liabilities",
+            "result_sha256": "0e299008bcdb05c259dd2c798752e83e2e59187f0a842eead1ef3f026ef82fca"
+          }
+        },
+        {
+          "formula_id": "K10",
+          "label": "단순 FCF",
+          "display": "60.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2019-K10",
+            "formula_id": "K10",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31",
+              "cash_capex_basis_confirmed": true
+            },
+            "inputs": {
+              "cfo": {
+                "value": "165",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:cfo; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "capex": {
+                "value": "105",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:capex; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K10",
+            "request_id": "GAME-LUMI-2019-K10",
+            "request_sha256": "5274903bc0f75e5048fb5febf5ad2fcee2d6ae3566a5878bb6c258c79f2953fa",
+            "results": [
+              {
+                "name": "value",
+                "value": "60000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Simple reported CFO less cash CAPEX; not FCFF, FCFE or owner earnings. No automatic normalization.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.4.1",
+            "formula": "CFO−Cash_CAPEX",
+            "result_sha256": "6530ec9d38dcef47798a28c4c7ef5a76fee81ac38462d87e88759f5405117fb2"
+          }
+        },
+        {
+          "formula_id": "K34",
+          "label": "이자보상배율",
+          "display": "13.33배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2019-K34",
+            "formula_id": "K34",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31",
+              "same_period_and_interest_scope": true
+            },
+            "inputs": {
+              "ebit": {
+                "value": "160",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:ebit; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "interest": {
+                "value": "12",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2019:interest; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K34",
+            "request_id": "GAME-LUMI-2019-K34",
+            "request_sha256": "e12790559ddc44010303297b4d8e52c6c43726e0f7e4eec11435131b25c5fefb",
+            "results": [
+              {
+                "name": "value",
+                "value": "13.333333333333333333333333333333333333333333333333",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "EBIT interest coverage, not debt maturity coverage or cash liquidity; negative EBIT is possible.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.7.1",
+            "formula": "EBIT/Interest_expense",
+            "result_sha256": "27e3259326623eebda5bf792e882604a9a910cbe84ac0073e084271e241fc824"
+          }
+        }
+      ]
+    },
+    {
+      "status": "ok",
+      "symbol": "LUMI",
+      "as_of": "2021-02-19",
+      "year": 2020,
+      "published": "2021-02-19",
+      "synthetic": true,
+      "calculations": [
+        {
+          "formula_id": "K01",
+          "label": "계산 자본",
+          "display": "692.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K01",
+            "formula_id": "K01",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "assets": {
+                "value": "1179",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:assets; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              },
+              "liabilities": {
+                "value": "487",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:liabilities; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K01",
+            "request_id": "GAME-LUMI-2020-K01",
+            "request_sha256": "4d32758d51a5f789f6e2ad70a77d5840b11dcedb0950e3e2d6b88d151594c34c",
+            "results": [
+              {
+                "name": "value",
+                "value": "692000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Accounting identity alone does not establish solvency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "E=A−L",
+            "result_sha256": "bb6703ca56b23cbd1a4987c30b94d97387719e55d76cdd9fb76ed8b2b439e7b9"
+          }
+        },
+        {
+          "formula_id": "K03",
+          "label": "매출총이익률",
+          "display": "40.43%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K03",
+            "formula_id": "K03",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "revenue": {
+                "value": "1410",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:revenue; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "cogs": {
+                "value": "840",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:cogs; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K03",
+            "request_id": "GAME-LUMI-2020-K03",
+            "request_sha256": "06ca54c4b2217f5809ec84061f2637936f47f709df9b9fd6224cf5eed94115c1",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.40425531914893617021276595744680851063829787234043",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Gross margin is not operating margin or cash flow. Negative gross margin is possible.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "(Revenue−COGS)/Revenue",
+            "result_sha256": "71e833a2336cfd38106e0dcbaf1556056d4df55677acdf0f1e707870bbcf0c0c"
+          }
+        },
+        {
+          "formula_id": "K04",
+          "label": "영업이익률",
+          "display": "14.54%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K04",
+            "formula_id": "K04",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "operating_income": {
+                "value": "205",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:operating_income; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "revenue": {
+                "value": "1410",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:revenue; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K04",
+            "request_id": "GAME-LUMI-2020-K04",
+            "request_sha256": "baea06c88c7fed1e9aebc4933ea69ff24ee36989489ab9c6f563640f0c1295f7",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.14539007092198581560283687943262411347517730496454",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Operating margin is not net margin or cash flow.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Operating_income/Revenue",
+            "result_sha256": "e33dd80c5f5d667cb36365d9af131609d1af540380bbb9beb5611e4b2ff27566"
+          }
+        },
+        {
+          "formula_id": "K07",
+          "label": "유동비율",
+          "display": "208.57%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K07",
+            "formula_id": "K07",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "current_assets": {
+                "value": "584",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:current_assets; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              },
+              "current_liabilities": {
+                "value": "280",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:current_liabilities; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K07",
+            "request_id": "GAME-LUMI-2020-K07",
+            "request_sha256": "a08f902d98c44871aa0a3d6975debc893b49b64c0bd6f0f88a494eb6359cc80b",
+            "results": [
+              {
+                "name": "value",
+                "value": "2.0857142857142857142857142857142857142857142857143",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Current ratio does not measure payment timing or establish liquidity sufficiency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Current_assets/Current_liabilities",
+            "result_sha256": "0104eac0c48f6b4c9451d0e7e55320d88ec26058b869b8945ceeedce913ea15f"
+          }
+        },
+        {
+          "formula_id": "K10",
+          "label": "단순 FCF",
+          "display": "63.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K10",
+            "formula_id": "K10",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31",
+              "cash_capex_basis_confirmed": true
+            },
+            "inputs": {
+              "cfo": {
+                "value": "188",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:cfo; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "capex": {
+                "value": "125",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:capex; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K10",
+            "request_id": "GAME-LUMI-2020-K10",
+            "request_sha256": "abd769f8511f2c4d47f95909578bf0618221e9911dc6433eed71f3d3481f1f03",
+            "results": [
+              {
+                "name": "value",
+                "value": "63000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Simple reported CFO less cash CAPEX; not FCFF, FCFE or owner earnings. No automatic normalization.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.4.1",
+            "formula": "CFO−Cash_CAPEX",
+            "result_sha256": "09904cf394e1d534d8e7943bb8aeacec614fc5be05038e87a5f198a84e877b54"
+          }
+        },
+        {
+          "formula_id": "K34",
+          "label": "이자보상배율",
+          "display": "17.08배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K34",
+            "formula_id": "K34",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31",
+              "same_period_and_interest_scope": true
+            },
+            "inputs": {
+              "ebit": {
+                "value": "205",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:ebit; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "interest": {
+                "value": "12",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:interest; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K34",
+            "request_id": "GAME-LUMI-2020-K34",
+            "request_sha256": "36a4df0eef3913de777996b3068b27a1377b57a18b7bf9be93d6e4048dc16acc",
+            "results": [
+              {
+                "name": "value",
+                "value": "17.083333333333333333333333333333333333333333333333",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "EBIT interest coverage, not debt maturity coverage or cash liquidity; negative EBIT is possible.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.7.1",
+            "formula": "EBIT/Interest_expense",
+            "result_sha256": "dda265bdc8f81b713936f2381ff86d76c113f182e33074da1941ec8e5c0f6e50"
+          }
+        },
+        {
+          "formula_id": "K08",
+          "label": "연간 재고회전율",
+          "display": "5.17배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2020-K08",
+            "formula_id": "K08",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "cogs": {
+                "value": "840",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:cogs; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "inv_begin": {
+                "value": "150",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:inv_begin; synthetic annual exercise data; opening inventory=2019 closing",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "begin"
+              },
+              "inv_end": {
+                "value": "175",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2020:inv_end; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K08",
+            "request_id": "GAME-LUMI-2020-K08",
+            "request_sha256": "c5cd3e8617686cea0128828686d2f1ae878028f089f4da7a4577ab8e5e56461a",
+            "results": [
+              {
+                "name": "value",
+                "value": "5.1692307692307692307692307692307692307692307692308",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Turnover refers to the declared reporting period; no automatic annualization. Seasonality and industry matter.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "COGS/((Inventory_begin+Inventory_end)/2)",
+            "result_sha256": "020ab49a564020cc6df1b4c14cf6d488a01ce2f3a57f492feb29be4c833a6867"
+          }
+        }
+      ]
+    },
+    {
+      "status": "ok",
+      "symbol": "LUMI",
+      "as_of": "2022-02-18",
+      "year": 2021,
+      "published": "2022-02-18",
+      "synthetic": true,
+      "calculations": [
+        {
+          "formula_id": "K01",
+          "label": "계산 자본",
+          "display": "855.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K01",
+            "formula_id": "K01",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "assets": {
+                "value": "1404",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:assets; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              },
+              "liabilities": {
+                "value": "549",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:liabilities; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K01",
+            "request_id": "GAME-LUMI-2021-K01",
+            "request_sha256": "745d394c6b195211275505448bee3c210d3298f461b80b842aa8c219e4ff6da9",
+            "results": [
+              {
+                "name": "value",
+                "value": "855000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Accounting identity alone does not establish solvency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "E=A−L",
+            "result_sha256": "cb8f04fd3bea5523f54cae29359d495029dbb404d43e3b46d8907bcad7a1ad55"
+          }
+        },
+        {
+          "formula_id": "K03",
+          "label": "매출총이익률",
+          "display": "41.42%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K03",
+            "formula_id": "K03",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "revenue": {
+                "value": "1690",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:revenue; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "cogs": {
+                "value": "990",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:cogs; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K03",
+            "request_id": "GAME-LUMI-2021-K03",
+            "request_sha256": "37df90c5af643820ae7e7f35532220a7e6a2a821def6d59fd55a35d9b72ab059",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.41420118343195266272189349112426035502958579881657",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Gross margin is not operating margin or cash flow. Negative gross margin is possible.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "(Revenue−COGS)/Revenue",
+            "result_sha256": "142f617cd3a8da62c71e8d0b0c4fc033dfd3ca9f3707b1ac95dea639b7617efa"
+          }
+        },
+        {
+          "formula_id": "K04",
+          "label": "영업이익률",
+          "display": "17.16%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K04",
+            "formula_id": "K04",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "operating_income": {
+                "value": "290",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:operating_income; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "revenue": {
+                "value": "1690",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:revenue; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K04",
+            "request_id": "GAME-LUMI-2021-K04",
+            "request_sha256": "db1d05d6af5e1bb5b2b3f03c2cccfb78383ed79e2404a42e139ff1dfe81d980a",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.17159763313609467455621301775147928994082840236686",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Operating margin is not net margin or cash flow.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Operating_income/Revenue",
+            "result_sha256": "500cb1510d959744a17a466e685969e760d2c47eb856a4946a5ef13eb159c43b"
+          }
+        },
+        {
+          "formula_id": "K07",
+          "label": "유동비율",
+          "display": "211.82%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K07",
+            "formula_id": "K07",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "current_assets": {
+                "value": "699",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:current_assets; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              },
+              "current_liabilities": {
+                "value": "330",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:current_liabilities; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K07",
+            "request_id": "GAME-LUMI-2021-K07",
+            "request_sha256": "9bbaf9dc5d7167f5499044c0f6d00ed6d59aacf259d87241a5d868d76b45df81",
+            "results": [
+              {
+                "name": "value",
+                "value": "2.1181818181818181818181818181818181818181818181818",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Current ratio does not measure payment timing or establish liquidity sufficiency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Current_assets/Current_liabilities",
+            "result_sha256": "a1e3e814f4bbd61d9858e9c9dbdc775468327597a9443d07dc08cac81afff1a7"
+          }
+        },
+        {
+          "formula_id": "K10",
+          "label": "단순 FCF",
+          "display": "68.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K10",
+            "formula_id": "K10",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31",
+              "cash_capex_basis_confirmed": true
+            },
+            "inputs": {
+              "cfo": {
+                "value": "238",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:cfo; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "capex": {
+                "value": "170",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:capex; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K10",
+            "request_id": "GAME-LUMI-2021-K10",
+            "request_sha256": "59b6c97819e225cf47c3786cf5d40c3e028ee9710abb199c04c8e2309274619c",
+            "results": [
+              {
+                "name": "value",
+                "value": "68000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Simple reported CFO less cash CAPEX; not FCFF, FCFE or owner earnings. No automatic normalization.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.4.1",
+            "formula": "CFO−Cash_CAPEX",
+            "result_sha256": "cdbdf369cb1ebedf27425bb45f774121ae2cd8ffa4044d422b74e1bccc64cdcf"
+          }
+        },
+        {
+          "formula_id": "K34",
+          "label": "이자보상배율",
+          "display": "26.36배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K34",
+            "formula_id": "K34",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31",
+              "same_period_and_interest_scope": true
+            },
+            "inputs": {
+              "ebit": {
+                "value": "290",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:ebit; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "interest": {
+                "value": "11",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:interest; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K34",
+            "request_id": "GAME-LUMI-2021-K34",
+            "request_sha256": "03f8df75fdf01a3e14967338010a379538fc65fd6973db7199ec80e2dededa09",
+            "results": [
+              {
+                "name": "value",
+                "value": "26.363636363636363636363636363636363636363636363636",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "EBIT interest coverage, not debt maturity coverage or cash liquidity; negative EBIT is possible.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.7.1",
+            "formula": "EBIT/Interest_expense",
+            "result_sha256": "f7e8b8db0291524cbe0e4c4323b771887401364a50f097776d03d1dd1efe14c5"
+          }
+        },
+        {
+          "formula_id": "K08",
+          "label": "연간 재고회전율",
+          "display": "5.01배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-LUMI-2021-K08",
+            "formula_id": "K08",
+            "context": {
+              "currency": "USD",
+              "entity": "LUMI",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "cogs": {
+                "value": "990",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:cogs; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "inv_begin": {
+                "value": "175",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:inv_begin; synthetic annual exercise data; opening inventory=2020 closing",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "begin"
+              },
+              "inv_end": {
+                "value": "220",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:LUMI:2021:inv_end; synthetic annual exercise data",
+                "entity": "LUMI",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K08",
+            "request_id": "GAME-LUMI-2021-K08",
+            "request_sha256": "4be806423b4e62331c8f0cdb778fadadcd6f2b87b9dd60bbb360dc7608e1ca70",
+            "results": [
+              {
+                "name": "value",
+                "value": "5.0126582278481012658227848101265822784810126582278",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Turnover refers to the declared reporting period; no automatic annualization. Seasonality and industry matter.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "COGS/((Inventory_begin+Inventory_end)/2)",
+            "result_sha256": "4902c89fbaf81b69ec908bd67122871503de2450d66989d5cee9128b81d737e4"
+          }
+        }
+      ]
+    },
+    {
+      "status": "ok",
+      "symbol": "MORW",
+      "as_of": "2020-02-21",
+      "year": 2019,
+      "published": "2020-02-21",
+      "synthetic": true,
+      "calculations": [
+        {
+          "formula_id": "K01",
+          "label": "계산 자본",
+          "display": "362.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2019-K01",
+            "formula_id": "K01",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "assets": {
+                "value": "677",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:assets; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              },
+              "liabilities": {
+                "value": "315",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:liabilities; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K01",
+            "request_id": "GAME-MORW-2019-K01",
+            "request_sha256": "2e2716274fb709175fc364123bdbe278e24bd47a7b59bdae1a3792ed7e5cc822",
+            "results": [
+              {
+                "name": "value",
+                "value": "362000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Accounting identity alone does not establish solvency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "E=A−L",
+            "result_sha256": "5c0462dfe579138ca1878c686c2144a3964c26ae4feed431e8dbf7b13b54bb0f"
+          }
+        },
+        {
+          "formula_id": "K03",
+          "label": "매출총이익률",
+          "display": "58.33%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2019-K03",
+            "formula_id": "K03",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "revenue": {
+                "value": "600",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:revenue; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "cogs": {
+                "value": "250",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:cogs; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K03",
+            "request_id": "GAME-MORW-2019-K03",
+            "request_sha256": "24ae565a3435eab4fe74419fabc265ebd56d8a46c2bd81a24c039c3e1f61bd7b",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.58333333333333333333333333333333333333333333333333",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Gross margin is not operating margin or cash flow. Negative gross margin is possible.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "(Revenue−COGS)/Revenue",
+            "result_sha256": "58ec84bcbd39e7d0a9b766bf62e3c02734e517b6ce22f0afc42c134f5ace892e"
+          }
+        },
+        {
+          "formula_id": "K04",
+          "label": "영업이익률",
+          "display": "-6.67%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2019-K04",
+            "formula_id": "K04",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "operating_income": {
+                "value": "-40",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:operating_income; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "revenue": {
+                "value": "600",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:revenue; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K04",
+            "request_id": "GAME-MORW-2019-K04",
+            "request_sha256": "7c4e62a4df27f106701b945bc150383c19355a0d09866f45c9b2b4e94e58462a",
+            "results": [
+              {
+                "name": "value",
+                "value": "-0.066666666666666666666666666666666666666666666666667",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Operating margin is not net margin or cash flow.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Operating_income/Revenue",
+            "result_sha256": "5ff95c48f3e1075298b93dce72b0e46bb6ea2db80e8894b5c173a99b23c6e8c3"
+          }
+        },
+        {
+          "formula_id": "K07",
+          "label": "유동비율",
+          "display": "152.00%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2019-K07",
+            "formula_id": "K07",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31"
+            },
+            "inputs": {
+              "current_assets": {
+                "value": "266",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:current_assets; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              },
+              "current_liabilities": {
+                "value": "175",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:current_liabilities; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K07",
+            "request_id": "GAME-MORW-2019-K07",
+            "request_sha256": "67ced3becd5515e8c9189c00872f52467bb205b37d69510df908844a1aab9ce6",
+            "results": [
+              {
+                "name": "value",
+                "value": "1.52",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Current ratio does not measure payment timing or establish liquidity sufficiency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Current_assets/Current_liabilities",
+            "result_sha256": "7d5388755d82f906f29d7b028f1b12274f004765e83b22334ab0f3063f64d1af"
+          }
+        },
+        {
+          "formula_id": "K10",
+          "label": "단순 FCF",
+          "display": "-79.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2019-K10",
+            "formula_id": "K10",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31",
+              "cash_capex_basis_confirmed": true
+            },
+            "inputs": {
+              "cfo": {
+                "value": "-9",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:cfo; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "capex": {
+                "value": "70",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:capex; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K10",
+            "request_id": "GAME-MORW-2019-K10",
+            "request_sha256": "7e2c2bd205a2501ea65f251eb6b5f79d94df5bb275df41423b60b4790b2b685f",
+            "results": [
+              {
+                "name": "value",
+                "value": "-79000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Simple reported CFO less cash CAPEX; not FCFF, FCFE or owner earnings. No automatic normalization.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.4.1",
+            "formula": "CFO−Cash_CAPEX",
+            "result_sha256": "79e63f151b31a4f90b2b56f06213d3fcedc1c50b487d0a39ab9326403c90f675"
+          }
+        },
+        {
+          "formula_id": "K34",
+          "label": "이자보상배율",
+          "display": "-5.00배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2019-K34",
+            "formula_id": "K34",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2019-01-01",
+              "end": "2019-12-31",
+              "same_period_and_interest_scope": true
+            },
+            "inputs": {
+              "ebit": {
+                "value": "-40",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:ebit; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              },
+              "interest": {
+                "value": "8",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2019:interest; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2019-01-01",
+                "end": "2019-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K34",
+            "request_id": "GAME-MORW-2019-K34",
+            "request_sha256": "faf5658739482a3f5bda57d426c7c49573e41d34eb20ca93c6f66369ba25a53a",
+            "results": [
+              {
+                "name": "value",
+                "value": "-5",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "EBIT interest coverage, not debt maturity coverage or cash liquidity; negative EBIT is possible.",
+              "COVERAGE_BELOW_ONE: EBIT is below interest expense.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.7.1",
+            "formula": "EBIT/Interest_expense",
+            "result_sha256": "1351ff57cc0a439bf62e0f5a8d0c26d7b9732fbb8e4da3b8d99760f0a56f54e6"
+          }
+        }
+      ]
+    },
+    {
+      "status": "ok",
+      "symbol": "MORW",
+      "as_of": "2021-02-19",
+      "year": 2020,
+      "published": "2021-02-19",
+      "synthetic": true,
+      "calculations": [
+        {
+          "formula_id": "K01",
+          "label": "계산 자본",
+          "display": "391.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K01",
+            "formula_id": "K01",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "assets": {
+                "value": "816",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:assets; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              },
+              "liabilities": {
+                "value": "425",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:liabilities; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K01",
+            "request_id": "GAME-MORW-2020-K01",
+            "request_sha256": "ef8920ef76968dbcc7117f95be6a1c5c8cdad706966fac957c9f68f27ae059d2",
+            "results": [
+              {
+                "name": "value",
+                "value": "391000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Accounting identity alone does not establish solvency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "E=A−L",
+            "result_sha256": "899f90bea3b55aa7fdf78947c141d623d3202cc35c888c6a5d1946973c281a46"
+          }
+        },
+        {
+          "formula_id": "K03",
+          "label": "매출총이익률",
+          "display": "61.45%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K03",
+            "formula_id": "K03",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "revenue": {
+                "value": "830",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:revenue; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "cogs": {
+                "value": "320",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:cogs; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K03",
+            "request_id": "GAME-MORW-2020-K03",
+            "request_sha256": "8d2b6e21e0022482a6aaf8274e13ecf30e152d34b0c6942cdd5507324505cb1d",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.61445783132530120481927710843373493975903614457831",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Gross margin is not operating margin or cash flow. Negative gross margin is possible.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "(Revenue−COGS)/Revenue",
+            "result_sha256": "8b5963360cdae30ef6eaa4fa277a46959e50f13e4c9c27450cf0df1b0050014a"
+          }
+        },
+        {
+          "formula_id": "K04",
+          "label": "영업이익률",
+          "display": "-3.61%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K04",
+            "formula_id": "K04",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "operating_income": {
+                "value": "-30",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:operating_income; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "revenue": {
+                "value": "830",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:revenue; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K04",
+            "request_id": "GAME-MORW-2020-K04",
+            "request_sha256": "45984d94ac916f12fb41ec1e843ed9bec18eed32102281a542a5b13a2baa1a14",
+            "results": [
+              {
+                "name": "value",
+                "value": "-0.036144578313253012048192771084337349397590361445783",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Operating margin is not net margin or cash flow.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Operating_income/Revenue",
+            "result_sha256": "c3ed016e1dc65f28908807a172ca278d61350aae0be2358437b4595d3d1caf0e"
+          }
+        },
+        {
+          "formula_id": "K07",
+          "label": "유동비율",
+          "display": "139.58%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K07",
+            "formula_id": "K07",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "current_assets": {
+                "value": "335",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:current_assets; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              },
+              "current_liabilities": {
+                "value": "240",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:current_liabilities; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K07",
+            "request_id": "GAME-MORW-2020-K07",
+            "request_sha256": "484f4baa7263d821a7839e307d1dd1758e0cdc9f790b756632b398ab2780fa13",
+            "results": [
+              {
+                "name": "value",
+                "value": "1.3958333333333333333333333333333333333333333333333",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Current ratio does not measure payment timing or establish liquidity sufficiency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Current_assets/Current_liabilities",
+            "result_sha256": "160aed0de7a1c799fd3db729fd8bbdff4e6f7a1a689fc2b68c66aca45fc78c15"
+          }
+        },
+        {
+          "formula_id": "K10",
+          "label": "단순 FCF",
+          "display": "-87.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K10",
+            "formula_id": "K10",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31",
+              "cash_capex_basis_confirmed": true
+            },
+            "inputs": {
+              "cfo": {
+                "value": "13",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:cfo; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "capex": {
+                "value": "100",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:capex; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K10",
+            "request_id": "GAME-MORW-2020-K10",
+            "request_sha256": "58b619bad513e19cfbf0e85d03e415a9de4b3a40e1b30bef4c564d88e58a2615",
+            "results": [
+              {
+                "name": "value",
+                "value": "-87000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Simple reported CFO less cash CAPEX; not FCFF, FCFE or owner earnings. No automatic normalization.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.4.1",
+            "formula": "CFO−Cash_CAPEX",
+            "result_sha256": "c58f345d414e2ee54128c3b2f0d6feafbcbd4afedde75297151da2839a859a84"
+          }
+        },
+        {
+          "formula_id": "K34",
+          "label": "이자보상배율",
+          "display": "-2.73배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K34",
+            "formula_id": "K34",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31",
+              "same_period_and_interest_scope": true
+            },
+            "inputs": {
+              "ebit": {
+                "value": "-30",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:ebit; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "interest": {
+                "value": "11",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:interest; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K34",
+            "request_id": "GAME-MORW-2020-K34",
+            "request_sha256": "47b7c02cfb748c9103dfc4db957bf332498064780c6f3542505335b73c7e98c9",
+            "results": [
+              {
+                "name": "value",
+                "value": "-2.7272727272727272727272727272727272727272727272727",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "EBIT interest coverage, not debt maturity coverage or cash liquidity; negative EBIT is possible.",
+              "COVERAGE_BELOW_ONE: EBIT is below interest expense.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.7.1",
+            "formula": "EBIT/Interest_expense",
+            "result_sha256": "379e3c657d37348d7391f8e4a6bf1407e2da932dc8c420a1aa2ff26310772e91"
+          }
+        },
+        {
+          "formula_id": "K08",
+          "label": "연간 재고회전율",
+          "display": "58.18배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2020-K08",
+            "formula_id": "K08",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2020-01-01",
+              "end": "2020-12-31"
+            },
+            "inputs": {
+              "cogs": {
+                "value": "320",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:cogs; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "period"
+              },
+              "inv_begin": {
+                "value": "5",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:inv_begin; synthetic annual exercise data; opening inventory=2019 closing",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "begin"
+              },
+              "inv_end": {
+                "value": "6",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2020:inv_end; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K08",
+            "request_id": "GAME-MORW-2020-K08",
+            "request_sha256": "25f9d85dd41ad8b32bdd37bc93c866cba786b4f8766e487910f283f540d17a29",
+            "results": [
+              {
+                "name": "value",
+                "value": "58.181818181818181818181818181818181818181818181818",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Turnover refers to the declared reporting period; no automatic annualization. Seasonality and industry matter.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "COGS/((Inventory_begin+Inventory_end)/2)",
+            "result_sha256": "865e67b5420ce57c8d7cfc91658b6b270cbd3e7fba215ac1b7eba0d626d1857a"
+          }
+        }
+      ]
+    },
+    {
+      "status": "ok",
+      "symbol": "MORW",
+      "as_of": "2022-02-18",
+      "year": 2021,
+      "published": "2022-02-18",
+      "synthetic": true,
+      "calculations": [
+        {
+          "formula_id": "K01",
+          "label": "계산 자본",
+          "display": "434.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K01",
+            "formula_id": "K01",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "assets": {
+                "value": "999",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:assets; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              },
+              "liabilities": {
+                "value": "565",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:liabilities; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K01",
+            "request_id": "GAME-MORW-2021-K01",
+            "request_sha256": "73d18acf297409474248746c5dec4664f43a854f3e0652cff5f22f7da6d9cc94",
+            "results": [
+              {
+                "name": "value",
+                "value": "434000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Accounting identity alone does not establish solvency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "E=A−L",
+            "result_sha256": "758d2bf9a60ea4b5f69693e595cfbe834fd3b21c8d4b94dfbf49379793cfc185"
+          }
+        },
+        {
+          "formula_id": "K03",
+          "label": "매출총이익률",
+          "display": "63.39%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K03",
+            "formula_id": "K03",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "revenue": {
+                "value": "1120",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:revenue; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "cogs": {
+                "value": "410",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:cogs; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K03",
+            "request_id": "GAME-MORW-2021-K03",
+            "request_sha256": "cebc9b17a02183394defbdfd59fc5dac6a883a2fcf6f5d7260e7f694c5279c16",
+            "results": [
+              {
+                "name": "value",
+                "value": "0.63392857142857142857142857142857142857142857142857",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Gross margin is not operating margin or cash flow. Negative gross margin is possible.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "(Revenue−COGS)/Revenue",
+            "result_sha256": "a0469a582fd467b19031dc82754b37d1c879d7a6aa6225ac401527446c664c62"
+          }
+        },
+        {
+          "formula_id": "K04",
+          "label": "영업이익률",
+          "display": "-1.79%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K04",
+            "formula_id": "K04",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "operating_income": {
+                "value": "-20",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:operating_income; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "revenue": {
+                "value": "1120",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:revenue; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K04",
+            "request_id": "GAME-MORW-2021-K04",
+            "request_sha256": "db05dcebc6ab58fce8f79fca8877257f9c869735cb0dbba7a5b7c8bb21a2c811",
+            "results": [
+              {
+                "name": "value",
+                "value": "-0.017857142857142857142857142857142857142857142857143",
+                "unit": "ratio_decimal",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Operating margin is not net margin or cash flow.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Operating_income/Revenue",
+            "result_sha256": "bcc2dd2f3da5e2d730033113d5c69f4ab22ab28c1f0bd7aca56a21e6e42ac963"
+          }
+        },
+        {
+          "formula_id": "K07",
+          "label": "유동비율",
+          "display": "130.62%",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K07",
+            "formula_id": "K07",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "current_assets": {
+                "value": "418",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:current_assets; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              },
+              "current_liabilities": {
+                "value": "320",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:current_liabilities; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K07",
+            "request_id": "GAME-MORW-2021-K07",
+            "request_sha256": "ecfddda4554867aace1ee957cbed396f1a29864e0286c6af8e66285004e4bbcf",
+            "results": [
+              {
+                "name": "value",
+                "value": "1.30625",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Current ratio does not measure payment timing or establish liquidity sufficiency.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "Current_assets/Current_liabilities",
+            "result_sha256": "d6d5b56709cf4925d32c1642c4864e120317c91f4847fe391ec94b878671662a"
+          }
+        },
+        {
+          "formula_id": "K10",
+          "label": "단순 FCF",
+          "display": "-118.00백만 가상 달러",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K10",
+            "formula_id": "K10",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31",
+              "cash_capex_basis_confirmed": true
+            },
+            "inputs": {
+              "cfo": {
+                "value": "22",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:cfo; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "capex": {
+                "value": "140",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:capex; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K10",
+            "request_id": "GAME-MORW-2021-K10",
+            "request_sha256": "0a279d75aa629ea4b7ff18a0a48bfcba95ee4b5a4cbb901f477b677345fc9284",
+            "results": [
+              {
+                "name": "value",
+                "value": "-118000000",
+                "unit": "same_currency_units",
+                "currency": "USD"
+              }
+            ],
+            "warnings": [
+              "Simple reported CFO less cash CAPEX; not FCFF, FCFE or owner earnings. No automatic normalization.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.4.1",
+            "formula": "CFO−Cash_CAPEX",
+            "result_sha256": "c40a8e06003dece4a7a8a1adb68570fb2b5b69fa1c652f2cd47a52d2caf33ecd"
+          }
+        },
+        {
+          "formula_id": "K34",
+          "label": "이자보상배율",
+          "display": "-1.18배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K34",
+            "formula_id": "K34",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31",
+              "same_period_and_interest_scope": true
+            },
+            "inputs": {
+              "ebit": {
+                "value": "-20",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:ebit; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "interest": {
+                "value": "17",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:interest; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K34",
+            "request_id": "GAME-MORW-2021-K34",
+            "request_sha256": "baa7a754b7c37630568cdeee49ab0acf34702a703558b7358ed433203ad0e6f2",
+            "results": [
+              {
+                "name": "value",
+                "value": "-1.1764705882352941176470588235294117647058823529412",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "EBIT interest coverage, not debt maturity coverage or cash liquidity; negative EBIT is possible.",
+              "COVERAGE_BELOW_ONE: EBIT is below interest expense.",
+              "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.7.1",
+            "formula": "EBIT/Interest_expense",
+            "result_sha256": "be1ab5133fcf30a0fb35f280301d53ab989c633a920d0c2d070d148655e79c8a"
+          }
+        },
+        {
+          "formula_id": "K08",
+          "label": "연간 재고회전율",
+          "display": "63.08배",
+          "request": {
+            "schema_version": "6.2.1",
+            "request_id": "GAME-MORW-2021-K08",
+            "formula_id": "K08",
+            "context": {
+              "currency": "USD",
+              "entity": "MORW",
+              "scope": "synthetic_company",
+              "period_unit": "year",
+              "value_basis": "not_applicable",
+              "start": "2021-01-01",
+              "end": "2021-12-31"
+            },
+            "inputs": {
+              "cogs": {
+                "value": "410",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:cogs; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "period"
+              },
+              "inv_begin": {
+                "value": "6",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:inv_begin; synthetic annual exercise data; opening inventory=2020 closing",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "begin"
+              },
+              "inv_end": {
+                "value": "7",
+                "unit": "money",
+                "scale": "1000000",
+                "currency": "USD",
+                "evidence_kind": "assumption",
+                "source_ref": "fictional_financials.json:MORW:2021:inv_end; synthetic annual exercise data",
+                "entity": "MORW",
+                "scope": "synthetic_company",
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "time_role": "end"
+              }
+            }
+          },
+          "result": {
+            "schema_version": "6.2.1",
+            "status": "ok",
+            "formula_id": "K08",
+            "request_id": "GAME-MORW-2021-K08",
+            "request_sha256": "3ce126b3fb093f6128043ba42e22f1434e0d3dd24d18faa43175197f2b4fae16",
+            "results": [
+              {
+                "name": "value",
+                "value": "63.076923076923076923076923076923076923076923076923",
+                "unit": "multiple",
+                "currency": null
+              }
+            ],
+            "warnings": [
+              "Turnover refers to the declared reporting period; no automatic annualization. Seasonality and industry matter.",
+              "Includes assumed inputs; results are conditional."
+            ],
+            "evidence_status": "input_provenance_declared_not_verified",
+            "engine_version": "6.3.1",
+            "formula": "COGS/((Inventory_begin+Inventory_end)/2)",
+            "result_sha256": "4c2ff9985edf1e33eedbe03e40b0e67150a8717e3d2407dc3425483429039da7"
+          }
+        }
+      ]
+    }
+  ]
+}

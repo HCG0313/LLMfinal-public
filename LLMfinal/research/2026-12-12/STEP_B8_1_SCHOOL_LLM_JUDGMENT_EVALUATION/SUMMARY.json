@@ -1,0 +1,14 @@
+{
+  "cases": 72,
+  "categories": {
+    "single": 49,
+    "composite": 11,
+    "qualitative": 6,
+    "missing": 6
+  },
+  "tests": 1008,
+  "passed": 1008,
+  "actual_llm_inference": false,
+  "semantic_judgment_evaluated": false,
+  "production_approved": false
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "D01",
+    "title": "매출과 영업현금흐름",
+    "anchor": "영업현금흐름|매출채권|현금 전환",
+    "body": "매출 증가만으로 현금 창출력이 좋아졌다고 결론 내릴 수 없습니다. 매출채권 회수 지연, 재고 증가, 매입채무 감소 등 운전자본 변화와 일회성 현금 지급을 확인합니다. 매출 인식의 적정성과 여러 기간의 현금 전환 추세도 함께 살핍니다.",
+    "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+    "production_approved": false,
+    "sha256": "cf74e729d550801c91db084fee3c5b54b7eb9ac60e7494259676e17a8fbefa49"
+  },
+  {
+    "id": "D02",
+    "title": "자기자본이익률 ROE",
+    "anchor": "(?<![A-Za-z0-9])ROE(?![A-Za-z0-9])|자기자본이익률",
+    "body": "높은 ROE만으로 우량 기업이라고 단정할 수 없습니다. 일반적인 ROE는 순이익을 평균 자기자본으로 나눈 비율입니다. 과도한 차입이나 작은 자기자본 분모, 일회성 이익으로 높아졌는지 확인하고 지속 가능한 수익성과 재무 건전성을 검토합니다.",
+    "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+    "production_approved": false,
+    "sha256": "8881f063a36fe20d4904e80b8f3d906aaebd679f4243946861c6ef46ffa654f0"
+  },
+  {
+    "id": "D03",
+    "title": "경제적 해자와 지속 가능한 경쟁우위",
+    "anchor": "경제적\\s*해자|경쟁우위|시장점유율",
+    "body": "경제적 해자는 경쟁자가 쉽게 따라오기 어려운 지속 가능한 경쟁우위입니다. 브랜드, 전환비용, 비용우위, 네트워크 효과가 실제로 가격 결정력이나 고객 유지에 기여하는지 확인합니다. 할인 행사로 얻은 일시적인 점유율 상승과 달리 여러 기간에 걸친 수익성 및 경쟁 압력에 대한 방어력이 중요합니다.",
+    "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+    "production_approved": false,
+    "sha256": "9f39f2ce43d7a49c3b77d5fe0cc5970dff5365ece58764ec2600f58849d1149f"
+  },
+  {
+    "id": "D04",
+    "title": "내재가치 대비 가격과 투자 판단",
+    "anchor": "내재가치|안전마진|시장가격",
+    "body": "좋은 기업이라도 보수적으로 추정한 내재가치보다 비싸면 매수 근거가 약해집니다. 성장 기대는 가치 추정에 반영하되 같은 성장성을 중복 계산하지 않습니다. 가격과 가치의 비교 범위가 같고 추정이 합리적이라는 전제에서 고평가라면 매수를 서두르지 않고 가정을 재검토합니다.",
+    "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+    "production_approved": false,
+    "sha256": "5b1f9bad3667abf6254ef9b36600737163fe7562045fac20268023b0a5f1dbfc"
+  },
+  {
+    "id": "D05",
+    "title": "순이익 부채 자본적 지출",
+    "anchor": "자본적\\s*지출|설비투자|부채.*순이익",
+    "body": "순이익 증가만으로 투자 가치가 좋아졌다고 단정할 수 없습니다. 영업현금흐름에서 필요한 자본적 지출을 뺀 현금 여력, 부채 만기 및 이자 부담을 확인합니다. 신규 투자가 자본비용을 넘는 수익을 낼 가능성과 자금 조달의 지속 가능성을 함께 검토합니다.",
+    "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+    "production_approved": false,
+    "sha256": "460f6a92b3cd74b9ea8fa08553ac932c2b6940c8f10e250bd92a6de2a0377e86"
+  },
+  {
+    "id": "D06",
+    "title": "자사주 매입과 주당 가치 EPS",
+    "anchor": "자사주|자기주식|(?<![A-Za-z0-9])EPS(?![A-Za-z0-9])",
+    "body": "높은 EPS 성장만으로 자본배분이 우수하다고 볼 수 없습니다. 자사주 매입은 일반적으로 유통주식 수를 줄여 순이익이 같을 때 EPS를 높일 수 있습니다. 내재가치보다 높은 가격의 매입은 다른 조건이 같다면 남은 주주의 주당 가치를 훼손할 수 있으므로 지급 여력과 대체 투자 기회도 비교합니다.",
+    "source_type": "ORIGINAL_DEVELOPMENT_NOTE",
+    "production_approved": false,
+    "sha256": "64f2a82b79675a1274c6eb66fccf3749ba1fc18b8a8f71b2e6afb18124ebc0ba"
+  }
+]

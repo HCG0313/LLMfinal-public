@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "archive": "STEP18_3_V5_SOURCE_CONTINUATION_20261208_V01.zip",
+      "sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+      "train_sha256": "bec872054f3fe5855aaa75b55789f1023bdfbbd4ea62bcd28c900e19f4e3e409"
+    },
+    {
+      "archive": "STEP18_4_V5_HISTORICAL_CASE_TRAINING_20261208_V01.zip",
+      "sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+      "train_sha256": "7387fdacc9b5314ee981f0b11e238246089089bb9d170e56f7d60c19c3f24e7e"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "S18-3-V3R000088-P",
+      "year": 2023,
+      "reason": "conservative game date cutoff"
+    },
+    {
+      "id": "S18-3-V3FINAL15_V3R006839-P",
+      "year": 2022,
+      "reason": "conservative game date cutoff"
+    },
+    {
+      "id": "S18-3-V3R000145-P",
+      "year": 2023,
+      "reason": "conservative game date cutoff"
+    },
+    {
+      "id": "S18-4-V3R000079-H",
+      "year": 2023,
+      "reason": "conservative game date cutoff"
+    }
+  ],
+  "scope": "private development, no raw passages or held/evaluation rows, original approval flags unchanged",
+  "publication_cutoff": "year+2 January 1 conservative proxy, not verified publication date"
+}

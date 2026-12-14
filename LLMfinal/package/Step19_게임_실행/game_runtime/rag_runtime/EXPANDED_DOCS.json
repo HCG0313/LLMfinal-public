@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "P004139",
+    "title": "보험 플로트",
+    "anchor": "보험|플로트|보험료",
+    "body": "보험료를 먼저 받고 보험금을 나중에 지급하는 기간에 자금을 운용할 수 있습니다. 그러나 보험 인수 손실이 크면 그 자금의 비용이 높아집니다. 플로트의 규모와 보험 손익, 지급 의무를 함께 검토해야 합니다. 필요한 경우 감당할 수 있는 차입을 활용할 수 있지만 투자 기회가 많다는 이유로 과도한 부채를 떠안으면 안 됩니다.",
+    "sha256": "77887f51cdc561dc3a1587351fb7bf437023b2e1f4e6d9a139110e5585acf2ff",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 1999,
+    "eligible_from": "2001-01-01",
+    "source_group": "BUFFETT_1999",
+    "training_row_id": "S18-3-V3R004139-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R004139",
+      "source_group": "BUFFETT_1999",
+      "provenance": {
+        "document_id": "V3D0327",
+        "field_sha256": {
+          "text": "b3098ece53ce419da00b771bb7fde8ddacd69a2c74d285b104453217e8bb6f2c"
+        },
+        "parent_id": "V3R004139",
+        "source_package": "AC",
+        "source_sha256": "8648036ef884c39251219c9d76080e711bf27f1c3629816ac33f8752a6eb870a"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000404",
+    "title": "사업가치와 단기 시장 예측",
+    "anchor": "주가지수|단기 주가|시장 예측|주가 급등|주가 급락",
+    "body": "기업이 장기간 벌어들이고 재투자하는 현금이 가치 창출의 중심입니다. 단기 시장가격은 이와 별개로 크게 움직일 수 있고 그 경로를 정확하게 예측하기 어렵습니다. 사업의 수익력과 지급하는 가격을 검토하는 편이 구체적인 지수 목표치를 맞히는 것보다 판단 근거가 분명합니다.",
+    "sha256": "4cfc96b4773746ecda93232e63ec55f19aea8a039b4b9abf2e1890f417d1f0dc",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2009,
+    "eligible_from": "2011-01-01",
+    "source_group": "BUFFETT_2009",
+    "training_row_id": "S18-3-V3R000404-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000404",
+      "source_group": "BUFFETT_2009",
+      "provenance": {
+        "document_id": "V3D0007",
+        "field_sha256": {
+          "answer": "d05294878891cc54d7aa7622772458bac36f9d1091b7542054483ad12fa2b784",
+          "question": "9784ed3bfa61c718ebdfd78eda314d20757fdd897774ddf63cb82391da08e70f"
+        },
+        "parent_id": "V3R000404",
+        "source_package": "AC",
+        "source_sha256": "1b4d840fc8cb5b4d0670a766817d2cdd18429b2ccd1f10b05166727f18b4d504"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P004570",
+    "title": "브랜드와 자본집약도",
+    "anchor": "설비투자|유지투자|자본집약|브랜드",
+    "body": "브랜드와 원액 사업의 자본 수요는 제조·유통 설비를 운영하는 병입 사업과 다를 수 있습니다. 두 사업은 상호 의존하므로 별도 또는 연결 재무제표의 비율만 보고 경쟁력을 판단하면 경제적 관계를 놓칠 수 있습니다. 각 부문의 유지투자와 현금창출력, 거래 조건을 검토해야 합니다.",
+    "sha256": "9305fa99d062d0f3025bb0eb68413a0fc3b28ab2e8f82a71fb772ef5db79b3b5",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2002,
+    "eligible_from": "2004-01-01",
+    "source_group": "BUFFETT_2002",
+    "training_row_id": "S18-3-V3R004570-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R004570",
+      "source_group": "BUFFETT_2002",
+      "provenance": {
+        "document_id": "V3D0330",
+        "field_sha256": {
+          "text": "d40b092c55d4b19186bfdad6db7d78f7bf98cc65a6bff7f6acd2b9ebf5e34cf1"
+        },
+        "parent_id": "V3R004570",
+        "source_package": "AC",
+        "source_sha256": "2b221658a4964a9edbee62b38edc48b539f3baff1e10fcb20670473c85e9311c"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P005131",
+    "title": "규모와 자본배분",
+    "anchor": "자본배분|재투자|투자 기회|인수",
+    "body": "운용 규모가 커질수록 의미 있는 규모의 저평가 기회는 제한됩니다. 따라서 매번 큰 성공을 기대하기보다 손실을 유발하는 비합리적인 결정을 피하고, 검증된 수익 기회에 자본을 배분하는 문화가 중요합니다. 경영자의 유명세보다 의사결정 과정과 이해관계 정렬을 평가합니다.",
+    "sha256": "eba020756bd044577a3b925397fc4828ea2c3065b69fd96547f4a48950a5e711",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2007,
+    "eligible_from": "2009-01-01",
+    "source_group": "BUFFETT_2007",
+    "training_row_id": "S18-3-V3FINAL15_V3R005131-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3FINAL15_V3R005131",
+      "source_group": "BUFFETT_2007",
+      "provenance": {
+        "document_id": "V3D0335",
+        "field_sha256": {
+          "text": "296a3e1bbdc3ad404d0cf4401401f3c3ccd6aa3fb1847d9fa630c66a9b503023"
+        },
+        "parent_id": "V3FINAL15_V3R005131",
+        "source_package": "AC",
+        "source_sha256": "075088a826c8f323933a0d424f7cbb01673ec1fcca5f3cd2b33b711c117d7313"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P004391",
+    "title": "장기 재보험 비용",
+    "anchor": "재보험|보험금|플로트",
+    "body": "계약을 통해 장기간 운용할 자금을 확보하더라도 거래 비용이 여러 기간에 걸쳐 인식될 수 있습니다. 당기 비용만 보면 전체 경제적 비용이 드러나지 않을 수 있으므로 계약 기간, 예상 보험금 지급, 비용 인식 방식과 운용 가능한 자금의 크기를 함께 분석해야 합니다.",
+    "sha256": "3d1531b30cdac920e55c19211225d137efa1f13fa3b2111ede2c920edbfdafd8",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2001,
+    "eligible_from": "2003-01-01",
+    "source_group": "BUFFETT_2001",
+    "training_row_id": "S18-3-V3FINAL15_V3R004391-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3FINAL15_V3R004391",
+      "source_group": "BUFFETT_2001",
+      "provenance": {
+        "document_id": "V3D0329",
+        "field_sha256": {
+          "text": "d6effc61fc50609ba2bc706b9d8cf3db7e1c1445ac03712b54b713e89a4945ec"
+        },
+        "parent_id": "V3FINAL15_V3R004391",
+        "source_package": "AC",
+        "source_sha256": "aef6bf449f6f27cfeb5b84d45d6fae2736b1b9d850f7de137d0cd9474027f453"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000412",
+    "title": "장부가치와 내재가치",
+    "anchor": "장부가치|내재가치|기업가치|PBR",
+    "body": "장부가치는 회계상 기록된 자산과 부채를 반영하지만 내재가치는 앞으로 사업에서 얻을 경제적 효익의 현재가치에 대한 추정입니다. 동일한 장부가치라도 고객 관계, 경쟁력, 수익성, 필요한 재투자가 다르면 사업가치는 달라집니다. 모든 자산이 장부가보다 비싸거나 싸다고 일반화할 수 없습니다.",
+    "sha256": "29fc5289286f5d7ba94c3c32fba5ad62991df5be850167b7c3725024744a7042",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2009,
+    "eligible_from": "2011-01-01",
+    "source_group": "BUFFETT_2009",
+    "training_row_id": "S18-3-V3R000412-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000412",
+      "source_group": "BUFFETT_2009",
+      "provenance": {
+        "document_id": "V3D0007",
+        "field_sha256": {
+          "text": "04d6588151351d8b103dc472dd9a88355ed8578d58232017410072abea84bd17"
+        },
+        "parent_id": "V3R000412",
+        "source_package": "AC",
+        "source_sha256": "1b4d840fc8cb5b4d0670a766817d2cdd18429b2ccd1f10b05166727f18b4d504"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P003719",
+    "title": "보험 경쟁우위",
+    "anchor": "보험|손해율",
+    "body": "고객 신뢰와 판매망은 계약 확보에 도움이 되고 자본력은 대규모 지급 위험에 대응하는 능력을 뒷받침합니다. 그러나 이러한 자산이 지속적인 경제적 우위를 만들려면 가격 책정과 손해율 관리가 적절해야 합니다. 경쟁우위는 보유했다고 끝나는 것이 아니라 유지해야 하는 능력입니다.",
+    "sha256": "df7151b6c087b8145d36d5bad57316d63e41645048cb1cb048f522699f6fe1b2",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 1996,
+    "eligible_from": "1998-01-01",
+    "source_group": "BUFFETT_1996",
+    "training_row_id": "S18-3-V3R003719-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R003719",
+      "source_group": "BUFFETT_1996",
+      "provenance": {
+        "document_id": "V3D0324",
+        "field_sha256": {
+          "text": "2f1f12470bc192a85b2f1a78a8a97d353169814adc179927f0d4fc2dd024cd3b"
+        },
+        "parent_id": "V3R003719",
+        "source_package": "AC",
+        "source_sha256": "f3f1391f5507398d78ce69f8e9120ba5aafa2eee16e65ff0b8347cb31b7eb999"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P005422",
+    "title": "사업의 질과 매입 가격",
+    "anchor": "내재가치|안전마진|기업가치|가격 대비|고평가|저평가",
+    "body": "장기 경쟁우위가 있는 사업과 주주에게 합리적으로 행동하는 경영진은 중요한 조건입니다. 그 조건이 충족되어도 매입 가격이 미래 현금흐름에 비해 지나치면 기대수익은 낮습니다. 대체 투자 기회와 추정 불확실성을 고려해 가격의 매력도를 별도로 판단합니다.",
+    "sha256": "491368ae5138db89b154a9b78e61c0f0e8f31b54e130387ad224af27e91f485b",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2010,
+    "eligible_from": "2012-01-01",
+    "source_group": "BUFFETT_2010",
+    "training_row_id": "S18-3-V3R005422-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R005422",
+      "source_group": "BUFFETT_2010",
+      "provenance": {
+        "document_id": "V3D0337",
+        "field_sha256": {
+          "text": "4b8f21b54d8ff963a14dc9edf452ee68d6b10b4634d70bd2aec67f5644deffe7"
+        },
+        "parent_id": "V3R005422",
+        "source_package": "AC",
+        "source_sha256": "dcdcf9535f4cd6c2bdeda0a371c9cdcf740128d5f92183aea6fcccb88403b392"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P004019",
+    "title": "능력 범위와 분산",
+    "anchor": "능력 범위|분산|산업 이해|연구개발",
+    "body": "산업 전체의 장기 수익성이 높을 가능성을 이해하더라도 개별 기업의 연구개발 성과나 경쟁 결과까지 예측할 수 있는 것은 아닙니다. 개별 기업 선택의 불확실성이 크면 분산된 접근이 더 적절할 수 있습니다. 투자자가 이해할 수 있는 범위와 모르는 부분을 구분합니다.",
+    "sha256": "1067195a61624576ecf87694afd08ae17bff290d2e40b151234a48cd0bfe8e4a",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 1998,
+    "eligible_from": "2000-01-01",
+    "source_group": "BUFFETT_1998",
+    "training_row_id": "S18-3-V3R004019-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R004019",
+      "source_group": "BUFFETT_1998",
+      "provenance": {
+        "document_id": "V3D0326",
+        "field_sha256": {
+          "text": "c3ffef39fdb8a24c04fe8c8b175e3bf1983bee970772ad07159763282f7d5d02"
+        },
+        "parent_id": "V3R004019",
+        "source_package": "AC",
+        "source_sha256": "61833fcc221305e927c26177c2a90d41d500f640602488ea2d244f1e30408949"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000159",
+    "title": "시장지수와 성과 비교",
+    "anchor": "시장지수|벤치마크|지수 투자",
+    "body": "저비용 시장지수 투자라는 대안과 장기간의 성과를 비교하는 것이 중요합니다. 배당 포함 여부, 세금, 보유 자산의 구성 및 위험 수준이 서로 다르면 단기 비교가 왜곡될 수 있습니다. 장부가치 증가는 사업가치 변화의 참고 지표이지만 완전한 대체 지표는 아닙니다.",
+    "sha256": "e0745d2a85631899484abdcc7d93ad1b8e5b6da51ad3ba74c0c6ad8fba377d62",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2013,
+    "eligible_from": "2015-01-01",
+    "source_group": "BUFFETT_2013",
+    "training_row_id": "S18-3-V3R000159-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000159",
+      "source_group": "BUFFETT_2013",
+      "provenance": {
+        "document_id": "V3D0003",
+        "field_sha256": {
+          "text": "0eb31dec393a742b1493c801809bce38e320d04e884c3ac378ae0ef1f5c3bd4a"
+        },
+        "parent_id": "V3R000159",
+        "source_package": "AC",
+        "source_sha256": "68798dfb758d0e91ae834172c14c03aa98132e402d5e8851424ca3a001ac3f5a"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000196",
+    "title": "은행 장부가와 자산 수익력",
+    "anchor": "은행|PBR",
+    "body": "은행은 일정한 자본을 바탕으로 자산을 운용하며 자산에서 얻는 수익과 조달비용 및 신용손실이 수익력을 결정합니다. 높은 장부가 대비 가격이 정당한지는 지속적인 자산수익률과 자본 건전성에 달려 있습니다. 낮은 PBR만으로 저평가를 확정할 수 없습니다.",
+    "sha256": "175519e09850a6561b0f37c7558ebe448a723262af945f555b7f1fc9760b1e88",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2013,
+    "eligible_from": "2015-01-01",
+    "source_group": "BUFFETT_2013",
+    "training_row_id": "S18-3-V3R000196-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000196",
+      "source_group": "BUFFETT_2013",
+      "provenance": {
+        "document_id": "V3D0003",
+        "field_sha256": {
+          "text": "a19222f74291161d371fad98b7a440ee31631c3a50486a288b3d3bb86282ce30"
+        },
+        "parent_id": "V3R000196",
+        "source_package": "AC",
+        "source_sha256": "68798dfb758d0e91ae834172c14c03aa98132e402d5e8851424ca3a001ac3f5a"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000600",
+    "title": "은행 조달비용",
+    "anchor": "은행|예금|순이자마진",
+    "body": "예금 등 조달 자금의 비용이 낮으면 동일한 자산 수익률에서 순이자마진을 개선할 수 있습니다. 비용 우위가 지속되려면 고객 관계와 예금 안정성이 필요하며, 자산의 신용 위험이 높으면 이점이 상쇄될 수 있습니다. 은행의 미래 수익력을 분석할 때 조달 구조를 함께 봅니다.",
+    "sha256": "23230b5ce297cf0a10c6e3629baf22c0c85f6271c21056206ace6539596ecdfe",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2010,
+    "eligible_from": "2012-01-01",
+    "source_group": "BUFFETT_2010",
+    "training_row_id": "S18-3-V3R000600-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000600",
+      "source_group": "BUFFETT_2010",
+      "provenance": {
+        "document_id": "V3D0012",
+        "field_sha256": {
+          "text": "0e0dc39370658391ac99b63558794115858fbd37351496c166efda75bb9e2659"
+        },
+        "parent_id": "V3R000600",
+        "source_package": "AC",
+        "source_sha256": "7527c5ed485a36e4c1b109e0526efd99877c80ef45bfb8444523105854915b95"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P004257",
+    "title": "금융계약 평가이익",
+    "anchor": "평가이익|금융계약|회계 이익",
+    "body": "현금이 오랫동안 실제로 오가지 않는 계약은 평가 가정에 따라 당기 이익이 크게 달라질 수 있습니다. 보상 체계가 단기 평가이익에 연결되면 낙관적인 가치 추정을 유도할 위험도 있습니다. 실제 현금 결제 구조, 반대 당사자 위험, 최악의 손실 규모를 확인해야 합니다.",
+    "sha256": "e500e1a15486222d117e2ba7c5dbd57f850316471d2aabe7b1491aeeb0758bf9",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 1999,
+    "eligible_from": "2001-01-01",
+    "source_group": "BUFFETT_1999",
+    "training_row_id": "S18-3-V3FINAL15_V3R004257-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3FINAL15_V3R004257",
+      "source_group": "BUFFETT_1999",
+      "provenance": {
+        "document_id": "V3D0327",
+        "field_sha256": {
+          "text": "7874c1fd2b41ad4bc87d0921acc777ef6bc243a5e579b5775125a338f249e75b"
+        },
+        "parent_id": "V3FINAL15_V3R004257",
+        "source_package": "AC",
+        "source_sha256": "8648036ef884c39251219c9d76080e711bf27f1c3629816ac33f8752a6eb870a"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000385",
+    "title": "장기 보유와 사업 선택",
+    "anchor": "장기 보유|투자 가설|경쟁우위 약화",
+    "body": "장기간 보유한다는 행위만으로 수익이 보장되는 것은 아닙니다. 장기적으로 고객 수요와 경제적 수익력을 유지하는 사업을 적절한 가격에 선택하는 것이 중요합니다. 단기 매매보다 사업 자체의 성과에 주목하되 투자 가설이 훼손되면 재평가해야 합니다.",
+    "sha256": "385c20f8c128f48abec311495e5c62ed63d73308632d14a13bacbc8fe1a34467",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2009,
+    "eligible_from": "2011-01-01",
+    "source_group": "BUFFETT_2009",
+    "training_row_id": "S18-3-V3R000385-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000385",
+      "source_group": "BUFFETT_2009",
+      "provenance": {
+        "document_id": "V3D0007",
+        "field_sha256": {
+          "text": "d0dfb67f4cf04f64fdfe64f7c68a32fc426d3db9cac537e62d2eef429e917467"
+        },
+        "parent_id": "V3R000385",
+        "source_package": "AC",
+        "source_sha256": "1b4d840fc8cb5b4d0670a766817d2cdd18429b2ccd1f10b05166727f18b4d504"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000179",
+    "title": "부채와 우선주 지급 부담",
+    "anchor": "부채|차입|우선주|상환|유동성",
+    "body": "부채는 계약상 원리금 지급 의무로 인해 불황기에 재무 부담을 높일 수 있습니다. 우선주는 자본 구조와 배당 조건에 따라 다른 위험을 지니지만 무조건 무위험인 것은 아닙니다. 현금흐름에 대한 청구 순위, 지급 조건, 만기 및 통제권을 확인해야 합니다.",
+    "sha256": "865b541427168b7cde357d182f729214413838251f9ae148db93b61c7813c478",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2013,
+    "eligible_from": "2015-01-01",
+    "source_group": "BUFFETT_2013",
+    "training_row_id": "S18-3-V3R000179-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000179",
+      "source_group": "BUFFETT_2013",
+      "provenance": {
+        "document_id": "V3D0003",
+        "field_sha256": {
+          "text": "e16d6888c855b6b63a45b1e1abbe4c51cd96d267704c861f45be919435a63b70"
+        },
+        "parent_id": "V3R000179",
+        "source_package": "AC",
+        "source_sha256": "68798dfb758d0e91ae834172c14c03aa98132e402d5e8851424ca3a001ac3f5a"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P003755",
+    "title": "보수적 가치 추정과 안전마진",
+    "anchor": "안전마진|내재가치|고평가|저평가",
+    "body": "안전마진은 추정한 가치와 매입 가격 사이에 충분한 여유를 두어 가치평가 오류나 예상치 못한 악화를 감당하려는 원칙입니다. 계산상 아주 작은 차이를 발견했다고 반드시 좋은 기회는 아닙니다. 기업의 사업을 이해하고 보수적인 가정으로 가격을 검토합니다.",
+    "sha256": "d97428e44c45d728f8b5ad3ecda2db2b6746901a0a2303e0e512dd0867f6cefe",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 1996,
+    "eligible_from": "1998-01-01",
+    "source_group": "BUFFETT_1996",
+    "training_row_id": "S18-3-V3R003755-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R003755",
+      "source_group": "BUFFETT_1996",
+      "provenance": {
+        "document_id": "V3D0324",
+        "field_sha256": {
+          "text": "15406017e51564c579b8ee0488caddbdfc52f305603ef3e319961a05450bd998"
+        },
+        "parent_id": "V3R003755",
+        "source_package": "AC",
+        "source_sha256": "f3f1391f5507398d78ce69f8e9120ba5aafa2eee16e65ff0b8347cb31b7eb999"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P004288",
+    "title": "가격 급등과 사업 수익력",
+    "anchor": "주가 급등|가격 급등|추격 매수",
+    "body": "가격의 큰 상승은 사업의 생산성이나 수익력 증가와 일치하지 않을 수 있습니다. 과거의 가격 상승을 놓친 것을 곧바로 잘못된 투자 판단으로 간주하지 않습니다. 자신이 이해하는 현금창출력과 가격에 근거해 결정하고 다른 사람의 수익을 따라가기 위해 기준을 완화하지 않습니다.",
+    "sha256": "f63d18fd3b903458ab8d5cf286a42ab63419e5ac3b6d60f4dc27d356b445590f",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2000,
+    "eligible_from": "2002-01-01",
+    "source_group": "BUFFETT_2000",
+    "training_row_id": "S18-3-V3R004288-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R004288",
+      "source_group": "BUFFETT_2000",
+      "provenance": {
+        "document_id": "V3D0328",
+        "field_sha256": {
+          "text": "71cb45e1a8930954e6b9d52331c44bb11390590d2d1cca16f6328c6476d64d28"
+        },
+        "parent_id": "V3R004288",
+        "source_package": "AC",
+        "source_sha256": "9e60c5ec4ec798c87710a05e340a948624124e1e190cf97b9dac98b03b4164f9"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P006349",
+    "title": "주식보상과 희석",
+    "anchor": "주식보상|희석|증자",
+    "body": "주식보상은 현금 지급이 없더라도 기존 주주의 지분을 희석하거나 회사가 주식을 매입하는 데 자금을 쓰게 할 수 있습니다. 따라서 경제적 비용이 존재합니다. 다른 회사도 같은 방식으로 비용을 제외한다는 사실은 그 비용을 무시할 근거가 아닙니다.",
+    "sha256": "dfa401750f4ac81328279e96e008e0e16a9c62fb8295bafbece4b21e9bc2a0a4",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2017,
+    "eligible_from": "2019-01-01",
+    "source_group": "BUFFETT_2017",
+    "training_row_id": "S18-3-V3R006349-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R006349",
+      "source_group": "BUFFETT_2017",
+      "provenance": {
+        "document_id": "V3D0345",
+        "field_sha256": {
+          "text": "a7215f6de77f60182c0d7af8a21fcaf59005c881944ffbd05773a2e84c4ccfef"
+        },
+        "parent_id": "V3R006349",
+        "source_package": "AC",
+        "source_sha256": "25c252f4ad6aec55791582e32a230a4e339f569a11a68998f076016ead593576"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000339",
+    "title": "물가와 가격 결정력",
+    "anchor": "인플레이션|물가|가격 결정력",
+    "body": "경제 활동에 비해 통화량이 크게 늘면 구매력 저하 위험이 커질 수 있습니다. 다만 물가 경로는 생산, 수요, 정책 등에도 영향을 받으므로 정확한 시점과 정도를 단정하지 않습니다. 기업이 비용 상승을 가격에 반영하고 실질 현금흐름을 유지할 수 있는지 살펴봅니다.",
+    "sha256": "21376c9edb3fc028f8e2b686acc0f0bd95e0647eb85da6cf8bafc74ecbbb16f7",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2009,
+    "eligible_from": "2011-01-01",
+    "source_group": "BUFFETT_2009",
+    "training_row_id": "S18-3-V3R000339-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000339",
+      "source_group": "BUFFETT_2009",
+      "provenance": {
+        "document_id": "V3D0007",
+        "field_sha256": {
+          "text": "6b59337abb406043fb20fce307d862932f9be58eb2ebd87ab9cb983ad6484df1"
+        },
+        "parent_id": "V3R000339",
+        "source_package": "AC",
+        "source_sha256": "1b4d840fc8cb5b4d0670a766817d2cdd18429b2ccd1f10b05166727f18b4d504"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P005458",
+    "title": "설비투자와 자본 회수",
+    "anchor": "설비투자|자본적 지출|FCF|증설",
+    "body": "설비를 먼저 구축해야 하는 사업은 충분한 이용 수요와 가격이 확보되어야 투자 자본을 회수할 수 있습니다. 사회적 편익이 있는 사업이라도 민간 투자자의 재무수익이 충분한지는 별도 문제입니다. 수요 예측과 비용, 보조금 의존도 및 경쟁 대안을 구분합니다.",
+    "sha256": "ea74caedfe17148129c529f0b5fd11a7e0b7fbbf2876dd5e9b7e87259c4fb377",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2010,
+    "eligible_from": "2012-01-01",
+    "source_group": "BUFFETT_2010",
+    "training_row_id": "S18-3-V3R005458-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R005458",
+      "source_group": "BUFFETT_2010",
+      "provenance": {
+        "document_id": "V3D0337",
+        "field_sha256": {
+          "answer": "adf99391a1d5351a2d3ecbc3c8c42d2961ff4f184f1e5c6b39722a5b22c6289f",
+          "question": "07fccd300fdc3efc4696887a8aaa9c4f95ef4b4c61e1bbabfa877a6f7c5c5614"
+        },
+        "parent_id": "V3R005458",
+        "source_package": "AC",
+        "source_sha256": "dcdcf9535f4cd6c2bdeda0a371c9cdcf740128d5f92183aea6fcccb88403b392"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "P000457",
+    "title": "실질 수익력과 구매력",
+    "anchor": "인플레이션|물가|구매력",
+    "body": "물가 상승기에 명목 자산이 늘어도 구매력이 보존되지 않을 수 있습니다. 개인의 생산성과 소득 창출 능력을 높이는 것은 중요한 대응 수단이며, 기업은 장기간 실질 수익력을 유지하는지 검토해야 합니다. 어느 자산도 인플레이션을 항상 완벽히 상쇄한다고 보장할 수 없습니다.",
+    "sha256": "28d139e3fd36cb4eaadf007a49ad6ffac199aca9892286b3458369b00424415d",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "principle",
+    "source_year": 2009,
+    "eligible_from": "2011-01-01",
+    "source_group": "BUFFETT_2009",
+    "training_row_id": "S18-3-V3SEM2_V3R000457-P",
+    "training_archive_sha256": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3SEM2_V3R000457",
+      "source_group": "BUFFETT_2009",
+      "provenance": {
+        "document_id": "V3D0007",
+        "field_sha256": {
+          "answer": "635fccc516604232ad23bb6b15aba55a9a0d14ecb22e91947174c203b376ffd6",
+          "question": "f2e22296e3a07d5593fa5a6fcd5d1143951286469bd851cb29f5fbcaea2bcd25"
+        },
+        "parent_id": "V3SEM2_V3R000457",
+        "source_package": "AC",
+        "source_sha256": "1b4d840fc8cb5b4d0670a766817d2cdd18429b2ccd1f10b05166727f18b4d504"
+      },
+      "transformation": "original Korean educational analysis of factual principle; hypothetical application is not a historical claim; no English source passage",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H006057",
+    "title": "Dexter Shoe 인수 실패",
+    "anchor": "경쟁우위|인수|주식 지급|가격 결정력",
+    "body": "버핏은 1990년대 중반 신발 사업의 장기 경제성을 잘못 평가했고, 주식으로 인수 대금을 지급해 기회비용도 크게 늘었다고 설명했습니다. 교훈은 현재 이익만 아니라 경쟁우위의 지속성과 인수에 쓰는 자기 회사 주식의 가치까지 검토해야 한다는 것입니다.",
+    "sha256": "4cd26464855b31b16ec78e0aab59507f3192254a1c417c45f5773dd3fb4c7e3a",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2015,
+    "eligible_from": "2017-01-01",
+    "source_group": "BUFFETT_2015",
+    "training_row_id": "S18-4-V3R006057-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R006057",
+      "source_group": "BUFFETT_2015",
+      "provenance": {
+        "document_id": "V3D0343",
+        "field_sha256": {
+          "answer": "c03842cbe4b16ad4884f0e288929d15f7a93b0ba762d0596e3a5cc9b5c03f608",
+          "question": "e3d6bfeacf42b07e0b8a28915fc958ac67342da6892749b552e60b8c970654bf"
+        },
+        "parent_id": "V3R006057",
+        "source_package": "AC",
+        "source_sha256": "417123ab440b9342c1fa6e31d863924db9c6ba25f1284b7ef6a445764efbfab9"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H002170",
+    "title": "USAir 산업 경쟁과 지급 위험",
+    "anchor": "가격 경쟁|경쟁우위 약화|부채|지급 능력",
+    "body": "버크셔가 보유한 USAir 전환우선주 가치는 매입 당시보다 낮아졌다고 평가됐습니다. 합병 통합 문제뿐 아니라 업계의 치열한 가격 경쟁이 수익성을 악화시켰습니다. 고정 배당이 있는 증권도 발행 기업의 지급 능력과 산업 구조에 의존합니다.",
+    "sha256": "fdf97fd7cce2097e34f5e2b21ec0b770f218ff7eb579aab10ff47706f0cbb9ee",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 1990,
+    "eligible_from": "1992-01-01",
+    "source_group": "BUFFETT_1990",
+    "training_row_id": "S18-4-V3R002170-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R002170",
+      "source_group": "BUFFETT_1990",
+      "provenance": {
+        "document_id": "V3D0205",
+        "field_sha256": {
+          "text": "06de6691f34a698d9484590472aeec4812d2dd35706976f1ec53e4835e9b1c2d"
+        },
+        "parent_id": "V3R002170",
+        "source_package": "AC",
+        "source_sha256": "17ea324d95177a9375df5c51e6760d9855661bbe824467b1965e3aa6ba8bb30d"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H004066",
+    "title": "USAir 투자 판단과 결과",
+    "anchor": "투자 결과|우선주|회생",
+    "body": "버핏은 전환 권리가 있는 자금 제공이 잘못된 판단이었으며 경영진의 회생 노력과 운이 결과에 기여했다고 회고했습니다. 보통주 매입과 채권성 증권 투자는 위험 및 수익 구조가 다릅니다. 손실을 피했다는 결과만으로 최초의 사업 분석이 옳았다고 결론내리면 안 됩니다.",
+    "sha256": "aa1e605a2cee1e31f6395ce1286ba384d93aae6a0debcf7b9d2d53ecfbb2db16",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 1998,
+    "eligible_from": "2000-01-01",
+    "source_group": "BUFFETT_1998",
+    "training_row_id": "S18-4-V3R004066-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R004066",
+      "source_group": "BUFFETT_1998",
+      "provenance": {
+        "document_id": "V3D0326",
+        "field_sha256": {
+          "text": "c4b4b8057b58b5193a7407c2e8f3ca8aa73cb662147d3a88bcd9afe0c564cba4"
+        },
+        "parent_id": "V3R004066",
+        "source_package": "AC",
+        "source_sha256": "61833fcc221305e927c26177c2a90d41d500f640602488ea2d244f1e30408949"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H000774",
+    "title": "Tesco 경쟁 지위 악화",
+    "anchor": "경쟁우위 약화|가격 결정력 약화|경쟁사|점유율|고객 이탈",
+    "body": "버핏은 미국 진출의 문제를 인식했지만 영국 본업의 경쟁 지위가 예상보다 크게 약화되는 것을 늦게 알아차렸다고 설명했습니다. 장기 보유는 새로운 증거를 무시하는 것이 아닙니다. 기업 가치가 시장가격을 정당화하지 못하면 기존 판단을 변경해야 합니다.",
+    "sha256": "928925669be97d46dc4ff76f3f35f98398680cf675e58e9db27c18034f3042c8",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2016,
+    "eligible_from": "2018-01-01",
+    "source_group": "BUFFETT_2016",
+    "training_row_id": "S18-4-V3QA14C_V3R000774-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3QA14C_V3R000774",
+      "source_group": "BUFFETT_2016",
+      "provenance": {
+        "document_id": "V3D0015",
+        "field_sha256": {
+          "answer": "c93952b98f6d03598aef6766073ef87f8678ae140fe23b55adca2bc887210634",
+          "question": "0a3bc33767276a802a195723569d2b7edba937384c950e48498d2e86ce723115"
+        },
+        "parent_id": "V3QA14C_V3R000774",
+        "source_package": "AC",
+        "source_sha256": "1a609ec82f098875c29d709659494d2b8c11f57f25bc8157cc73cea9f00fb796"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H007249",
+    "title": "See’s 사업 수익력과 거시 전망",
+    "anchor": "거시 전망|경기 전망|장기 수익력|브랜드",
+    "body": "버핏은 1972년 See’s 인수 이후 세전 이익이 크게 늘어난 사례를 들어 단기 거시 예측만으로 이해할 수 있는 사업 기회를 포기하지 않는 태도를 설명했습니다. 핵심은 사업의 수익력과 매입 가격입니다. 거시 변수의 영향은 검토하되 예측 자체를 투자 근거로 삼지 않습니다.",
+    "sha256": "d2246c8958a4f09c05cacfff8f9d7960568ebf1b733359d12bba17c64cb0d5d0",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 1998,
+    "eligible_from": "2000-01-01",
+    "source_group": "BUFFETT_1998",
+    "training_row_id": "S18-4-V3R007249-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R007249",
+      "source_group": "BUFFETT_1998",
+      "provenance": {
+        "document_id": "V3D0677",
+        "field_sha256": {
+          "answer": "d9a5e46eecc135d55aa9a3763d2e7685f3ee7e217f09a9277af2c41f8c8f32d4",
+          "question": "341a3bbc7cecfafac2b623e590d8454531fa2f38f6f8940b4f1ee81057c2fda9"
+        },
+        "parent_id": "V3R007249",
+        "source_package": "AC",
+        "source_sha256": "094715cc1cc8daf9494261770267c9c93a2245ec8a3f5b292ec8bd89cdad483b"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H004890",
+    "title": "PetroChina 가격과 위험",
+    "anchor": "저평가|내재가치|안전마진|배당|유가",
+    "body": "버핏은 당시 연차보고서를 읽고 투자했으며, 매입 당시 시가총액을 이후 확인한 연간 이익과 비교해 낮은 가격이었다고 설명했습니다. 배당 정책과 부채 수준도 고려했습니다. 이후 이익을 최초 매입 시점에 이미 확정된 정보처럼 사용해서는 안 되며 유가와 정책 위험도 살펴야 합니다.",
+    "sha256": "b6db19d3242a01f0b09c7b886fbfb8613926613e292bb8fbf5a1d86d191e615d",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2005,
+    "eligible_from": "2007-01-01",
+    "source_group": "BUFFETT_2005",
+    "training_row_id": "S18-4-V3R004890-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R004890",
+      "source_group": "BUFFETT_2005",
+      "provenance": {
+        "document_id": "V3D0333",
+        "field_sha256": {
+          "text": "e39a2c3423c1d11ce8ee0739f92da45489ab2c8ca296ad098c7bdf319a4ab1ce"
+        },
+        "parent_id": "V3R004890",
+        "source_package": "AC",
+        "source_sha256": "67e3aa458273798d7e34c70f5ebca817238c61ba556f8a289fea49a49fa85060"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H000490",
+    "title": "NetJets 수요와 비용 개선",
+    "anchor": "영업적자|영업이익률|비용 구조|수요 감소|부채",
+    "body": "버핏은 경기 침체로 이용자당 비행이 줄었으나 운영비와 매출의 균형 개선 및 부채 축소로 수익성이 회복되었다고 설명했습니다. 수요 회복과 비용 구조 개선은 구분해야 합니다. 일시적 회복인지 지속 가능한 수익 구조인지 확인하는 것이 중요합니다.",
+    "sha256": "942ec79a8bdf0092d4e1a0dca5ba7bd5494b5f59acd9bdc10f39ea8137bb1fcf",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2010,
+    "eligible_from": "2012-01-01",
+    "source_group": "BUFFETT_2010",
+    "training_row_id": "S18-4-V3R000490-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R000490",
+      "source_group": "BUFFETT_2010",
+      "provenance": {
+        "document_id": "V3D0012",
+        "field_sha256": {
+          "text": "52e7c96a6aea5333c221a0e7f34c702ff84a2c3be7fd4ac63176d5960f2ca0c2"
+        },
+        "parent_id": "V3R000490",
+        "source_package": "AC",
+        "source_sha256": "7527c5ed485a36e4c1b109e0526efd99877c80ef45bfb8444523105854915b95"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H006387",
+    "title": "IBM과 Apple 능력 범위",
+    "anchor": "능력 범위|기술 기업|연구개발|반도체",
+    "body": "버핏은 당시 IBM 투자가 시장 상승에 비해 부진했고 Apple은 소비자 행동의 관점에서 접근했다고 설명했습니다. 특정 산업 전체를 이해한다고 주장한 것이 아니라 기업의 경제적 특성을 분석할 수 있는지에 초점을 두었습니다. 그 시점에는 Apple 투자 성과도 보장하지 않았습니다.",
+    "sha256": "5900afb7925ecb36b1fef1db13b3bb107083366d1dada54dc3ca35d8b0cee84b",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2017,
+    "eligible_from": "2019-01-01",
+    "source_group": "BUFFETT_2017",
+    "training_row_id": "S18-4-V3R006387-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R006387",
+      "source_group": "BUFFETT_2017",
+      "provenance": {
+        "document_id": "V3D0345",
+        "field_sha256": {
+          "answer": "2f698384d82b04b9055aa55e58b6edfa6dc3f4fecb18a730ada923d9da5f8465",
+          "question": "6b7d2bb57e76710a7a0b601e9c3be426fa5b293cd4e6f5e17691c94cdb1062b3"
+        },
+        "parent_id": "V3R006387",
+        "source_package": "AC",
+        "source_sha256": "25c252f4ad6aec55791582e32a230a4e339f569a11a68998f076016ead593576"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H003702",
+    "title": "American Express 브랜드와 경쟁",
+    "anchor": "가격 경쟁|경쟁우위|고객 가치|브랜드",
+    "body": "버핏은 American Express가 강한 사업 기반을 갖고 있었지만 카드 경쟁이 예전보다 치열해졌고 차별화된 고객 가치를 유지해야 한다고 설명했습니다. 과거의 지배력은 미래의 경쟁우위를 자동으로 보장하지 않습니다. 고객이 선택하는 이유가 약해지는지 검토해야 합니다.",
+    "sha256": "c7cdac7881a6854d032b0d5e993e1a8c7b8c43f6c9805afe721465c20551c704",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 1996,
+    "eligible_from": "1998-01-01",
+    "source_group": "BUFFETT_1996",
+    "training_row_id": "S18-4-V3FINAL15_V3R003702-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3FINAL15_V3R003702",
+      "source_group": "BUFFETT_1996",
+      "provenance": {
+        "document_id": "V3D0324",
+        "field_sha256": {
+          "text": "4f7c8dc477990198e30bd413eaad48a294856ef65fd60e53560fff3ca54cf3ea"
+        },
+        "parent_id": "V3FINAL15_V3R003702",
+        "source_package": "AC",
+        "source_sha256": "f3f1391f5507398d78ce69f8e9120ba5aafa2eee16e65ff0b8347cb31b7eb999"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H005886",
+    "title": "Coca-Cola 보상과 지배구조",
+    "anchor": "주식보상|보상안|희석|지배구조",
+    "body": "버핏은 회사와 경영진을 높이 평가하면서도 보상안이 과도하다고 보고 기권했다고 설명했습니다. 회사에 대한 장기적인 긍정 평가와 개별 자본배분 또는 지배구조 결정에 대한 판단은 별개입니다. 정확하지 않은 희석 계산도 그대로 받아들이지 않았습니다.",
+    "sha256": "3319a11c929723ddc29f9134ed0700a5c02cb775bb1535c785c6db94750b96ef",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2014,
+    "eligible_from": "2016-01-01",
+    "source_group": "BUFFETT_2014",
+    "training_row_id": "S18-4-V3R005886-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R005886",
+      "source_group": "BUFFETT_2014",
+      "provenance": {
+        "document_id": "V3D0342",
+        "field_sha256": {
+          "answer": "edfdc44f9fa959fb7f22ccef7b2ac5b3907e55b32494d57daeb0b8625057bc45",
+          "question": "49b5aa506812af4a53c1d716726baf49222251cac75a115fc4d0f8dd7994345f"
+        },
+        "parent_id": "V3R005886",
+        "source_package": "AC",
+        "source_sha256": "e1fee32af6f530a9ba73a8088d7cdabe84e2438a4d966fa4f1cf04f548e4ec03"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  },
+  {
+    "id": "H005241",
+    "title": "Salomon 평판 위험",
+    "anchor": "평판|윤리|규정 위반|횡령|신뢰",
+    "body": "버핏은 경영자의 행동 기준에서 금전적 이익 때문에 평판을 희생하지 않는 원칙을 강조했습니다. 단기 이익 목표를 맞추려고 규정이나 윤리 기준을 위반하면 고객 신뢰, 자금조달과 사업 지속성이 손상될 수 있습니다. 신뢰는 장기 현금흐름의 중요한 조건입니다.",
+    "sha256": "adc550bf04457da9dab5847e3b449c5837979fe53687525721156e80ed1d5b73",
+    "source_type": "TRAIN_LINEAGE_KOREAN_SUMMARY",
+    "production_approved": false,
+    "lane": "historical",
+    "source_year": 2008,
+    "eligible_from": "2010-01-01",
+    "source_group": "BUFFETT_2008",
+    "training_row_id": "S18-4-V3R005241-H",
+    "training_archive_sha256": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "origin": {
+      "archive": "Buffett_STEP15_08_DATASET_STAGING_REVIEW_ONLY.zip",
+      "record": "V3R005241",
+      "source_group": "BUFFETT_2008",
+      "provenance": {
+        "document_id": "V3D0336",
+        "field_sha256": {
+          "answer": "ed43eff91e160960ebce721893fff818d4de14bed02f18899f342b1f9dc469fa",
+          "question": "1f69d5adbfc3226d2cc70a09b652453fe64b3ed2a26f7e50ac664c585d9bc93a"
+        },
+        "parent_id": "V3R005241",
+        "source_package": "AC",
+        "source_sha256": "c52fba5bf8423f6310bb832499135f8032cb3aee61982dba70934f3b14644ce6"
+      },
+      "transformation": "independently authored Korean factual summary and hypothetical application; no source text reproduced; not an authenticated quote",
+      "independent_review": false
+    }
+  }
+]

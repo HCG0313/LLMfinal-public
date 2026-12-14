@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const source=fs.readFileSync(require('path').join(__dirname,'web/duel.js'),'utf8');
+const block=source.slice(source.indexOf('function generationReviewMarkup('),source.indexOf('function mentorPanel('));
+const ctx={esc:x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')};vm.createContext(ctx);vm.runInContext(block,ctx);
+assert.strictEqual(ctx.generationReviewMarkup(null),'');
+const invalid={validation:{technical_checks_passed:false},generation_attempts:[{raw_answer:'<img src=x onerror=alert(1)>',validation:{technical_checks_passed:false,issues:['INSTRUCTION_COPY'],generation_quality:{}},generation:{stopped_by_eos:true}}]};
+const html=ctx.generationReviewMarkup(invalid);assert(html.includes('<details class="mentor-raw">')&&!html.includes(' open>')&&html.includes('지시문 재출력 의심')&&html.includes('&lt;img')&&!html.includes('<img')&&!html.includes('data-ack'));
+const valid={validation:{technical_checks_passed:true},generation_attempts:[...invalid.generation_attempts,{raw_answer:'실제 정상 생성 의견입니다.',validation:{technical_checks_passed:true,generation_quality:{}},generation:{stopped_by_eos:true}}]};
+const ok=ctx.generationReviewMarkup(valid);assert(ok.includes('2회 시도')&&ok.includes('실제 정상 생성 의견입니다.')&&ok.includes('지시문 재출력 의심')&&!ok.includes(' open>'));
+console.log('GENERATION REVIEW MARKUP: 3/3');

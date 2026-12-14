@@ -1,0 +1,43 @@
+{
+  "stage": "19-9-6-1",
+  "base_package_sha256": "723b9d2c44487beff368a16d4d5ca2c2cc65c13baced389f3c9e4022facc8cd8",
+  "actual_source_sha256": "8572cd88ee892912d2433000d70b31bf5909ad7a79fdf1a984f544b31cb6cea9",
+  "unittest": {
+    "passed": 124,
+    "total": 124,
+    "previous": 118,
+    "new": 6,
+    "existing_contract_assertions_updated": 3
+  },
+  "game_plan_cases": 85,
+  "finance_markup_checks": 3,
+  "generation_markup_checks": 3,
+  "changed_existing": [
+    "README_SCHOOL.txt",
+    "game_runtime/SCHOOL_GAME.py",
+    "game_runtime/independent_mentors.py",
+    "game_runtime/test_game_statements.py",
+    "game_runtime/test_game_trends.py",
+    "game_runtime/test_game_valuation.py",
+    "game_runtime/web/duel.js"
+  ],
+  "new_files": [
+    "game_runtime/compact_context.py",
+    "game_runtime/test_compact_context.py",
+    "SH17_PROMPT_COMPARISON.json",
+    "STEP19_9_6_1_LOCAL_TEST_RESULTS.json"
+  ],
+  "unchanged_previous_files": 101,
+  "actual_old_prompt_hash_match": 3,
+  "new_actual_tokenizer_run": false,
+  "new_gpu_generation": false,
+  "actual_browser_run": false,
+  "training_performed": false,
+  "rag_gate_changed": false,
+  "production_approved": false,
+  "stubbed": [
+    "PEFT import",
+    "LLM generation",
+    "E5/BGE scores"
+  ]
+}

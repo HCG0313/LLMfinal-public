@@ -1,0 +1,1926 @@
+[
+  {
+    "knowledge_id": "K01",
+    "title": "재무상태표 항등식",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "E=A−L",
+    "inputs": [
+      "assets",
+      "liabilities"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "자산·부채 동일 시점 및 연결범위; 둘 다 0 이상",
+    "critical_errors": "음의 자본은 가능; 항등식만으로 건전성 판단 금지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "SEC",
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "assets": "same_currency_units",
+      "liabilities": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K02",
+    "title": "현금흐름 연결",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "Cash_end=Cash_begin+CFO+CFI+CFF+FX_other",
+    "inputs": [
+      "begin",
+      "cfo",
+      "cfi",
+      "cff",
+      "fx_other"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "현금 정의 및 기간 일치; 기타 조정 명시",
+    "critical_errors": "제한현금 포함 회계상 잔액과 가용현금 구분; 누락 FX를 임의로 0 가정 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "SEC"
+    ],
+    "specific_requirement": "Require cash definition and scope; no silent FX=0. Distinguish restricted cash from available cash.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "begin": "same_currency_units",
+      "cfo": "same_currency_units",
+      "cfi": "same_currency_units",
+      "cff": "same_currency_units",
+      "fx_other": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K03",
+    "title": "매출총이익률",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "(Revenue−COGS)/Revenue",
+    "inputs": [
+      "revenue",
+      "cogs"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 매출, 비용 같은 기간",
+    "critical_errors": "영업·순이익률과 혼동 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "SEC",
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "revenue": "same_currency_units",
+      "cogs": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K04",
+    "title": "영업이익률",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "Operating_income/Revenue",
+    "inputs": [
+      "operating_income",
+      "revenue"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 매출",
+    "critical_errors": "순이익률 아님; 회계 분류 일치",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "SEC",
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "operating_income": "same_currency_units",
+      "revenue": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K05",
+    "title": "기본 EPS",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "Profit_common/Weighted_average_common_shares",
+    "inputs": [
+      "profit_common",
+      "weighted_shares"
+    ],
+    "source_output_unit": "currency_per_share",
+    "required_output_unit": "currency_per_share",
+    "conditions": "기간 가중평균 보통주 수 양수; 우선주 귀속 조정",
+    "critical_errors": "기말 주식수·희석 EPS 혼동 금지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "EPS",
+      "MKT"
+    ],
+    "specific_requirement": "Canonical currency/share; normalize currency scale and share scale separately. Weighted average shares, not end shares.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "profit_common": "same_currency_units",
+      "weighted_shares": "shares"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K06",
+    "title": "운전자본",
+    "module": "cashflow",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "NWC=Operating_current_assets−Operating_current_liabilities",
+    "inputs": [
+      "op_current_assets",
+      "op_current_liabilities"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "운영용 비현금 유동자산, 비이자성 운영부채 동일 시점",
+    "critical_errors": "일반 유동자산−유동부채와 구분; ΔNWC 증가가 현금 유출",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NYU",
+      "CF"
+    ],
+    "specific_requirement": "Operating NWC only; preserve negative balances; delta is end minus begin.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "op_current_assets": "same_currency_units",
+      "op_current_liabilities": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K07",
+    "title": "유동비율",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "Current_assets/Current_liabilities",
+    "inputs": [
+      "current_assets",
+      "current_liabilities"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "유동부채 양수",
+    "critical_errors": "높은 비율만으로 즉시 지급 가능 판단 금지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "LIQ"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "current_assets": "same_currency_units",
+      "current_liabilities": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K08",
+    "title": "재고회전율",
+    "module": "accounting",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-3",
+    "formula": "COGS/((Inventory_begin+Inventory_end)/2)",
+    "inputs": [
+      "cogs",
+      "inv_begin",
+      "inv_end"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "평균 재고 양수; 동일 기간",
+    "critical_errors": "매출 분자 아님; 업종 계절성 고려",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "EFF"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "cogs": "same_currency_units",
+      "inv_begin": "same_currency_units",
+      "inv_end": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K09",
+    "title": "이익과 영업현금흐름 차이",
+    "module": "cashflow",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "CFO=NI+Noncash+Other_reconciliation−ΔOperating_NWC",
+    "inputs": [
+      "net_income",
+      "noncash",
+      "other_recon",
+      "delta_nwc"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "간접법 단순 모형; 모든 조정 포함 명시",
+    "critical_errors": "이익과 현금 차이 이유를 설명; 기타 조정 부호 유지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "SEC",
+      "CF"
+    ],
+    "specific_requirement": "Explicit signed reconciliation adjustments; no silent missing=0.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "net_income": "same_currency_units",
+      "noncash": "same_currency_units",
+      "other_recon": "same_currency_units",
+      "delta_nwc": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K10",
+    "title": "단순 잉여현금흐름",
+    "module": "cashflow",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "CFO−Cash_CAPEX",
+    "inputs": [
+      "cfo",
+      "capex"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "CAPEX는 양의 지출액; 기간 일치",
+    "critical_errors": "FCFF/FCFE/Owner Earnings로 자동 동일시 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "CF",
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "cfo": "same_currency_units",
+      "capex": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K11",
+    "title": "FCFF",
+    "module": "cashflow",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "EBIT×(1−tax)+D&A−CAPEX−ΔNWC",
+    "inputs": [
+      "ebit",
+      "tax",
+      "da",
+      "capex",
+      "delta_nwc"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "비금융기업; 세율 0~1, EBIT 양수의 단순 세금 가정",
+    "critical_errors": "부채 현금흐름 제외; 손실의 세금효과 임의 인정 금지; WACC와 할인",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "CF",
+      "DCF"
+    ],
+    "specific_requirement": "Reference guard permits EBIT=0 while text says positive. Require EBIT>=0 for simplified case as explicit proposed policy; negative EBIT requires separately reviewed tax model.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "ebit": "same_currency_units",
+      "tax": "ratio_decimal",
+      "da": "same_currency_units",
+      "capex": "same_currency_units",
+      "delta_nwc": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K12",
+    "title": "FCFE",
+    "module": "cashflow",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "NI_common+D&A−CAPEX−ΔNWC+Net_borrowing",
+    "inputs": [
+      "ni",
+      "da",
+      "capex",
+      "delta_nwc",
+      "net_borrowing"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "보통주 귀속이익, 순차입=신규차입−상환, 우선주 별도",
+    "critical_errors": "부채 상환은 음수; 자기자본 요구수익률로 할인",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "CF",
+      "DCF"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "ni": "same_currency_units",
+      "da": "same_currency_units",
+      "capex": "same_currency_units",
+      "delta_nwc": "same_currency_units",
+      "net_borrowing": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K13",
+    "title": "ROE",
+    "module": "returns_on_capital",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "NI_common/Avg_common_equity",
+    "inputs": [
+      "ni_common",
+      "avg_common_equity"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 평균 보통주 자본",
+    "critical_errors": "레버리지·자사주 영향; 음의 자본이면 비교 보류",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "PROFIT"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "ni_common": "same_currency_units",
+      "avg_common_equity": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K14",
+    "title": "ROIC",
+    "module": "returns_on_capital",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "NOPAT/Avg_operating_invested_capital",
+    "inputs": [
+      "nopat",
+      "avg_ic"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 투하자본; 영업 범위 정합; 비금융기업",
+    "critical_errors": "기초/평균 자본 정의를 명시; 현금·비영업자산 이중 차감 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "NYU"
+    ],
+    "specific_requirement": "Canonical NOPAT and average invested capital; EBIT/tax adapter distinct, with nonfinancial scope.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "nopat": "same_currency_units",
+      "avg_ic": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K15",
+    "title": "경제적 이익",
+    "module": "returns_on_capital",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "NOPAT−WACC×Avg_IC",
+    "inputs": [
+      "nopat",
+      "wacc",
+      "avg_ic"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "양의 투하자본, 자본비용 0 이상, K14와 분모 동일",
+    "critical_errors": "경제적 이익은 회계 순이익 아님",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NYU",
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "nopat": "same_currency_units",
+      "wacc": "ratio_decimal",
+      "avg_ic": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K16",
+    "title": "증분 투하자본수익률",
+    "module": "returns_on_capital",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "ΔNOPAT/ΔIC",
+    "inputs": [
+      "delta_nopat",
+      "delta_ic"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "추가 자본 양수, 비교 기간·범위 일치",
+    "critical_errors": "인수·환율·일회성 효과 조정; 인과성 단정 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "GROWTH",
+      "NYU"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "delta_nopat": "same_currency_units",
+      "delta_ic": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K17",
+    "title": "재투자 기반 성장",
+    "module": "returns_on_capital",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "g=Reinvestment_rate×Marginal_ROIC",
+    "inputs": [
+      "reinvest_rate",
+      "marginal_roic"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "안정적 증분 수익·재투자; 단순 0~1 재투자 비율",
+    "critical_errors": "기존 사업 효율 변화·자본조달 변동은 별도; 성장률 보장 아님",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "GROWTH",
+      "NYU"
+    ],
+    "specific_requirement": "Do not imply growth certainty; marginal ROIC and reinvestment fraction are assumptions.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "reinvest_rate": "ratio_decimal",
+      "marginal_roic": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K18",
+    "title": "현재가치",
+    "module": "valuation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "CF_t/(1+r)^t",
+    "inputs": [
+      "cashflow",
+      "rate",
+      "periods"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "r>−1, 기간 0 이상, 기간 단위 일치",
+    "critical_errors": "명목/실질 및 위험 일치",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "TVM",
+      "DCF"
+    ],
+    "specific_requirement": "Fractional periods allowed by reference; define Decimal precision and period basis before implementation.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "cashflow": "same_currency_units",
+      "rate": "ratio_decimal",
+      "periods": "period_count"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K19",
+    "title": "2기간 DCF",
+    "module": "valuation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "CF1/(1+r)+(CF2+TV2)/(1+r)^2",
+    "inputs": [
+      "cf1",
+      "cf2",
+      "tv2",
+      "rate"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "t=2 종료가치 여부 명시, r>−1",
+    "critical_errors": "종료가치를 중복 더하지 않음; FCFF/WACC 또는 FCFE/Ke",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "DCF",
+      "TVM"
+    ],
+    "specific_requirement": "Two-period reference; separately version variable-horizon DCF; terminal cashflow counted exactly once; discount basis FCFF/WACC or FCFE/Ke.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "cf1": "same_currency_units",
+      "cf2": "same_currency_units",
+      "tv2": "same_currency_units",
+      "rate": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K20",
+    "title": "영구성장 종료가치",
+    "module": "valuation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "CF_next/(r−g)",
+    "inputs": [
+      "cf_next",
+      "rate",
+      "growth"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "정상화 다음기 현금흐름 양수; r>g, g>−1",
+    "critical_errors": "r≤g이면 값 출력 금지; 지속 가능 성장 및 재투자 조건",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "TV"
+    ],
+    "specific_requirement": "Require next-period normalized CF>0, r>g>-1; no numeric result for invalid spread; report near-zero spread sensitivity.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "cf_next": "same_currency_units",
+      "rate": "ratio_decimal",
+      "growth": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K21",
+    "title": "WACC",
+    "module": "valuation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "(E×Ke+D×Kd×(1−T))/(E+D)",
+    "inputs": [
+      "market_equity",
+      "market_debt",
+      "ke",
+      "kd",
+      "tax"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "시장가치 가중; 우선주 없는 2요소 모형; 세금효과 가능 명시",
+    "critical_errors": "FCFE 할인율 아님; 자본구조·세율·기간 일치",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "DCF",
+      "NYU"
+    ],
+    "specific_requirement": "Source output unit same_currency_units is erroneous. Correct to ratio_decimal; 0.089 is 8.9%, not money. Use market weights; no preferred stock in two-factor model.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "market_equity": "same_currency_units",
+      "market_debt": "same_currency_units",
+      "ke": "ratio_decimal",
+      "kd": "ratio_decimal",
+      "tax": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K22",
+    "title": "영업가치에서 보통주 가치",
+    "module": "valuation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "Operating_EV+Excess_cash+Other_nonop_assets−Debt−Preferred−NCI−Other_claims",
+    "inputs": [
+      "operating_ev",
+      "excess_cash",
+      "other_assets",
+      "debt",
+      "preferred",
+      "nci",
+      "other_claims"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "모든 구성 같은 시점; 이미 반영된 항목 제외",
+    "critical_errors": "부채·현금 이중 반영 금지; 음수 결과 가능",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "EQUITY"
+    ],
+    "specific_requirement": "Bridge only explicitly identified nonoperating assets and claims; no double counting; negative result possible.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "operating_ev": "same_currency_units",
+      "excess_cash": "same_currency_units",
+      "other_assets": "same_currency_units",
+      "debt": "same_currency_units",
+      "preferred": "same_currency_units",
+      "nci": "same_currency_units",
+      "other_claims": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K23",
+    "title": "안전마진",
+    "module": "valuation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "(Conservative_value−Price)/Conservative_value",
+    "inputs": [
+      "value_lower",
+      "price"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 보수적 가치, 가격 0 이상",
+    "critical_errors": "가격 대비 상승여력과 다른 분모; 고정 매수 문턱 없음",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "value_lower": "same_value_basis",
+      "price": "same_value_basis"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K24",
+    "title": "PER",
+    "module": "valuation_multiples",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "Price/EPS",
+    "inputs": [
+      "price",
+      "eps"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "EPS 양수; 동일 기준 기간",
+    "critical_errors": "적자 시 통상 배수 해석 불가; 단순 저PER 매수 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MKT",
+      "NYU"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "price": "currency_per_share",
+      "eps": "currency_per_share"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K25",
+    "title": "EV/EBITDA",
+    "module": "valuation_multiples",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "EV/EBITDA",
+    "inputs": [
+      "enterprise_value",
+      "ebitda"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "양의 EBITDA 및 비금융기업; EV와 연결범위 일치",
+    "critical_errors": "CAPEX·운전자본·부채 상환 무시 금지; EV 정의 일치",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NYU"
+    ],
+    "specific_requirement": "Source guard excludes negative EV; retain as restricted educational domain, not universal claim. EBITDA<=0 invalid.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "enterprise_value": "same_currency_units",
+      "ebitda": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K26",
+    "title": "PBR",
+    "module": "valuation_multiples",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "Market_common_equity/Book_common_equity",
+    "inputs": [
+      "market_equity",
+      "book_equity"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "양의 보통주 장부자본",
+    "critical_errors": "무형자산·자본수익성 고려; 장부가=내재가치 아님",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MKT",
+      "NYU"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "market_equity": "same_currency_units",
+      "book_equity": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K27",
+    "title": "자사주 매입 후 주당 가치",
+    "module": "allocation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-6",
+    "formula": "(Equity_intrinsic−Buyback_shares×Price)/(Shares−Buyback_shares)",
+    "inputs": [
+      "intrinsic_equity",
+      "shares",
+      "buyback_shares",
+      "price"
+    ],
+    "source_output_unit": "currency_per_share",
+    "required_output_unit": "currency_per_share",
+    "conditions": "0≤매입수<주식수; 현금만 감소, 거래비용·영업가치 변화 없음",
+    "critical_errors": "매입 후 지급능력 별도; EPS와 내재가치 구분",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Cash-only transaction, no cost or operating value change; separate liquidity test; shares and price scales validated.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "intrinsic_equity": "same_currency_units",
+      "shares": "shares",
+      "buyback_shares": "shares",
+      "price": "currency_per_share"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K28",
+    "title": "신주 발행 후 주당 가치",
+    "module": "allocation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-6",
+    "formula": "(Equity_intrinsic+New_shares×Issue_price−Fees)/(Shares+New_shares)",
+    "inputs": [
+      "intrinsic_equity",
+      "shares",
+      "new_shares",
+      "issue_price",
+      "fees"
+    ],
+    "source_output_unit": "currency_per_share",
+    "required_output_unit": "currency_per_share",
+    "conditions": "기존 주식수 양수; 현금 유입 외 가치변화 없음",
+    "critical_errors": "발행 수 자체로 경제적 희석 단정 금지; 투자 사용처 별도",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Cash-only transaction less fees; no automatic economic dilution claim; normalize share scale.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "intrinsic_equity": "same_currency_units",
+      "shares": "shares",
+      "new_shares": "shares",
+      "issue_price": "currency_per_share",
+      "fees": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K29",
+    "title": "배당성향",
+    "module": "allocation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-6",
+    "formula": "Common_dividends/NI_common",
+    "inputs": [
+      "common_dividends",
+      "ni_common"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "보통주 귀속 순이익 양수; 동일 기간",
+    "critical_errors": "100% 초과 가능; 지급 여력 및 현금흐름 별도",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NYU"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "common_dividends": "same_currency_units",
+      "ni_common": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K30",
+    "title": "투자안 NPV",
+    "module": "allocation",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-6",
+    "formula": "−Initial+CF1/(1+r)+CF2/(1+r)^2",
+    "inputs": [
+      "initial",
+      "cf1",
+      "cf2",
+      "rate"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "초기 지출 양수, r>−1, 현금흐름·위험 정합",
+    "critical_errors": "이 모형은 2기간 특수형; 다른 투자안 기회비용 고려",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NPV",
+      "TVM"
+    ],
+    "specific_requirement": "Two-period reference; generalized NPV separate version; initial nonnegative per guard (text positive), zero explicit boundary review.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "initial": "same_currency_units",
+      "cf1": "same_currency_units",
+      "cf2": "same_currency_units",
+      "rate": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K31",
+    "title": "복리 누적수익률",
+    "module": "compound_returns",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "(1+r1)(1+r2)(1+r3)−1",
+    "inputs": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "외부 입출금 없는 3기간 예; 각 수익률 ≥−1",
+    "critical_errors": "산술 평균을 누적수익률로 쓰지 않음",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "TVM",
+      "MATH"
+    ],
+    "specific_requirement": "Three-period reference; generalized series separate version; no flows.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "r1": "ratio_decimal",
+      "r2": "ratio_decimal",
+      "r3": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K32",
+    "title": "실질수익률",
+    "module": "compound_returns",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "(1+Nominal)/(1+Inflation)−1",
+    "inputs": [
+      "nominal",
+      "inflation"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "물가상승률>−1, 명목수익률≥−1; 세전 동일 기간",
+    "critical_errors": "명목−물가는 근사; 세후이면 입력부터 세후로 통일",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "REAL",
+      "MATH"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "nominal": "ratio_decimal",
+      "inflation": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K33",
+    "title": "손실 회복 필요수익률",
+    "module": "compound_returns",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Loss_fraction/(1−Loss_fraction)",
+    "inputs": [
+      "loss_fraction"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "0≤손실률<1",
+    "critical_errors": "100% 손실 회복률 유한값 없음",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "100% loss has no finite recovery; structured error not infinity.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "loss_fraction": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K34",
+    "title": "이자보상배율",
+    "module": "solvency",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "EBIT/Interest_expense",
+    "inputs": [
+      "ebit",
+      "interest"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "양의 이자비용; 기간 일치",
+    "critical_errors": "원금·만기·현금흐름 별도; 음의 EBIT 위험",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "SOLV"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "ebit": "same_currency_units",
+      "interest": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K35",
+    "title": "순차입금",
+    "module": "solvency",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Interest_bearing_debt−Unrestricted_cash",
+    "inputs": [
+      "debt",
+      "unrestricted_cash"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "같은 시점·통화; 이자부 부채 정의 명시",
+    "critical_errors": "제한현금 차감 금지; 리스 처리 명시; 순현금 음수 가능",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NYU",
+      "MATH"
+    ],
+    "specific_requirement": "Unrestricted cash only; debt definition and lease treatment required.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "debt": "same_currency_units",
+      "unrestricted_cash": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K36",
+    "title": "단기 유동성 스트레스",
+    "module": "solvency",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Cash_available+Certain_inflows−Mandatory_outflows−Required_buffer",
+    "inputs": [
+      "available_cash",
+      "certain_inflows",
+      "mandatory_outflows",
+      "required_buffer"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "한 지급시점, 확정 유입만 사용; 반복 시간축 적용",
+    "critical_errors": "미확정 조달·재보험 유입 제외; 후일 유입으로 선행 부족 상쇄 금지",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "LIQ",
+      "MATH"
+    ],
+    "specific_requirement": "Single-date reference; build separate ordered timeline wrapper; any earlier shortfall stays flagged even if later positive.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "available_cash": "same_currency_units",
+      "certain_inflows": "same_currency_units",
+      "mandatory_outflows": "same_currency_units",
+      "required_buffer": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K37",
+    "title": "고정금리 채권 가격",
+    "module": "bonds",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Σ Coupon/(1+y)^t + Face/(1+y)^n",
+    "inputs": [
+      "face",
+      "annual_coupon",
+      "yield",
+      "years"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "연 1회 고정 쿠폰, 만기 원금, n 양의 정수, y>−1",
+    "critical_errors": "부도·콜·경과이자 제외; 실제 호가와 다를 수 있음",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "conditional_specialist",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "BOND"
+    ],
+    "specific_requirement": "Annual coupon is amount, not rate; annual cashflow; integer horizon; explicit max horizon resource limit.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "face": "same_currency_units",
+      "annual_coupon": "same_currency_units",
+      "yield": "ratio_decimal",
+      "years": "period_count"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K38",
+    "title": "수정 듀레이션 민감도",
+    "module": "bonds",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "ΔP/P≈−Modified_duration×Δyield",
+    "inputs": [
+      "modified_duration",
+      "delta_yield"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "수정 듀레이션 0 이상, 작은 평행 금리 이동",
+    "critical_errors": "%p를 소수로 변환; 큰 변화에는 볼록성 및 재가격 필요",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "conditional_specialist",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "DUR"
+    ],
+    "specific_requirement": "Source guard |delta_yield|<=0.01; project approximation threshold, not universal rule. Larger changes require repricing.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "modified_duration": "duration_years",
+      "delta_yield": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K39",
+    "title": "합산비율",
+    "module": "insurance",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "(Incurred_losses+Underwriting_expenses)/Earned_premium",
+    "inputs": [
+      "losses",
+      "expenses",
+      "earned_premium"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "동일 경과보험료 분모를 명시한 가상 모형; 순/총 일치",
+    "critical_errors": "실제 법정 사업비율 분모는 다를 수 있음; 투자손익 제외",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": true,
+    "source_keys": [
+      "NAIC"
+    ],
+    "specific_requirement": "Earned-premium denominator as stated; not general statutory combined ratio; >1 is underwriting loss, not insolvency.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "losses": "same_currency_units",
+      "expenses": "same_currency_units",
+      "earned_premium": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K40",
+    "title": "Float 조달비용률",
+    "module": "insurance",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Underwriting_loss/Avg_float",
+    "inputs": [
+      "underwriting_loss",
+      "avg_float"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "평균 Float 양수, 기간 일치; 인수이익은 음의 비용",
+    "critical_errors": "Float를 자기자본·무상자금·즉시 가용 현금으로 보지 않음",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Signed underwriting loss; negative cost allowed; float not free or liquid capital.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "underwriting_loss": "same_currency_units",
+      "avg_float": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K41",
+    "title": "사건 기대손익",
+    "module": "event_risk",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "p×Gain+(1−p)×Loss",
+    "inputs": [
+      "prob_success",
+      "gain",
+      "loss_signed"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "두 사건 상호배타·완전, 0≤p≤1, 동일 기간·단위",
+    "critical_errors": "손실은 음수; 확률 불명 시 단정 금지; 꼬리 위험 및 유동성 별도",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "conditional_specialist",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Signed loss<=0; probability assumption evidence; expected value not recommendation.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "prob_success": "ratio_decimal",
+      "gain": "same_currency_units",
+      "loss_signed": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K42",
+    "title": "집중도 계산",
+    "module": "portfolio_risk",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Max_weight=max(w1,w2,w3); HHI=Σw²",
+    "inputs": [
+      "w1",
+      "w2",
+      "w3"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "롱온리 전체 포트폴리오 가중치 합 1",
+    "critical_errors": "예시 검증은 HHI; 최대비중도 별도 표시; 상관관계·레버리지 미반영",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Reference fixed three weights; HHI and maximum weight both required. General N weights (including cash if whole portfolio) explicit version; no automatic renormalization.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "w1": "ratio_decimal",
+      "w2": "ratio_decimal",
+      "w3": "ratio_decimal"
+    },
+    "required_output_fields": [
+      "hhi",
+      "max_weight"
+    ]
+  },
+  {
+    "knowledge_id": "K43",
+    "title": "단순 기대신용손실",
+    "module": "event_risk",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "PD×LGD×EAD",
+    "inputs": [
+      "pd",
+      "lgd",
+      "ead"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "동일 기간, 0≤PD,LGD≤1; EAD 0 이상",
+    "critical_errors": "단순 교육용 기대손실; IFRS9 전체 ECL/규제 자본 아님",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "conditional_specialist",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "BIS"
+    ],
+    "specific_requirement": "Educational PD*LGD*EAD only; not full IFRS9 or regulatory capital.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "pd": "ratio_decimal",
+      "lgd": "ratio_decimal",
+      "ead": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K44",
+    "title": "비용 반영 복리",
+    "module": "compound_returns",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "[(1+Gross_return)(1−Annual_fee)]^n−1",
+    "inputs": [
+      "gross_return",
+      "fee",
+      "years"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "연말 자산비례 비용, 동일 수익·비용·기간, 입출금 없음",
+    "critical_errors": "고정비·세금·실제 펀드 비용 방식 별도; 단순 r−fee와 구분",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "FEES",
+      "TVM"
+    ],
+    "specific_requirement": "Whole positive years, asset-based fee end of each period, no cash flows.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "gross_return": "ratio_decimal",
+      "fee": "ratio_decimal",
+      "years": "period_count"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K45",
+    "title": "경쟁우위의 실증",
+    "module": "business_quality",
+    "kind": "qualitative",
+    "route": "EVIDENCE_CONDITIONAL_REASONING",
+    "implementation_stage": "7/8_EVIDENCE_AND_REASONING",
+    "formula": null,
+    "inputs": "가격 결정력·고객 유지·경쟁사 비교·장기 자본수익·재투자 근거",
+    "source_output_unit": null,
+    "required_output_unit": null,
+    "conditions": "근거가 확인된 범위에서만 판단; 누락 정보 명시",
+    "critical_errors": "높은 단기 이익률만으로 해자 단정 금지; 경쟁 진입·가격 인하·고객 이탈 검토",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Return evidence, missing facts and conditional judgment; never invent numeric score.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false
+  },
+  {
+    "knowledge_id": "K46",
+    "title": "경영진·보상·공시",
+    "module": "governance",
+    "kind": "qualitative",
+    "route": "EVIDENCE_CONDITIONAL_REASONING",
+    "implementation_stage": "7/8_EVIDENCE_AND_REASONING",
+    "formula": null,
+    "inputs": "공시·보상 구조·자본배분 기록·관련자 거래·책임 소재",
+    "source_output_unit": null,
+    "required_output_unit": null,
+    "conditions": "근거가 확인된 범위에서만 판단; 누락 정보 명시",
+    "critical_errors": "경영진의 의도 추측 금지; 감독기관 질의와 승인 구분",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Return evidence, missing facts and conditional judgment; never invent numeric score.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false
+  },
+  {
+    "knowledge_id": "K47",
+    "title": "보험 꼬리 위험",
+    "module": "insurance",
+    "kind": "qualitative",
+    "route": "EVIDENCE_CONDITIONAL_REASONING",
+    "implementation_stage": "7/8_EVIDENCE_AND_REASONING",
+    "formula": null,
+    "inputs": "총 위험 노출·재보험 회수 확실성·손실 상관·가용 유동성·극단 시나리오",
+    "source_output_unit": null,
+    "required_output_unit": null,
+    "conditions": "근거가 확인된 범위에서만 판단; 누락 정보 명시",
+    "critical_errors": "평균 손해율로 꼬리위험 상쇄 금지; 지급시점별 부족 검토",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Return evidence, missing facts and conditional judgment; never invent numeric score.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false
+  },
+  {
+    "knowledge_id": "K48",
+    "title": "일회성 손익 정상화",
+    "module": "cashflow",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "Reported_EBIT−Nonrecurring_gain+Nonrecurring_loss",
+    "inputs": [
+      "reported_ebit",
+      "verified_gain",
+      "verified_loss"
+    ],
+    "source_output_unit": "same_currency_units",
+    "required_output_unit": "same_currency_units",
+    "conditions": "동일 세전 영업범위; 실제 일회성 확인",
+    "critical_errors": "반복 비용을 임의 제거 금지; 불명확하면 보고값 및 대안 병기",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Require evidence flag for verified one-off gain/loss; no removal of recurring items.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "reported_ebit": "same_currency_units",
+      "verified_gain": "same_currency_units",
+      "verified_loss": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K49",
+    "title": "분산·역량 범위",
+    "module": "portfolio_risk",
+    "kind": "qualitative",
+    "route": "EVIDENCE_CONDITIONAL_REASONING",
+    "implementation_stage": "7/8_EVIDENCE_AND_REASONING",
+    "formula": null,
+    "inputs": "역량 범위·위험 집중·상관관계·손실 감내력·유동성",
+    "source_output_unit": null,
+    "required_output_unit": null,
+    "conditions": "근거가 확인된 범위에서만 판단; 누락 정보 명시",
+    "critical_errors": "무조건 집중/분산 금지; 불명확하면 판단 보류",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Return evidence, missing facts and conditional judgment; never invent numeric score.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false
+  },
+  {
+    "knowledge_id": "K50",
+    "title": "반대 증거와 정보 부족",
+    "module": "governance",
+    "kind": "qualitative",
+    "route": "EVIDENCE_CONDITIONAL_REASONING",
+    "implementation_stage": "7/8_EVIDENCE_AND_REASONING",
+    "formula": null,
+    "inputs": "기존 가정·새 반대 증거·영향받는 변수·수정 범위·미확인 정보",
+    "source_output_unit": null,
+    "required_output_unit": null,
+    "conditions": "근거가 확인된 범위에서만 판단; 누락 정보 명시",
+    "critical_errors": "사용자 확신을 사실로 승격 금지; 정보 부족 시 조건부 판단",
+    "diagnostic_status": "PARTIAL_DIAGNOSIS_NOT_CERTIFIED",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Return evidence, missing facts and conditional judgment; never invent numeric score.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false
+  },
+  {
+    "knowledge_id": "K51",
+    "title": "사업부별 비교와 소유 형태",
+    "module": "business_quality",
+    "kind": "qualitative",
+    "route": "EVIDENCE_CONDITIONAL_REASONING",
+    "implementation_stage": "7/8_EVIDENCE_AND_REASONING",
+    "formula": null,
+    "inputs": "사업별 수익성·투하자본·재투자 기회·인수 가격·지분율·중앙 비용",
+    "source_output_unit": null,
+    "required_output_unit": null,
+    "conditions": "근거가 확인된 범위에서만 판단; 누락 정보 명시",
+    "critical_errors": "소유 형태나 사업 규모만으로 가치 창출 단정 금지; 이중 계산 방지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "MATH"
+    ],
+    "specific_requirement": "Return evidence, missing facts and conditional judgment; never invent numeric score.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false
+  },
+  {
+    "knowledge_id": "K52",
+    "title": "연복리성장률(CAGR)",
+    "module": "compound_returns",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "(End/Start)^(1/n)−1",
+    "inputs": [
+      "start",
+      "end",
+      "years"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 시작·종료 값, n>0, 중간 외부 현금흐름 없음",
+    "critical_errors": "변동성과 손실 경로를 나타내지 않음; IRR과 구분",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "TVM",
+      "MATH"
+    ],
+    "specific_requirement": "Positive start/end; external flows absent; fractional positive years allowed; not IRR.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "start": "same_currency_units",
+      "end": "same_currency_units",
+      "years": "period_count"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K53",
+    "title": "ROA",
+    "module": "returns_on_capital",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-4",
+    "formula": "Consolidated_NI/Avg_total_assets",
+    "inputs": [
+      "net_income",
+      "avg_assets"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 평균 총자산; 연결 이익 범위 일치",
+    "critical_errors": "세후 EBIT/자산 정의와 구분; ROIC와 자동 동일시 금지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "PROFIT",
+      "NYU"
+    ],
+    "specific_requirement": "Preserve source conditions, scope and signed values; reject unsupported or missing inputs.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "net_income": "same_currency_units",
+      "avg_assets": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K54",
+    "title": "자기자본 잉여현금흐름 수익률",
+    "module": "valuation_multiples",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-5",
+    "formula": "FCFE_common/Market_common_equity",
+    "inputs": [
+      "fcfe",
+      "market_equity"
+    ],
+    "source_output_unit": "ratio_decimal",
+    "required_output_unit": "ratio_decimal",
+    "conditions": "양의 시가총액; FCFE 정의·기간 일치",
+    "critical_errors": "단순 FCF와 다름; 음수 가능, 배당수익률 아님",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "CF",
+      "MATH"
+    ],
+    "specific_requirement": "FCFE not simple FCF or dividend yield; negative output allowed.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "fcfe": "same_currency_units",
+      "market_equity": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  },
+  {
+    "knowledge_id": "K55",
+    "title": "순차입금/EBITDA",
+    "module": "solvency",
+    "kind": "numerical",
+    "route": "DETERMINISTIC_CALCULATOR",
+    "implementation_stage": "6-7",
+    "formula": "Net_debt/EBITDA",
+    "inputs": [
+      "net_debt",
+      "ebitda"
+    ],
+    "source_output_unit": "multiple",
+    "required_output_unit": "multiple",
+    "conditions": "양의 EBITDA; K35 순차입 정의 및 연결범위 일치",
+    "critical_errors": "상환 소요일로 단정 금지; 은행·보험에 일률 적용 금지",
+    "diagnostic_status": "NOT_DIAGNOSED_IN_BATCH1",
+    "priority": "core_or_embedded",
+    "legacy_formula_overlap": false,
+    "source_keys": [
+      "NYU",
+      "MATH"
+    ],
+    "specific_requirement": "Negative net debt valid; EBITDA positive; nonfinancial applicability explicit.",
+    "implementation_status": "NOT_IMPLEMENTED_IN_NEW_ENGINE",
+    "training_approved": false,
+    "independent_review_complete": false,
+    "input_units": {
+      "net_debt": "same_currency_units",
+      "ebitda": "same_currency_units"
+    },
+    "required_output_fields": [
+      "value"
+    ]
+  }
+]

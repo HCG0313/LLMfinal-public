@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "stage": "19-8-1",
+  "revision": "V02_PERSONAL_V04",
+  "parent_package_sha256": "84a929989f639073028c897f594900316691571e0d973721cde65d0f3f46423d",
+  "parent_manifest_verified": 96,
+  "regression_tests": 98,
+  "regression_passed": 98,
+  "stubbed_model_and_retrieval_where_applicable": true,
+  "actual_v04_archive_verified": true,
+  "actual_adapter_header_verified": true,
+  "actual_adapter_tensor_count": 144,
+  "actual_adapter_parameters": 2949120,
+  "actual_v03_to_v04_changed_tensors": 48,
+  "actual_v03_to_v04_unchanged_tensors": 96,
+  "wrong_archive_names_rejected": true,
+  "changed_existing_files": [
+    "MODEL_PINS.json",
+    "README_SCHOOL.txt",
+    "game_runtime/SCHOOL_GAME.py",
+    "game_runtime/latest_checkpoint.py",
+    "game_runtime/test_step198.py"
+  ],
+  "unchanged_existing_files": 91,
+  "gpu_load_verified": false,
+  "actual_rag_verified": false,
+  "actual_browser_verified": false,
+  "release_approved": false
+}

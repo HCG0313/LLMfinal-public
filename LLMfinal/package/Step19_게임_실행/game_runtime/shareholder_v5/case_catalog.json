@@ -1,0 +1,1730 @@
+[
+  {
+    "id": "SH01",
+    "family_id": "SH01",
+    "title": "CEO 횡령 소문",
+    "category": "CEO",
+    "company": "가상기업01",
+    "facts": [
+      "대표가 횡령했다는 익명 글 뒤 주가가 하락했다. 공식 조사 결과는 없다."
+    ],
+    "unknowns": [
+      "소문의 진위와 회사 자금 영향"
+    ],
+    "buffett_view": "소문과 확인된 사업 훼손을 구분하고 현금흐름부터 확인한다.",
+    "buffett_plan": "공시와 감사 결과를 확인한다. 의혹이 해소되면 신뢰 우려를 줄이고 실제 유용이 확인되면 보유 논리를 재검토한다.",
+    "shadow_view": "진위를 기다리는 동안에도 평판 충격과 추가 하락에 노출될 수 있다는 점을 더 중시한다.",
+    "shadow_plan": "공식 확인 전 집중 노출을 늘리지 않는 대안을 비교한다. 해소되면 경계를 낮추고 거래 중단이나 추가 증거가 나오면 위험 대응을 강화한다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "대표가 싫어졌으니 회사 가치가 영이라고 생각해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH02",
+    "family_id": "SH02",
+    "title": "CEO 자금 유용 확인",
+    "category": "CEO",
+    "company": "가상기업02",
+    "facts": [
+      "외부 감사에서 대표의 회사 자금 유용이 확인됐다. 손실 총액은 미정이다."
+    ],
+    "unknowns": [
+      "손실 규모와 내부 통제 회복"
+    ],
+    "buffett_view": "확인된 부정은 신뢰와 보고 숫자를 훼손하므로 오랜 보유만으로 무시할 수 없다.",
+    "buffett_plan": "정정 공시와 책임자 조치, 손실 범위를 확인한다. 재발 방지가 검증되면 다시 평가하고 추가 유용이면 우려를 높인다.",
+    "shadow_view": "장기 회복 가능성을 검토하기 전에 지금의 자금 회수와 거래 위험을 우선한다.",
+    "shadow_plan": "재무 공개까지 위험 노출을 줄이는 대안을 검토한다. 독립 검증으로 안정이 확인되면 경계를 낮추고 자금 유출이 계속되면 더 보수적으로 대응한다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "언젠가 회복할 테니 확인된 횡령도 무시할래요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH03",
+    "family_id": "SH03",
+    "title": "CEO 사생활 논란",
+    "category": "CEO",
+    "company": "가상기업03",
+    "facts": [
+      "대표의 사생활 논란으로 주가가 내렸다. 계약 취소나 영업 손실은 확인되지 않았다."
+    ],
+    "unknowns": [
+      "고객과 직원의 실제 반응"
+    ],
+    "buffett_view": "개인에 대한 평가와 사업 현금흐름에 미치는 영향을 나눈다.",
+    "buffett_plan": "고객 유지와 핵심 인력, 비용 변화를 확인한다. 사업 영향이 없으면 가치 훼손을 단정하지 않고 실제 이탈이면 추정을 낮춘다.",
+    "shadow_view": "사업 수치가 바뀌기 전 평판 충격이 가격과 유동성에 먼저 영향을 줄 수 있다는 점을 짚는다.",
+    "shadow_plan": "당장 감당할 변동 폭을 점검한다. 논란 해소와 거래 안정이면 경계를 낮추고 불매 확산이 확인되면 위험을 다시 평가한다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "사생활 논란만으로 모든 고객이 떠났다고 볼래요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH04",
+    "family_id": "SH04",
+    "title": "CEO 건강 휴직",
+    "category": "CEO",
+    "company": "가상기업04",
+    "facts": [
+      "대표가 치료를 위해 휴직했고 회사가 직무 대행을 발표했다. 영업 계약 변경은 없다."
+    ],
+    "unknowns": [
+      "승계 체계의 작동과 의사결정 공백"
+    ],
+    "buffett_view": "한 사람의 부재보다 사업과 조직이 스스로 작동하는지 본다.",
+    "buffett_plan": "대행의 권한과 주요 계약 유지 여부를 확인한다. 정상 운영이 검증되면 우려를 줄이고 의사결정 마비가 확인되면 재평가한다.",
+    "shadow_view": "장기 조직의 견고함과 별개로 단기 실행 지연과 정보 공백에 더 무게를 둔다.",
+    "shadow_plan": "중요 사업 일정과 추가 발표를 확인한다. 일정 준수면 위험을 낮추고 핵심 프로젝트 지연이면 노출을 재검토한다.",
+    "buffett_evidence": [
+      "BF01"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "대표가 쉬면 회사는 반드시 망한다고 생각해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH05",
+    "family_id": "SH05",
+    "title": "승계 계획 있는 대표 교체",
+    "category": "CEO",
+    "company": "가상기업05",
+    "facts": [
+      "대표가 퇴임했고 사전에 공개된 후임이 취임했다. 경영 전략 변경은 아직 없다."
+    ],
+    "unknowns": [
+      "후임의 실제 자본 배분 능력"
+    ],
+    "buffett_view": "승계 발표 자체보다 새 경영진의 자본 배분과 신뢰를 검증한다.",
+    "buffett_plan": "투자와 부채 계획, 공시 이행을 관찰한다. 합리적 배분이 확인되면 신뢰를 높이고 과도한 차입이면 우려를 높인다.",
+    "shadow_view": "예정된 승계라도 실행 과정의 이탈과 가격에 반영된 기대를 별도로 따진다.",
+    "shadow_plan": "초기 인력 이탈과 사업 일정을 점검한다. 안정적으로 인계되면 경계를 낮추고 공백이 커지면 보수적으로 판단한다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "새 대표라는 이유만으로 수익이 보장된다고 생각해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH06",
+    "family_id": "SH06",
+    "title": "창업자의 갑작스러운 사임",
+    "category": "CEO",
+    "company": "가상기업06",
+    "facts": [
+      "창업자가 사임했지만 이유는 공개되지 않았다. 임시 대표만 지정됐다."
+    ],
+    "unknowns": [
+      "사임 이유와 핵심 사업 연속성"
+    ],
+    "buffett_view": "사임 이유를 추측해 사실로 만들지 않고 사업 지속성과 공시 신뢰를 본다.",
+    "buffett_plan": "공식 설명과 승계 권한을 확인한다. 핵심 고객과 인력이 유지되면 우려를 줄이고 이탈이면 사업 가정을 낮춘다.",
+    "shadow_view": "정보가 비어 있는 기간의 가격 충격과 의사결정 공백을 더 경계한다.",
+    "shadow_plan": "추가 설명 전 집중 확대를 보류하는 선택을 비교한다. 승계 안정이 검증되면 재검토하고 거래 위험이 커지면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "이유가 안 나왔으니 범죄를 저지른 게 확실해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH07",
+    "family_id": "SH07",
+    "title": "CEO 자사주 매도",
+    "category": "CEO",
+    "company": "가상기업07",
+    "facts": [
+      "대표의 지분 매도가 공시됐다. 매도 목적과 개인 자금 사정은 알려지지 않았다."
+    ],
+    "unknowns": [
+      "매도 규모와 사업 변화"
+    ],
+    "buffett_view": "대표의 매도 한 건만으로 사업가치 붕괴를 확정하지 않는다.",
+    "buffett_plan": "보유 지분 변화와 공시된 사업 전망을 확인한다. 사업이 유지되면 매도만으로 결론 내리지 않고 악화 증거가 겹치면 다시 평가한다.",
+    "shadow_view": "내부자 행동이 투자자의 신뢰와 단기 수급에 주는 신호를 더 주의 깊게 본다.",
+    "shadow_plan": "매도 계획과 반복성, 유동성을 점검한다. 설명과 실적이 일치하면 경계를 낮추고 반복 매도와 전망 악화면 우려를 높인다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "대표가 팔았으니 회사의 현금이 없다는 뜻이에요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH08",
+    "family_id": "SH08",
+    "title": "CEO 해임과 독립 조사",
+    "category": "CEO",
+    "company": "가상기업08",
+    "facts": [
+      "이사회가 대표를 해임하고 독립 조사를 시작했다. 혐의의 최종 결론은 미정이다."
+    ],
+    "unknowns": [
+      "조사 결과와 통제 개선 효과"
+    ],
+    "buffett_view": "해임은 신뢰를 회복할 계기가 될 수 있으나 조사 종료나 무혐의를 뜻하지 않는다.",
+    "buffett_plan": "조사 범위와 정정 공시, 새 통제를 확인한다. 부정이 해소되면 신뢰를 재평가하고 추가 손실이면 가치 추정을 낮춘다.",
+    "shadow_view": "해임이라는 조치만으로 불확실성이 끝났다고 보는 낙관을 경계한다.",
+    "shadow_plan": "조사 기간의 거래와 재무 위험을 점검한다. 독립 검증이 나오면 다시 판단하고 공시 지연이면 노출을 재검토한다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "대표를 해임했으니 모든 손실이 해결됐어요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH09",
+    "family_id": "SH09",
+    "title": "감사 의견 문제",
+    "category": "공시",
+    "company": "가상기업09",
+    "facts": [
+      "감사인이 중요한 회계 자료를 받지 못했다고 밝혔다. 주가는 하락했다."
+    ],
+    "unknowns": [
+      "숫자의 신뢰성과 자료 미제출 이유"
+    ],
+    "buffett_view": "가치를 계산할 재무 정보가 믿을 만한지부터 확인해야 한다.",
+    "buffett_plan": "감사 보완과 정정 재무제표를 확인한다. 신뢰가 회복되면 평가를 재개하고 중대한 오류가 확인되면 기존 숫자를 버린다.",
+    "shadow_view": "기업의 최종 가치보다 지금 거래를 계속할 수 있는지와 공시 지연 위험에 우선 주목한다.",
+    "shadow_plan": "거래 조건과 공식 공지를 확인한다. 정상 공시가 재개되면 경계를 낮추고 지연이 심해지면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "감사 자료가 없다는 건 손실이 없다는 뜻이에요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH10",
+    "family_id": "SH10",
+    "title": "회계 이익 정정",
+    "category": "공시",
+    "company": "가상기업10",
+    "facts": [
+      "회사가 과거 매출 일부를 과대 계상했다고 정정했다. 현금 영향은 미공개다."
+    ],
+    "unknowns": [
+      "현금 영향과 오류의 반복성"
+    ],
+    "buffett_view": "과거 이익을 그대로 미래 가치 추정에 쓰지 않고 신뢰 가능한 수익을 다시 계산한다.",
+    "buffett_plan": "정정 범위와 현금 수취, 통제를 확인한다. 일회성 오류가 해결되면 재평가하고 반복 부정이면 신뢰를 낮춘다.",
+    "shadow_view": "새 가치 계산을 기다리는 사이 추가 정정과 가격 공백이 생길 위험을 더 본다.",
+    "shadow_plan": "추가 정정 일정과 유동성 부담을 점검한다. 정정이 마무리되면 재검토하고 범위가 확대되면 위험을 줄이는 대안을 본다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "매출 정정은 주가와 무관하니 볼 필요가 없어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH11",
+    "family_id": "SH11",
+    "title": "규제 조사 시작",
+    "category": "공시",
+    "company": "가상기업11",
+    "facts": [
+      "규제 기관이 회사 거래를 조사한다고 발표했다. 위반 여부와 제재액은 미정이다."
+    ],
+    "unknowns": [
+      "위반 사실과 가능한 제재 범위"
+    ],
+    "buffett_view": "조사 개시와 유죄 확정을 구분하되 잠재 비용을 영으로 보지 않는다.",
+    "buffett_plan": "공식 조사 범위와 재무 노출을 확인한다. 의혹이 해소되면 우려를 낮추고 큰 제재가 확인되면 가치 추정을 낮춘다.",
+    "shadow_view": "확정 손실 전에도 조사 기간과 불확실성 자체가 자금과 가격을 압박할 수 있음을 본다.",
+    "shadow_plan": "사업 제한 가능성과 보유 집중도를 점검한다. 제한이 없고 종결되면 경계를 낮추고 영업 제한이면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF39"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "조사가 시작됐으니 모든 혐의가 확정됐어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH12",
+    "family_id": "SH12",
+    "title": "확정 벌금과 현금 여력",
+    "category": "공시",
+    "company": "가상기업12",
+    "facts": [
+      "벌금이 확정됐고 공개된 현금은 벌금보다 많다. 다른 만기 의무는 미공개다."
+    ],
+    "unknowns": [
+      "전체 현금 지출과 남는 재무 여력"
+    ],
+    "buffett_view": "벌금만 비교하지 말고 모든 의무를 감당한 뒤의 사업가치를 본다.",
+    "buffett_plan": "부채 만기와 필수 지출을 함께 확인한다. 재원이 충분하면 생존 우려를 낮추고 부족하면 재무 위험을 높인다.",
+    "shadow_view": "현금이 벌금보다 많다는 한 수치로 단기 안전을 단정하는 데 반대한다.",
+    "shadow_plan": "지출 일정과 자금 접근성을 확인한다. 확정 재원으로 의무가 충족되면 경계를 낮추고 막히면 노출을 재검토한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "벌금보다 현금이 많으니 다른 위험은 없어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH13",
+    "family_id": "SH13",
+    "title": "소송 승소 발표",
+    "category": "공시",
+    "company": "가상기업13",
+    "facts": [
+      "회사가 한 소송에서 승소했다. 상대의 항소와 보상금 지급은 미정이다."
+    ],
+    "unknowns": [
+      "항소 가능성과 실제 현금 유입"
+    ],
+    "buffett_view": "승소 소식과 실제로 남는 현금, 지속 이익을 구분한다.",
+    "buffett_plan": "판결 조건과 지급 가능성을 확인한다. 확정 수취면 자산에 반영하고 항소로 지연되면 확정 현금으로 보지 않는다.",
+    "shadow_view": "장기 가치 계산에 앞서 기대가 이미 주가에 반영됐는지와 지급 지연을 더 따진다.",
+    "shadow_plan": "확정 단계와 가격 반응을 점검한다. 불확실성이 줄면 재검토하고 기대만 커지면 추격 위험을 경계한다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "승소했으니 보상금은 이미 회사 통장에 있어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH14",
+    "family_id": "SH14",
+    "title": "사이버 공격 공시",
+    "category": "공시",
+    "company": "가상기업14",
+    "facts": [
+      "회사가 정보 유출 사고를 공시했다. 고객 피해와 배상 규모는 미정이다."
+    ],
+    "unknowns": [
+      "복구 비용과 고객 이탈"
+    ],
+    "buffett_view": "일시 복구 비용과 장기 신뢰 훼손을 구분해 현금흐름 영향을 본다.",
+    "buffett_plan": "서비스 복구와 실제 이탈, 보험 보장을 확인한다. 피해가 제한되면 우려를 줄이고 반복 사고면 가정을 낮춘다.",
+    "shadow_view": "현금흐름이 집계되기 전에 서비스 중단과 평판 충격이 확산할 위험을 더 중시한다.",
+    "shadow_plan": "운영 정상화 일정과 피해 공개를 점검한다. 안정되면 경계를 낮추고 장애가 이어지면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "유출이 한 번 있었으니 모든 고객이 떠난 게 확실해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH15",
+    "family_id": "SH15",
+    "title": "거래 정지 공지",
+    "category": "공시",
+    "company": "가상기업15",
+    "facts": [
+      "거래소가 주식 거래를 정지했다. 회사는 재무 자료를 보완 중이다."
+    ],
+    "unknowns": [
+      "거래 재개 조건과 재무 신뢰"
+    ],
+    "buffett_view": "과거 가격을 실제 처분 가치처럼 보지 않고 사업 자료의 신뢰를 우선 확인한다.",
+    "buffett_plan": "재개 조건과 감사 자료를 확인한다. 자료가 검증되면 평가를 재개하고 손실이 확대되면 기존 가정을 낮춘다.",
+    "shadow_view": "가치가 남아 있더라도 필요한 때 매도할 수 없다는 유동성 위험을 특히 강조한다.",
+    "shadow_plan": "공식 재개 공지와 자금 필요 시점을 확인한다. 거래 정상화면 경계를 낮추고 정지가 길어지면 다른 자금 여력을 점검한다.",
+    "buffett_evidence": [
+      "BF40"
+    ],
+    "shadow_evidence": [
+      "SEC04"
+    ],
+    "bad_reason": "마지막 가격이 있으니 언제든 그 가격에 팔 수 있어요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH16",
+    "family_id": "SH16",
+    "title": "출처 없는 인수설",
+    "category": "공시",
+    "company": "가상기업16",
+    "facts": [
+      "온라인에 인수설이 퍼져 주가가 올랐다. 양사의 공식 발표는 없다."
+    ],
+    "unknowns": [
+      "인수 사실과 조건"
+    ],
+    "buffett_view": "확인되지 않은 인수 가격으로 기업가치를 확정하지 않는다.",
+    "buffett_plan": "공식 발표와 기존 사업 수익을 확인한다. 확정 계약이면 조건을 평가하고 부인되면 인수 기대를 제거한다.",
+    "shadow_view": "장기 가치만 기다리면 기회가 지나갈 수 있다는 반론은 가능하지만 소문을 사실로 쓸 수는 없다.",
+    "shadow_plan": "기회 손실과 소문 붕괴 위험을 같이 비교한다. 공식 조건이 확인되면 재검토하고 근거가 없으면 추격을 경계한다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "인수설이 있으니 발표된 적 없는 인수가격을 확정할래요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH17",
+    "family_id": "SH17",
+    "title": "반복 이익 증가",
+    "category": "실적",
+    "company": "가상기업17",
+    "facts": [
+      "두 분기 연속 반복 영업이익과 영업현금이 늘었다. 가격은 함께 올랐다."
+    ],
+    "unknowns": [
+      "이익 지속성과 현재 가치 대비 가격"
+    ],
+    "buffett_view": "확인된 수익 개선은 인정하되 좋은 회사가 모든 가격에서 좋은 투자는 아니다.",
+    "buffett_plan": "추가 이익의 지속성과 보수적 가치를 확인한다. 개선이 이어지고 가격이 합리적이면 근거가 강해지고 과열이면 신중해진다.",
+    "shadow_view": "현재 확인된 개선을 기다리기만 하면 놓칠 기회와 다음 실적의 기대 차이를 더 본다.",
+    "shadow_plan": "성장 유지 신호와 이미 반영된 기대를 비교한다. 추가 증거가 나오면 재검토하고 기대 미달이면 노출을 다시 본다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "이익이 늘었으니 어떤 가격에 사도 이익이에요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH18",
+    "family_id": "SH18",
+    "title": "일회성 자산 매각 이익",
+    "category": "실적",
+    "company": "가상기업18",
+    "facts": [
+      "부동산 매각으로 순이익이 급증했다. 본업의 영업현금은 줄었다."
+    ],
+    "unknowns": [
+      "본업 수익의 회복 가능성"
+    ],
+    "buffett_view": "일회성 이익을 반복 가능한 사업 수익으로 착각하지 않는다.",
+    "buffett_plan": "매각 이후 남는 자산과 본업 현금을 확인한다. 본업이 회복되면 재평가하고 약화가 계속되면 기대를 낮춘다.",
+    "shadow_view": "일회성이어도 확보된 현금이 만기 위험을 낮추는 단기 효과는 따로 볼 수 있다.",
+    "shadow_plan": "매각 대금 수취와 부채 상환을 확인한다. 유동성 개선이 확인되면 생존 우려를 낮추고 현금이 소진되면 다시 경계한다.",
+    "buffett_evidence": [
+      "BF37"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "순이익이 두 배니 본업의 현금도 두 배예요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH19",
+    "family_id": "SH19",
+    "title": "실적 전망 하향",
+    "category": "실적",
+    "company": "가상기업19",
+    "facts": [
+      "회사가 연간 이익 전망을 낮췄다. 고객 수는 유지됐지만 비용이 올랐다."
+    ],
+    "unknowns": [
+      "비용 상승의 지속성과 가격 전가"
+    ],
+    "buffett_view": "기존 낙관을 고집하지 말고 정상 이익과 경쟁력을 다시 평가한다.",
+    "buffett_plan": "비용의 반복성과 가격 결정력을 확인한다. 전가가 가능하면 추정을 회복하고 마진 훼손이 고착되면 낮춘다.",
+    "shadow_view": "정상 이익의 긴 회복을 기다리기보다 추가 하향과 단기 가격 충격을 더 경계한다.",
+    "shadow_plan": "다음 공시와 비용 추세를 점검한다. 악화가 멈추면 재검토하고 연속 하향이면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "주가가 이미 빠졌으니 전망 하향은 무시할래요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH20",
+    "family_id": "SH20",
+    "title": "시장 예상보다 좋은 실적",
+    "category": "실적",
+    "company": "가상기업20",
+    "facts": [
+      "발표 이익은 시장 예상보다 높았다. 전년보다 이익 증가율은 둔화됐다."
+    ],
+    "unknowns": [
+      "둔화의 원인과 가격에 반영된 기대"
+    ],
+    "buffett_view": "예상 초과라는 제목과 장기 수익 추세를 구분한다.",
+    "buffett_plan": "반복 이익과 가격 대비 가치를 확인한다. 수익력이 유지되면 긍정 요인을 인정하고 구조적 둔화면 추정을 낮춘다.",
+    "shadow_view": "장기 성장률뿐 아니라 이번 예상 차이가 수급과 다음 기대를 바꿀 가능성을 본다.",
+    "shadow_plan": "호재의 지속성과 반영 정도를 비교한다. 후속 개선이면 재검토하고 일시적 반짝이면 추격을 경계한다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "예상을 넘겼으니 성장 둔화는 존재하지 않아요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH21",
+    "family_id": "SH21",
+    "title": "매출 증가와 적자 확대",
+    "category": "실적",
+    "company": "가상기업21",
+    "facts": [
+      "매출은 늘었지만 영업 적자와 현금 유출도 커졌다."
+    ],
+    "unknowns": [
+      "매출의 수익성과 자금 여력"
+    ],
+    "buffett_view": "성장 규모만으로 가치 창출을 확정하지 않고 추가 자본의 수익을 본다.",
+    "buffett_plan": "추가 매출의 이익과 현금 소진 속도를 확인한다. 수익 전환과 재원 확보면 개선을 인정하고 소진이 빨라지면 우려를 높인다.",
+    "shadow_view": "당장 이익이 없어도 검증된 고객 확장이 선택 가치를 만들 수 있다는 반론을 본다.",
+    "shadow_plan": "고객 유지와 조달 조건을 확인한다. 단위 수익 개선이 검증되면 재검토하고 근거 없는 성장 약속이면 경계한다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "매출이 커졌으니 현금 유출은 위험이 아니에요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH22",
+    "family_id": "SH22",
+    "title": "회계 이익과 유지 투자",
+    "category": "실적",
+    "company": "가상기업22",
+    "facts": [
+      "보고 이익은 60이다. 필수 유지 지출이 감가상각보다 20 많다."
+    ],
+    "unknowns": [
+      "운전자본과 다른 현금 조정"
+    ],
+    "buffett_view": "보고 이익 전부가 소유주가 자유롭게 쓸 현금은 아니다.",
+    "buffett_plan": "유지 지출의 반복성과 운전자본을 확인한다. 부담이 지속되면 현금 수익 추정을 낮추고 일회성임이 입증되면 정상화한다.",
+    "shadow_view": "장기 현금 평가와 달리 가까운 시점의 현금 잔고와 지급 의무가 먼저 제약이 될 수 있다.",
+    "shadow_plan": "실제 지급 일정과 확정 재원을 확인한다. 재원이 충분하면 유동성 우려를 낮추고 부족하면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF37"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "회계 이익 60을 전부 배당할 수 있어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH23",
+    "family_id": "SH23",
+    "title": "주요 고객의 계약 해지",
+    "category": "실적",
+    "company": "가상기업23",
+    "facts": [
+      "최대 고객이 품질 결함을 이유로 계약을 해지했다. 회사는 개선을 약속했다."
+    ],
+    "unknowns": [
+      "결함 개선 검증과 대체 고객"
+    ],
+    "buffett_view": "확인된 반대 증거는 오래 좋아했던 기업이라도 기존 가정을 바꿀 근거다.",
+    "buffett_plan": "독립 검사와 실제 고객 복귀를 확인한다. 해결과 대체 매출이 검증되면 우려를 줄이고 추가 이탈이면 추정을 낮춘다.",
+    "shadow_view": "개선 약속을 검토하는 사이에도 현금 감소와 추가 고객 이탈을 감당해야 한다는 점을 우선한다.",
+    "shadow_plan": "현금 소진과 계약 일정을 점검한다. 회복이 실제 확인되면 재평가하고 약속만 반복되면 노출을 줄이는 대안을 본다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "좋아하는 회사라 확인된 계약 해지도 무시할래요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH24",
+    "family_id": "SH24",
+    "title": "좋은 실적과 주가 하락",
+    "category": "실적",
+    "company": "가상기업24",
+    "facts": [
+      "회사의 반복 이익은 늘었지만 발표 직후 주가가 하락했다. 하락 이유는 미확인이다."
+    ],
+    "unknowns": [
+      "기대 수준과 보수적 가치"
+    ],
+    "buffett_view": "주가 반응을 사업 성과와 동일하게 보지 않고 이익의 질과 가격을 비교한다.",
+    "buffett_plan": "현금 수익과 기존 기대를 확인한다. 가치가 유지되면 가격 하락만으로 악화를 확정하지 않고 수익 약화면 재검토한다.",
+    "shadow_view": "사업이 좋아도 기대를 못 채운 가격 흐름과 변동 노출은 따로 관리해야 한다고 본다.",
+    "shadow_plan": "공시 세부 내용과 감당할 변동을 점검한다. 기대 조정이 끝나면 재검토하고 추가 하향이면 경계를 높인다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "주가가 내렸으니 발표된 이익 증가도 거짓이에요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH25",
+    "family_id": "SH25",
+    "title": "배당 인상과 현금 창출",
+    "category": "자본배분",
+    "company": "가상기업25",
+    "facts": [
+      "배당이 늘었고 최근 영업현금도 증가했다. 필수 투자 지출은 미공개다."
+    ],
+    "unknowns": [
+      "필수 투자 후 배당 지속성"
+    ],
+    "buffett_view": "배당 인상보다 유지 투자 뒤에도 남는 현금이 있는지 본다.",
+    "buffett_plan": "유지 지출과 부채 상환을 확인한다. 남는 현금으로 배당이 충당되면 지속성을 인정하고 차입 의존이면 우려를 높인다.",
+    "shadow_view": "배당 발표가 당장의 기대와 수급을 개선할 수 있다는 점은 별도로 본다.",
+    "shadow_plan": "배당 조건과 이미 반영된 가격을 점검한다. 현금 뒷받침이 확인되면 긍정을 인정하고 발표만 앞서면 추격을 경계한다.",
+    "buffett_evidence": [
+      "BF37"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "배당을 올리면 사업 위험도 모두 사라져요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH26",
+    "family_id": "SH26",
+    "title": "차입으로 배당 유지",
+    "category": "자본배분",
+    "company": "가상기업26",
+    "facts": [
+      "회사의 현금 창출은 줄었지만 차입을 늘려 배당을 유지했다."
+    ],
+    "unknowns": [
+      "차입 만기와 배당 재원"
+    ],
+    "buffett_view": "높은 배당률만으로 재무가 튼튼하다고 보지 않는다.",
+    "buffett_plan": "배당 후 현금과 만기 의무를 확인한다. 본업 현금이 회복되면 다시 평가하고 차입 의존이 지속되면 우려를 높인다.",
+    "shadow_view": "장기 가치보다 가까운 차환과 배당 축소 위험을 먼저 경계한다.",
+    "shadow_plan": "지급 일정과 확정 자금 조달을 점검한다. 재원이 확보되면 위험을 낮추고 조달이 막히면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "배당을 받으니 빚이 늘어도 상관없어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH27",
+    "family_id": "SH27",
+    "title": "배당 축소와 고수익 재투자",
+    "category": "자본배분",
+    "company": "가상기업27",
+    "facts": [
+      "배당을 줄이고 새 사업에 투자한다고 발표했다. 기대 수익률은 회사 추정뿐이다."
+    ],
+    "unknowns": [
+      "추가 자본의 실제 수익성"
+    ],
+    "buffett_view": "배당 축소 자체보다 재투자가 자본 비용을 넘는 현금을 낼지 본다.",
+    "buffett_plan": "투자액과 검증 가능한 수익 근거를 확인한다. 높은 수익이 입증되면 배분을 인정하고 낮으면 계획을 재검토한다.",
+    "shadow_view": "미래 수익 약속보다 현재 현금 지급이 줄어드는 주주의 필요를 더 중시할 수 있다.",
+    "shadow_plan": "자금 필요 시점과 투자 불확실성을 함께 본다. 수익 증거가 쌓이면 재검토하고 약속만 있으면 집중을 경계한다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "투자한다고 발표했으니 성공은 확정이에요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH28",
+    "family_id": "SH28",
+    "title": "저평가 주장과 자사주 매입",
+    "category": "자본배분",
+    "company": "가상기업28",
+    "facts": [
+      "회사가 저평가를 주장하며 자사주 매입을 발표했다. 내재가치 근거는 미공개다."
+    ],
+    "unknowns": [
+      "매입 가격과 보수적 가치"
+    ],
+    "buffett_view": "매입 발표가 아니라 가치보다 유리한 가격에 합리적으로 자본을 쓰는지 본다.",
+    "buffett_plan": "가격과 가치 근거, 재원을 확인한다. 할인과 여력이 검증되면 긍정을 인정하고 비싼 차입 매입이면 우려를 높인다.",
+    "shadow_view": "장기 가치 계산 전에도 매입 수요가 가격을 지지할 수 있으나 발표와 집행은 다르다고 본다.",
+    "shadow_plan": "실제 집행과 유동성을 확인한다. 집행과 재무 여력이 확인되면 재평가하고 취소되면 기대를 낮춘다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "자사주 매입 발표가 있으면 주가는 반드시 올라요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH29",
+    "family_id": "SH29",
+    "title": "주식 분할 소식",
+    "category": "자본배분",
+    "company": "가상기업29",
+    "facts": [
+      "회사가 주식 분할을 발표했다. 총 사업 현금흐름과 보유 지분 비율은 변하지 않는다."
+    ],
+    "unknowns": [
+      "분할 후 거래 조건과 가격"
+    ],
+    "buffett_view": "주식 수와 주당 가격 단위가 바뀌는 것을 사업가치 증가로 보지 않는다.",
+    "buffett_plan": "분할 조건과 실제 사업 변화를 구분한다. 사업 이익이 늘면 별도 반영하고 분할만 있으면 가치 증가로 계산하지 않는다.",
+    "shadow_view": "사업가치와 달리 거래 접근성과 단기 수요가 변할 수 있다는 점을 본다.",
+    "shadow_plan": "실제 거래량과 변동 위험을 점검한다. 유동성이 개선되면 거래 조건 변화를 인정하되 상승 수익은 보장하지 않는다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC04"
+    ],
+    "bad_reason": "주식 수가 늘면 회사 가치도 같은 비율로 늘어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH30",
+    "family_id": "SH30",
+    "title": "성장 투자를 위한 증자",
+    "category": "자본배분",
+    "company": "가상기업30",
+    "facts": [
+      "회사가 새 설비를 위해 신주를 발행한다. 주식 수는 늘고 설비 수익은 미확정이다."
+    ],
+    "unknowns": [
+      "희석을 넘는 추가 수익"
+    ],
+    "buffett_view": "조달 규모가 아니라 주당 가치가 좋아지는 자본 배분인지 본다.",
+    "buffett_plan": "발행 조건과 추가 현금 수익을 확인한다. 희석을 넘는 가치가 검증되면 계획을 인정하고 수익이 낮으면 우려한다.",
+    "shadow_view": "장기 수익이 나기 전의 희석과 조달 가격 부담을 더 중시한다.",
+    "shadow_plan": "일정과 주주의 자금 부담을 점검한다. 조건이 개선되면 재검토하고 추가 조달 가능성이 커지면 방어적으로 본다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "증자는 현금이 들어오니 기존 주주는 절대 손해가 없어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH31",
+    "family_id": "SH31",
+    "title": "급한 생존 자금 조달",
+    "category": "자본배분",
+    "company": "가상기업31",
+    "facts": [
+      "회사가 한 달 내 상환을 위해 신주 발행을 추진한다. 인수 자금은 확약되지 않았다."
+    ],
+    "unknowns": [
+      "조달 확약과 만기 상환 가능성"
+    ],
+    "buffett_view": "추진 중인 조달을 이미 들어온 현금으로 보지 않는다.",
+    "buffett_plan": "확정 약정과 만기 일정을 확인한다. 재원이 확정되면 생존 위험을 낮추고 실패하면 위험을 높인다.",
+    "shadow_view": "회복 후의 가치보다 조달 실패와 거래 불능 가능성을 먼저 점검한다.",
+    "shadow_plan": "공식 조달 진행과 남은 자금을 확인한다. 확정 상환 재원이 생기면 재평가하고 미확약이 계속되면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "증자를 추진한다니 상환 문제는 이미 해결됐어요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH32",
+    "family_id": "SH32",
+    "title": "인수합병과 시너지 약속",
+    "category": "자본배분",
+    "company": "가상기업32",
+    "facts": [
+      "회사가 큰 인수를 발표했다. 인수 가격은 높고 시너지는 경영진 예상뿐이다."
+    ],
+    "unknowns": [
+      "실제 시너지와 추가 부채 부담"
+    ],
+    "buffett_view": "인수 규모보다 지불한 가격에 비해 주당 가치가 늘어나는지 본다.",
+    "buffett_plan": "인수 대금과 반복 현금 수익을 확인한다. 검증된 시너지가 비용을 넘으면 인정하고 부채 부담이 커지면 추정을 낮춘다.",
+    "shadow_view": "장기 시너지를 기다리는 동안 생기는 통합 지연과 가격 변동을 더 경계한다.",
+    "shadow_plan": "자금 조달과 통합 일정부터 본다. 실행이 검증되면 재평가하고 핵심 인력 이탈이면 위험을 높인다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "큰 회사를 사면 시너지는 반드시 실현돼요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH33",
+    "family_id": "SH33",
+    "title": "제품 리콜",
+    "category": "사업사건",
+    "company": "가상기업33",
+    "facts": [
+      "회사가 제품 리콜을 발표했다. 일회성 비용인지 반복 결함인지 미정이다."
+    ],
+    "unknowns": [
+      "리콜 범위와 고객 신뢰"
+    ],
+    "buffett_view": "한 번의 비용과 지속적인 경쟁력 훼손을 구분한다.",
+    "buffett_plan": "독립 품질 검사와 고객 이탈을 확인한다. 해결이 검증되면 우려를 줄이고 재발하면 수익 가정을 낮춘다.",
+    "shadow_view": "최종 손실 집계 전의 판매 중단과 현금 유출을 더 중시한다.",
+    "shadow_plan": "리콜 일정과 판매 재개를 점검한다. 정상화가 확인되면 재검토하고 지연되면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "리콜이니 회사는 반드시 파산해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH34",
+    "family_id": "SH34",
+    "title": "신제품 출시 호재",
+    "category": "사업사건",
+    "company": "가상기업34",
+    "facts": [
+      "새 제품이 공개돼 관심이 늘었다. 실제 매출과 생산 비용은 미확인이다."
+    ],
+    "unknowns": [
+      "수요의 현금 전환과 수익성"
+    ],
+    "buffett_view": "관심과 출시 성공을 지속 가능한 현금 수익과 구분한다.",
+    "buffett_plan": "실제 주문과 마진을 확인한다. 반복 판매와 이익이 검증되면 기대를 높이고 관심만 있으면 보수적으로 본다.",
+    "shadow_view": "실적을 기다리면 초기 성장 기회를 놓칠 수 있다는 반론을 제시한다.",
+    "shadow_plan": "초기 유료 주문과 이탈을 살핀다. 실제 수요가 이어지면 재평가하고 무료 관심뿐이면 추격을 경계한다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "관심 검색이 늘었으니 이익도 이미 늘었어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH35",
+    "family_id": "SH35",
+    "title": "대형 공급 계약 체결",
+    "category": "사업사건",
+    "company": "가상기업35",
+    "facts": [
+      "회사가 구속력 있는 공급 계약을 공시했다. 계약의 이익률과 취소 조건은 미공개다."
+    ],
+    "unknowns": [
+      "계약의 현금 수익과 조건"
+    ],
+    "buffett_view": "계약 금액 전체를 이익으로 보지 않고 자본 부담과 남는 현금을 본다.",
+    "buffett_plan": "마진과 필수 투자, 취소 조건을 확인한다. 수익성 있는 이행이면 긍정을 인정하고 적자 계약이면 기대를 낮춘다.",
+    "shadow_view": "모든 수익 정보가 나오기 전에도 확정 수주가 불확실성을 줄이는 효과를 본다.",
+    "shadow_plan": "이행 일정과 선급금 조건을 점검한다. 일정대로 현금이 유입되면 재평가하고 지연되면 경계를 높인다.",
+    "buffett_evidence": [
+      "BF38"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "계약 금액이 전부 순이익이에요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH36",
+    "family_id": "SH36",
+    "title": "양해각서 발표",
+    "category": "사업사건",
+    "company": "가상기업36",
+    "facts": [
+      "회사가 양해각서를 발표했다. 확정 주문과 대금 약정은 아직 없다."
+    ],
+    "unknowns": [
+      "실제 계약 전환 가능성"
+    ],
+    "buffett_view": "협의와 확정 매출을 구분해 가치에 과도하게 반영하지 않는다.",
+    "buffett_plan": "구속력 있는 계약과 수익 조건을 확인한다. 실제 계약이면 다시 평가하고 협의 종료면 기대를 제거한다.",
+    "shadow_view": "사업가치에 확정 반영하지 않더라도 후속 협상 진전이 단기 기대를 바꿀 수 있다고 본다.",
+    "shadow_plan": "공식 후속 발표와 자금 약정을 점검한다. 확정성이 높아지면 재검토하고 소문만 늘면 추격을 경계한다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "양해각서가 있으니 매출이 확정됐어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH37",
+    "family_id": "SH37",
+    "title": "공급망 차질",
+    "category": "사업사건",
+    "company": "가상기업37",
+    "facts": [
+      "부품 부족으로 생산이 지연됐다. 대체 조달 비용은 미정이다."
+    ],
+    "unknowns": [
+      "지연 기간과 고객 이탈"
+    ],
+    "buffett_view": "일시적 차질인지 가격 결정력과 장기 고객 관계가 손상되는지 본다.",
+    "buffett_plan": "대체 공급과 비용 전가, 계약 유지를 확인한다. 복구되면 우려를 줄이고 장기 이탈이면 추정을 낮춘다.",
+    "shadow_view": "최종 회복 가능성보다 가까운 납품 위약금과 현금 공백에 더 무게를 둔다.",
+    "shadow_plan": "납품 일정과 가용 자금을 확인한다. 일정 회복이면 재평가하고 자금 압박이면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "대체 공급이 언젠가 생길 테니 지금 지연은 무시할래요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH38",
+    "family_id": "SH38",
+    "title": "경쟁사의 신기술",
+    "category": "사업사건",
+    "company": "가상기업38",
+    "facts": [
+      "경쟁사가 신기술을 공개했다. 자사 고객 전환이나 가격 인하는 아직 확인되지 않았다."
+    ],
+    "unknowns": [
+      "실제 고객 전환과 수익력"
+    ],
+    "buffett_view": "발표 제목만으로 해자 붕괴를 확정하지 않고 실제 경제적 변화를 본다.",
+    "buffett_plan": "고객 유지와 가격 결정력을 확인한다. 경쟁 우위가 유지되면 단정을 피하고 전환이 확인되면 가치 가정을 낮춘다.",
+    "shadow_view": "고객 전환이 통계로 잡히기 전에 시장 기대가 바뀌는 위험을 더 경계한다.",
+    "shadow_plan": "초기 수주와 가격 경쟁을 점검한다. 영향이 제한되면 경계를 낮추고 확산되면 노출을 재검토한다.",
+    "buffett_evidence": [
+      "BF01"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "경쟁사 발표만으로 우리 회사 고객은 전부 사라졌어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH39",
+    "family_id": "SH39",
+    "title": "공장 화재와 보험",
+    "category": "사업사건",
+    "company": "가상기업39",
+    "facts": [
+      "공장 화재가 발생했고 보험 가입은 확인됐다. 보험 지급 범위와 복구 기간은 미정이다."
+    ],
+    "unknowns": [
+      "영업 손실과 실제 보험 보장"
+    ],
+    "buffett_view": "보험 가입과 모든 손실의 보상을 동일하게 보지 않는다.",
+    "buffett_plan": "보장 범위와 중단 손실, 복구 투자를 확인한다. 부담이 제한되면 우려를 줄이고 장기 손실이면 추정을 낮춘다.",
+    "shadow_view": "보험 지급을 기다리는 동안 현금이 부족해질 수 있다는 시점 위험을 더 본다.",
+    "shadow_plan": "보험금 수취 일정과 상환 의무를 비교한다. 재원이 확보되면 경계를 낮추고 공백이 길면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "보험에 들었으니 회사 손실은 영이에요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH40",
+    "family_id": "SH40",
+    "title": "규제 수익 보장 폐지",
+    "category": "사업사건",
+    "company": "가상기업40",
+    "facts": [
+      "규제상 수익 보장 규정이 폐지됐다. 기존 설비 유지비는 그대로 발생한다."
+    ],
+    "unknowns": [
+      "새 요금 체계의 비용 회수"
+    ],
+    "buffett_view": "과거 안정성을 근거로 사라진 보장을 그대로 가치 추정에 넣을 수 없다.",
+    "buffett_plan": "새 요금과 비용 회수를 확인한다. 회수가 막히면 수익 추정을 낮추고 적정 수익이 새로 확인되면 재평가한다.",
+    "shadow_view": "장기 가치 재계산 전에 제도 변화가 자금 조달과 가격 변동을 압박할 가능성을 더 본다.",
+    "shadow_plan": "차입 조건과 현금 여력을 점검한다. 확정 재원이 늘면 경계를 낮추고 자금 조달이 막히면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF39"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "예전부터 안정적 업종이라 폐지된 보장도 계속 있다고 볼래요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH41",
+    "family_id": "SH41",
+    "title": "시장 전체 급락",
+    "category": "시장",
+    "company": "가상기업41",
+    "facts": [
+      "시장 전체가 하락했다. 회사의 계약과 현금 수익 변화는 확인되지 않았다."
+    ],
+    "unknowns": [
+      "사업가치와 현재 가격"
+    ],
+    "buffett_view": "시장 가격 하락만으로 사업 악화나 저평가를 확정하지 않는다.",
+    "buffett_plan": "지속 수익과 보수적 가치를 확인한다. 가치가 유지되면 가격만으로 결론 내리지 않고 실제 악화면 가정을 낮춘다.",
+    "shadow_view": "사업가치가 유지돼도 투자자가 감당할 단기 손실과 유동성 필요를 따로 본다.",
+    "shadow_plan": "보유 집중도와 자금 필요 시점을 점검한다. 감당 가능한 여력이 있으면 재평가하고 강제 처분 위험이면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "시장 전체가 내렸으니 이 회사도 망한 게 확실해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH42",
+    "family_id": "SH42",
+    "title": "호재 뒤 급등",
+    "category": "시장",
+    "company": "가상기업42",
+    "facts": [
+      "좋은 계약 소식 후 주가가 급등했다. 추가 이익과 현재 가치 범위는 미정이다."
+    ],
+    "unknowns": [
+      "이미 반영된 기대와 이익 규모"
+    ],
+    "buffett_view": "좋은 소식과 좋은 매수 가격은 별개라고 본다.",
+    "buffett_plan": "계약 이익과 보수적 가치를 확인한다. 가격보다 충분한 가치가 검증되면 검토하고 기대만 크면 신중해진다.",
+    "shadow_view": "초기 추세와 후속 정보가 더 강해질 기회도 있다는 반론을 제시한다.",
+    "shadow_plan": "실제 이행과 후속 수주를 점검한다. 개선이 이어지면 다시 보고 기대가 꺾이면 노출을 재검토한다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "다른 사람이 벌었으니 지금 사도 반드시 벌어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH43",
+    "family_id": "SH43",
+    "title": "가격 반 토막",
+    "category": "시장",
+    "company": "가상기업43",
+    "facts": [
+      "주가가 과거 고점의 절반이 됐다. 지속 이익과 내재가치는 미확인이다."
+    ],
+    "unknowns": [
+      "보수적 가치 대비 할인 폭"
+    ],
+    "buffett_view": "고점 대비 하락률을 안전마진과 같게 보지 않는다.",
+    "buffett_plan": "현금 수익과 필수 투자 후 가치를 확인한다. 충분한 가치 대비 할인이라면 검토하고 가치도 훼손됐으면 저평가를 단정하지 않는다.",
+    "shadow_view": "가치가 밝혀지기 전의 추가 하락과 자금 묶임을 더 경계한다.",
+    "shadow_plan": "자금 여력과 변동 위험을 점검한다. 회복 근거가 생기면 재평가하고 악화가 계속되면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF42"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "반값이 됐으니 안전마진도 오십 퍼센트예요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH44",
+    "family_id": "SH44",
+    "title": "금리 인상과 고부채",
+    "category": "시장",
+    "company": "가상기업44",
+    "facts": [
+      "금리가 올랐고 회사는 변동금리 부채가 많다. 비용 전가 능력은 미확인이다."
+    ],
+    "unknowns": [
+      "이자 부담과 가격 결정력"
+    ],
+    "buffett_view": "금리 방향으로 주가를 예언하기보다 이자 후 남는 현금을 다시 본다.",
+    "buffett_plan": "차입 조건과 영업현금을 확인한다. 이자 증가를 감당하면 우려를 줄이고 부족하면 가치 추정을 낮춘다.",
+    "shadow_view": "가치 평가 이전에 차환과 단기 자금 압박을 더 크게 본다.",
+    "shadow_plan": "만기와 확정 재원을 점검한다. 자금이 확보되면 위험을 낮추고 조달 악화면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "금리가 올랐으니 주가는 반드시 내일 내려요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH45",
+    "family_id": "SH45",
+    "title": "금리 인하 기대",
+    "category": "시장",
+    "company": "가상기업45",
+    "facts": [
+      "금리 인하 전망이 확산됐지만 실제 결정은 없다. 회사는 순현금 상태다."
+    ],
+    "unknowns": [
+      "실제 금리와 지속 수익"
+    ],
+    "buffett_view": "미확정 인하 기대를 현금흐름이나 주가 반등의 보장으로 보지 않는다.",
+    "buffett_plan": "실제 결정과 가치 가정을 확인한다. 확인된 할인 조건이 바뀌면 재계산하고 전망만 있으면 단정을 피한다.",
+    "shadow_view": "확정 전에 시장 기대와 가격이 움직일 수 있다는 반론을 제시한다.",
+    "shadow_plan": "기대 변화와 감당할 변동을 비교한다. 실제 완화와 실적 개선이면 재검토하고 기대 철회면 노출을 다시 본다.",
+    "buffett_evidence": [
+      "BF41"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "인하 전망이 있으니 반등은 확실해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH46",
+    "family_id": "SH46",
+    "title": "환율과 해외 매출",
+    "category": "시장",
+    "company": "가상기업46",
+    "facts": [
+      "환율이 변해 해외 매출의 환산액이 늘었다. 현지 판매량은 같고 원가 영향은 미정이다."
+    ],
+    "unknowns": [
+      "현지 수익과 환율 원가 효과"
+    ],
+    "buffett_view": "환산 매출 증가와 실제 경쟁력 개선을 구분한다.",
+    "buffett_plan": "통화별 비용과 현지 현금을 확인한다. 실질 수익이 개선되면 인정하고 환산 효과뿐이면 지속 성장으로 보지 않는다.",
+    "shadow_view": "본업이 같아도 환율 기대와 투자자의 원화 손익이 달라질 수 있음을 강조한다.",
+    "shadow_plan": "환노출과 자금 필요 시점을 점검한다. 불리한 변동 여력이 부족하면 방어 대안을 보고 안정되면 재검토한다.",
+    "buffett_evidence": [
+      "BF37"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "환산 매출이 늘었으니 판매 수량도 늘었어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH47",
+    "family_id": "SH47",
+    "title": "거래량 적은 종목",
+    "category": "시장",
+    "company": "가상기업47",
+    "facts": [
+      "회사의 주식 거래량이 적고 매수·매도 호가 차이가 크다. 장부 이익은 유지됐다."
+    ],
+    "unknowns": [
+      "실제 거래 가능한 가격과 수량"
+    ],
+    "buffett_view": "장기 사업가치와 시장에서 실제 거래할 수 있는 조건을 나눠 본다.",
+    "buffett_plan": "공시된 현금 수익과 유동성을 확인한다. 가치가 합리적이어도 거래 비용을 반영하고 숫자 신뢰가 깨지면 재평가한다.",
+    "shadow_view": "사업가치가 남아도 원하는 때 처분할 수 없다는 점을 더 우선한다.",
+    "shadow_plan": "호가와 자금 필요 시점을 확인한다. 충분한 거래가 확보되면 경계를 낮추고 급히 쓸 돈이면 방어를 강화한다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC04"
+    ],
+    "bad_reason": "화면의 현재가에 원하는 수량을 항상 팔 수 있어요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH48",
+    "family_id": "SH48",
+    "title": "손절 가격과 급락 공백",
+    "category": "시장",
+    "company": "가상기업48",
+    "facts": [
+      "사용자는 정한 가격에 매도하려 했지만 다음 거래가 그보다 낮게 형성됐다. 실제 주문 종류는 미입력이다."
+    ],
+    "unknowns": [
+      "주문 조건과 실제 체결 가능성"
+    ],
+    "buffett_view": "정한 가격과 실제 처분 가능 금액을 구분하며 가격 변화만으로 사업가치를 단정하지 않는다.",
+    "buffett_plan": "주문 조건과 사업 수익을 확인한다. 사업 악화가 확인되면 가정을 낮추고 가격 공백만으로 가치를 확정하지 않는다.",
+    "shadow_view": "장기 판단과 별개로 손절 기준이 손실 상한을 보장하지 않는다는 실행 위험을 강조한다.",
+    "shadow_plan": "주문 유형과 유동성을 확인한다. 체결 가능성이 충분하면 계획을 재검토하고 거래 공백이 크면 위험 노출을 낮추는 대안을 본다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC04"
+    ],
+    "bad_reason": "손절 가격을 정했으니 손실이 그 이상 날 수 없어요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH49",
+    "family_id": "SH49",
+    "title": "한 회사에 집중",
+    "category": "포트폴리오",
+    "company": "가상기업49",
+    "facts": [
+      "사용자의 주식 자금 대부분이 한 회사에 있다. 회사의 최근 실적은 좋다."
+    ],
+    "unknowns": [
+      "집중 손실을 감당할 여력"
+    ],
+    "buffett_view": "좋은 사업에 대한 이해와 합리적 가격을 보지만 확신이 손실 가능성을 없애지는 않는다.",
+    "buffett_plan": "지속 수익과 개인 자금 여력을 확인한다. 근거가 유지돼도 감당 범위를 넘으면 비중을 재검토하고 훼손되면 가정을 낮춘다.",
+    "shadow_view": "회사 분석이 맞아도 한 기업 사건이 전체 자금에 미치는 영향을 더 중시한다.",
+    "shadow_plan": "다른 자산과의 중복을 확인한다. 위험이 한곳에 몰리면 분산 대안을 비교하고 노출이 낮아지면 집중 우려를 줄인다.",
+    "buffett_evidence": [
+      "BF01"
+    ],
+    "shadow_evidence": [
+      "SEC03"
+    ],
+    "bad_reason": "좋은 회사라 한 종목에 몰아도 위험이 없어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH50",
+    "family_id": "SH50",
+    "title": "비슷한 ETF 여러 개",
+    "category": "포트폴리오",
+    "company": "가상기업50",
+    "facts": [
+      "사용자가 여러 ETF를 샀지만 상위 보유 종목이 대부분 겹친다."
+    ],
+    "unknowns": [
+      "실제 기업과 업종 중복"
+    ],
+    "buffett_view": "상품 수보다 이해 가능한 기초 사업과 지불한 비용을 본다.",
+    "buffett_plan": "기초 자산과 비용을 확인한다. 사업 노출이 다양해지면 분산을 인정하고 이름만 다르면 같은 위험으로 본다.",
+    "shadow_view": "장기 기업 평가보다 현재 겹치는 위험 노출을 먼저 정리한다.",
+    "shadow_plan": "종목과 업종별 합산 비중을 점검한다. 겹침이 줄면 위험 분산을 인정하고 한 업종 집중이면 방어 대안을 비교한다.",
+    "buffett_evidence": [
+      "BF01"
+    ],
+    "shadow_evidence": [
+      "SEC03"
+    ],
+    "bad_reason": "ETF가 다섯 개면 무조건 충분히 분산됐어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH51",
+    "family_id": "SH51",
+    "title": "다음 달 쓸 자금",
+    "category": "포트폴리오",
+    "company": "가상기업51",
+    "facts": [
+      "사용자는 다음 달 필요한 돈을 주식에 넣으려 한다. 해당 회사의 장기 전망은 긍정적이다."
+    ],
+    "unknowns": [
+      "필요 시점까지 감당할 가격 변동"
+    ],
+    "buffett_view": "장기 전망이 좋아도 가까운 지출을 위한 현금 여력과 구분해야 한다.",
+    "buffett_plan": "확정 지출과 가용 현금을 확인한다. 지출 재원이 따로 충분하면 검토하고 부족하면 생활 자금 위험을 줄인다.",
+    "shadow_view": "장기 회복을 기다릴 시간이 없다는 점을 더 강하게 우선한다.",
+    "shadow_plan": "필요 금액과 인출 시점을 점검한다. 단기 변동을 감당할 수 없으면 방어 대안을 비교하고 별도 재원이 생기면 다시 본다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "장기적으로 좋으면 다음 달 돈도 안전해요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH52",
+    "family_id": "SH52",
+    "title": "빚으로 추가 매수",
+    "category": "포트폴리오",
+    "company": "가상기업52",
+    "facts": [
+      "사용자가 대출로 주식을 더 사려 한다. 이자와 상환일은 정해졌고 수익은 미정이다."
+    ],
+    "unknowns": [
+      "상환 재원과 손실 여력"
+    ],
+    "buffett_view": "차입 의무는 확정인데 투자 수익은 보장되지 않는 비대칭을 본다.",
+    "buffett_plan": "최악의 현금 유출과 상환 재원을 확인한다. 상환이 투자 결과에 의존하면 위험을 줄이고 별도 재원이 있어도 가격과 가치를 따로 본다.",
+    "shadow_view": "좋은 기업인지보다 강제 처분과 추가 자금 요구가 먼저 문제가 될 수 있음을 강조한다.",
+    "shadow_plan": "만기와 감당할 손실을 점검한다. 위험이 겹치면 차입 노출 축소 대안을 보고 부채 부담이 사라지면 재검토한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "수익이 날 거라 대출 상환은 걱정하지 않아요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH53",
+    "family_id": "SH53",
+    "title": "주가 상승으로 비중 증가",
+    "category": "포트폴리오",
+    "company": "가상기업53",
+    "facts": [
+      "한 종목의 가격 상승으로 전체 자금에서 차지하는 비중이 크게 늘었다. 사업 변화는 없다."
+    ],
+    "unknowns": [
+      "현재 집중도와 가치 대비 가격"
+    ],
+    "buffett_view": "오른 가격 자체보다 사업 가치와 더 비싸진 가격을 비교한다.",
+    "buffett_plan": "보수적 가치와 현금 여력을 확인한다. 가치 근거가 유지돼도 지나친 가격이면 신중하고 수익력 훼손이면 가정을 낮춘다.",
+    "shadow_view": "기업이 좋아도 가격 상승으로 달라진 전체 위험 비중을 더 먼저 본다.",
+    "shadow_plan": "전체 노출을 합산한다. 집중이 감당 범위를 넘으면 분산 대안을 비교하고 비중이 낮아지면 위험 우려를 줄인다.",
+    "buffett_evidence": [
+      "BF24"
+    ],
+    "shadow_evidence": [
+      "SEC03"
+    ],
+    "bad_reason": "수익이 난 종목은 비중이 커져도 위험이 늘지 않아요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH54",
+    "family_id": "SH54",
+    "title": "분산 펀드와 단일 성장주",
+    "category": "포트폴리오",
+    "company": "가상기업54",
+    "facts": [
+      "사용자가 광범위 분산 펀드와 한 성장주 사이에서 고민한다. 성장주의 이익 전망은 미정이다."
+    ],
+    "unknowns": [
+      "사업 이해와 감당 가능한 집중 위험"
+    ],
+    "buffett_view": "이해하지 못하는 회사의 성장 약속에 확신을 주지 않고 비용과 가치 근거를 본다.",
+    "buffett_plan": "기초 사업과 비용, 반복 이익을 확인한다. 이해와 합리적 가격이 검증되면 검토하고 근거가 없으면 유보한다.",
+    "shadow_view": "분산만 고집하면 검증되는 성장 기회를 놓칠 수 있다는 반론을 제시한다.",
+    "shadow_plan": "성장주의 실제 수요와 전체 비중을 함께 본다. 개선이 입증돼도 집중 여력을 지키고 기대뿐이면 공격적 확대를 경계한다.",
+    "buffett_evidence": [
+      "BF01"
+    ],
+    "shadow_evidence": [
+      "SEC03"
+    ],
+    "bad_reason": "한 성장주가 펀드보다 항상 수익이 높아요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH55",
+    "family_id": "SH55",
+    "title": "현금 비중의 기회비용",
+    "category": "포트폴리오",
+    "company": "가상기업55",
+    "facts": [
+      "사용자는 하락이 두려워 전부 현금으로 보유 중이다. 앞으로의 시장 방향은 미정이다."
+    ],
+    "unknowns": [
+      "자금 필요 시점과 실제 감당할 위험"
+    ],
+    "buffett_view": "정확한 시장 바닥을 맞히려 하기보다 이해 가능한 사업과 가격을 차분히 본다.",
+    "buffett_plan": "필요 자금과 가치 근거를 확인한다. 합리적 기회가 검증되면 검토하고 근거가 없으면 서두르지 않는다.",
+    "shadow_view": "방어를 계속하면 상승 참여 기회를 놓칠 수 있다는 비용을 더 강조한다.",
+    "shadow_plan": "손실 여력과 분산 선택을 비교한다. 감당 가능한 조건이 생기면 재평가하고 생활 자금이 걸리면 방어를 유지한다.",
+    "buffett_evidence": [
+      "BF41"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "현금이면 장기적으로도 아무 비용이 없어요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH56",
+    "family_id": "SH56",
+    "title": "장기 투자와 비상 지출",
+    "category": "포트폴리오",
+    "company": "가상기업56",
+    "facts": [
+      "사용자는 장기 보유 중 갑자기 비상 지출이 생겼다. 기업의 현금 수익은 유지됐다."
+    ],
+    "unknowns": [
+      "확정 지출액과 다른 현금 재원"
+    ],
+    "buffett_view": "사업이 좋다는 사실과 개인이 필요한 현금을 마련해야 하는 문제를 구분한다.",
+    "buffett_plan": "지출과 대체 재원을 확인한다. 별도 재원이 있으면 가치 판단을 유지할 수 있고 없으면 자금 필요를 우선 반영한다.",
+    "shadow_view": "장기 복리를 기다리는 것보다 지금의 지급 불능을 피하는 것을 더 우선한다.",
+    "shadow_plan": "필요 시점과 처분 가능 금액을 점검한다. 급한 의무가 해결되면 재평가하고 부족하면 방어 대안을 비교한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "좋은 주식이니 급한 지출도 무시하고 보유해야 해요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH57",
+    "family_id": "SH57",
+    "title": "매수가에 집착",
+    "category": "판단습관",
+    "company": "가상기업57",
+    "facts": [
+      "사용자는 본전이 될 때까지 기다리려 한다. 회사의 반복 이익은 하향됐다."
+    ],
+    "unknowns": [
+      "현재 사업가치와 회복 가능성"
+    ],
+    "buffett_view": "과거 매수 가격은 앞으로 남을 현금 수익을 결정하지 않는다.",
+    "buffett_plan": "하향 원인과 보수적 가치를 다시 본다. 수익력이 회복되면 재평가하고 훼손이 지속되면 본전과 무관하게 가정을 낮춘다.",
+    "shadow_view": "본전 대기를 계속하는 동안 자금이 묶이는 비용과 추가 손실을 더 강조한다.",
+    "shadow_plan": "현재 위험과 대안을 비교한다. 회복 근거가 생기면 재검토하고 근거 없이 기다리면 방어 대안을 본다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "내 매수가가 회사의 적정 가치예요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH58",
+    "family_id": "SH58",
+    "title": "하락했다는 이유로 물타기",
+    "category": "판단습관",
+    "company": "가상기업58",
+    "facts": [
+      "사용자는 평균 매수가를 낮추려고 추가 매수를 고민한다. 사업 가치 자료는 없다."
+    ],
+    "unknowns": [
+      "지속 이익과 보수적 내재가치"
+    ],
+    "buffett_view": "평균 단가를 낮추는 계산과 투자 매력이 좋아지는 것은 별개다.",
+    "buffett_plan": "현금 수익과 가치 근거를 확인한다. 가격 대비 가치가 검증되면 검토하고 악화되면 추가 노출을 경계한다.",
+    "shadow_view": "장기 가치 검증 전에 한 종목 위험이 커지는 효과를 더 중시한다.",
+    "shadow_plan": "전체 비중과 손실 여력을 점검한다. 감당 범위를 넘으면 방어 대안을 보고 확실한 근거가 생기면 다시 본다.",
+    "buffett_evidence": [
+      "BF42"
+    ],
+    "shadow_evidence": [
+      "SEC03"
+    ],
+    "bad_reason": "평균 단가만 낮추면 손실이 사라져요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH59",
+    "family_id": "SH59",
+    "title": "수익 뒤 과신",
+    "category": "판단습관",
+    "company": "가상기업59",
+    "facts": [
+      "사용자는 최근 세 번의 매수에서 수익을 냈다. 매번의 수익 원인은 분석하지 않았다."
+    ],
+    "unknowns": [
+      "의사결정 근거와 시장의 공통 영향"
+    ],
+    "buffett_view": "결과가 좋았다는 사실만으로 판단 능력과 다음 수익을 확정하지 않는다.",
+    "buffett_plan": "당시 근거와 시장 흐름을 분리해 기록한다. 근거의 재현성이 검증되면 평가를 높이고 운의 영향이면 확신을 낮춘다.",
+    "shadow_view": "과거 결과를 무시하기보다 반복 선택에서 나타난 공격적 노출과 위험 축적을 더 본다.",
+    "shadow_plan": "다음 선택의 비중과 손실 여력을 점검한다. 위험이 커지면 방어 대안을 비교하고 성과를 보장하지 않는다.",
+    "buffett_evidence": [
+      "BF41"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "세 번 벌었으니 다음에도 반드시 벌어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH60",
+    "family_id": "SH60",
+    "title": "손실 뒤 전량 회피",
+    "category": "판단습관",
+    "company": "가상기업60",
+    "facts": [
+      "사용자는 한 종목 손실 뒤 모든 주식을 팔고 싶어 한다. 다른 기업의 악화 자료는 없다."
+    ],
+    "unknowns": [
+      "전체 자금 필요와 각 사업의 변화"
+    ],
+    "buffett_view": "한 번의 손실과 모든 기업의 가치 훼손을 동일하게 보지 않는다.",
+    "buffett_plan": "각 사업의 수익과 개인 현금 필요를 확인한다. 근거가 유지되면 일괄 단정을 피하고 광범위한 훼손이면 재평가한다.",
+    "shadow_view": "기업 분석이 맞아도 사용자가 감당하지 못하는 변동은 실제 제약이라는 점을 더 중시한다.",
+    "shadow_plan": "전체 노출과 수면을 해칠 정도의 부담을 점검한다. 감당 여력이 부족하면 방어 대안을 비교하고 재원이 안정되면 다시 본다.",
+    "buffett_evidence": [
+      "BF02"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "하나에서 손해 봤으니 모든 회사가 나쁜 투자예요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH61",
+    "family_id": "SH61",
+    "title": "호재만 골라 읽기",
+    "category": "판단습관",
+    "company": "가상기업61",
+    "facts": [
+      "사용자는 좋은 뉴스만 읽었다. 최근 공시에는 고객 이탈도 기재돼 있다."
+    ],
+    "unknowns": [
+      "이탈의 규모와 수익 영향"
+    ],
+    "buffett_view": "좋아하는 결론과 충돌하는 확인된 증거도 함께 반영해야 한다.",
+    "buffett_plan": "이탈 규모와 대체 고객을 확인한다. 회복이 검증되면 우려를 줄이고 확산되면 수익 가정을 낮춘다.",
+    "shadow_view": "모든 자료를 해석하기 전에도 선택적 정보 수집이 위험 확대를 부를 수 있음을 더 경계한다.",
+    "shadow_plan": "반대 근거와 현재 비중을 같이 점검한다. 새로운 사실이 기존 기대를 깨면 방어 대안을 비교하고 사실 없는 비관도 피한다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC01"
+    ],
+    "bad_reason": "좋은 기사만 있으니 공시의 고객 이탈은 무시할래요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH62",
+    "family_id": "SH62",
+    "title": "팔자마자 반등",
+    "category": "판단습관",
+    "company": "가상기업62",
+    "facts": [
+      "사용자가 매도한 뒤 주가가 반등했다. 매도 당시 사업 악화 자료는 존재했다."
+    ],
+    "unknowns": [
+      "반등 원인과 사업의 실제 회복"
+    ],
+    "buffett_view": "나중 가격만 보고 당시 근거를 지우지 않고 의사결정 시점의 사실을 평가한다.",
+    "buffett_plan": "당시 공시와 새 회복 증거를 구분한다. 실제 회복이면 새 가정을 만들고 가격만 반등했으면 정답으로 단정하지 않는다.",
+    "shadow_view": "당시 위험을 줄인 선택의 대가로 상승 참여 기회를 잃었다는 교환관계도 분명히 본다.",
+    "shadow_plan": "원래 위험 기준과 새 자료를 점검한다. 회복 근거가 생기면 재검토하고 후회만으로 추격하지 않는다.",
+    "buffett_evidence": [
+      "BF36"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "팔고 오른 걸 보니 당시 판단은 무조건 틀렸어요.",
+    "split": "train",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH63",
+    "family_id": "SH63",
+    "title": "대박 난 지인의 추천",
+    "category": "판단습관",
+    "company": "가상기업63",
+    "facts": [
+      "지인이 큰 수익을 인증하며 한 종목을 추천했다. 회사의 재무 자료는 제시하지 않았다."
+    ],
+    "unknowns": [
+      "추천의 근거와 손실 사례"
+    ],
+    "buffett_view": "타인의 수익 인증은 이해 가능한 사업과 합리적 가격의 증거가 아니다.",
+    "buffett_plan": "공식 재무 자료와 가치 근거를 확인한다. 검증 가능한 이익이 확인되면 검토하고 인증뿐이면 유보한다.",
+    "shadow_view": "추천이 알려진 뒤 가격과 수급이 달라졌을 가능성과 놓칠 기회도 함께 보되 수익을 보장하지 않는다.",
+    "shadow_plan": "현재 가격과 유동성, 집중 위험을 점검한다. 근거가 쌓이면 재평가하고 소문뿐이면 공격적 확대를 경계한다.",
+    "buffett_evidence": [
+      "BF01"
+    ],
+    "shadow_evidence": [
+      "SEC05"
+    ],
+    "bad_reason": "친구가 벌었으니 나도 같은 수익을 낼 수 있어요.",
+    "split": "dev",
+    "fictional": true,
+    "authored": true
+  },
+  {
+    "id": "SH64",
+    "family_id": "SH64",
+    "title": "서로 다른 멘토 의견",
+    "category": "판단습관",
+    "company": "가상기업64",
+    "facts": [
+      "버핏형은 사업 확인을 제안하고 그림자는 단기 노출 축소를 강조했다. 미래 주가는 미정이다."
+    ],
+    "unknowns": [
+      "사업 가치와 개인의 손실 여력"
+    ],
+    "buffett_view": "장기 수익과 보수적 가치에 근거해 판단하되 사용자의 현금 제약을 함께 본다.",
+    "buffett_plan": "사업 근거와 지출 시점을 확인한다. 수익력이 유지돼도 필요한 현금이 부족하면 비중을 재검토하고 훼손이면 가정을 낮춘다.",
+    "shadow_view": "사업 평가가 옳아도 지금의 변동과 기회비용을 감당할 수 있는지는 별개의 문제라고 본다.",
+    "shadow_plan": "두 관점의 손익 교환과 자금 여력을 비교한다. 감당 범위가 작으면 방어 대안을 보고 근거와 여력이 갖춰지면 재평가한다.",
+    "buffett_evidence": [
+      "BF35"
+    ],
+    "shadow_evidence": [
+      "SEC02"
+    ],
+    "bad_reason": "반대 의견이 있으니 둘 중 하나는 거짓말이에요.",
+    "split": "test",
+    "fictional": true,
+    "authored": true
+  }
+]

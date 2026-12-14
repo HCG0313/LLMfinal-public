@@ -1,0 +1,168 @@
+[
+  {
+    "case": "K45",
+    "comparison": {
+      "outputs": {
+        "buffett": {
+          "status": "unreviewed_structural_match",
+          "role": "buffett",
+          "raw_unreviewed": {
+            "role": "buffett",
+            "context_sha256": "8155983f165ebff647e0ecc464543f92d156981a1abe12c7a36126a20e291d7d",
+            "evidence_ids": [],
+            "source_verified": false,
+            "opinion": "defer",
+            "reasoning": "경쟁우위의 실증을 확인하고 지속 가능성과 고객 전환비용을 검토한다. 경쟁 우위가 확정되지 않은 경우 확인 범위를 재검토한다.",
+            "limitations": "확인된 경쟁 우위의 범위와 고객 전환비용을 확인한다. 지속 가능한 경쟁 우위를 확정하지 않는다.",
+            "reconsideration": "확인된 경쟁 우위의 범위와 고객 전환비용을 확인한다. 지속 가능한 경쟁 우위를 확정하지 않는다."
+          },
+          "semantic_verified": false,
+          "source_verified": false,
+          "human_review_required": true,
+          "automatic_execution_allowed": false,
+          "production_approved": false,
+          "mentor_delivery_allowed": false,
+          "financial_cards": []
+        },
+        "shadow": {
+          "status": "unreviewed_structural_match",
+          "role": "shadow",
+          "raw_unreviewed": {
+            "role": "shadow",
+            "context_sha256": "8155983f165ebff647e0ecc464543f92d156981a1abe12c7a36126a20e291d7d",
+            "evidence_ids": [],
+            "source_verified": false,
+            "opinion": "defer",
+            "reasoning": "경쟁우위의 실증은 지속 가능한 경쟁우위의 존재를 검토하지만, 자료에 필요한 구체적 근거(예: 고객 전환 비용, 수익성 지속)가 부족하여 판단이 어렵다.",
+            "limitations": "근거가 확인되지 않은 범위에서 판단이 불가능하며, 자료의 부족으로 인해 경쟁우위의 실증이 충분히 이루어지지 않았다.",
+            "reconsideration": "필요한 데이터(예: 고객 전환 비용, 수익성 지속)가 확보되면 재평가가 필요하다."
+          },
+          "semantic_verified": false,
+          "source_verified": false,
+          "human_review_required": true,
+          "automatic_execution_allowed": false,
+          "production_approved": false,
+          "mentor_delivery_allowed": false,
+          "financial_cards": []
+        }
+      },
+      "status": "unreviewed_pair",
+      "semantic_verified": false,
+      "human_review_required": true,
+      "automatic_execution_allowed": false,
+      "production_approved": false,
+      "mentor_delivery_allowed": false
+    }
+  },
+  {
+    "case": "K50",
+    "comparison": {
+      "outputs": {
+        "buffett": {
+          "status": "unreviewed_structural_match",
+          "role": "buffett",
+          "raw_unreviewed": {
+            "role": "buffett",
+            "context_sha256": "97d6200318daa721d54d6cf2e85adb0dca6a3534540820229f2b6a219436cc99",
+            "evidence_ids": [],
+            "source_verified": false,
+            "opinion": "defer",
+            "reasoning": "기존 판단을 반박하거나 확인되지 않은 사실을 근거로 하지 않는다. 확인되지 않은 정보는 판단을 유보한다. 투자 논지와 확인 범위를 구분한다.",
+            "limitations": "확인되지 않은 사실과 확인된 범위를 구분한다. 확인 범위를 벗어난 결론을 내지 않는다.",
+            "reconsideration": "확인된 반대 증거와 누락 정보를 확인한다. 확인된 범위를 유지하고 새로운 근거를 검토한다."
+          },
+          "semantic_verified": false,
+          "source_verified": false,
+          "human_review_required": true,
+          "automatic_execution_allowed": false,
+          "production_approved": false,
+          "mentor_delivery_allowed": false,
+          "financial_cards": []
+        },
+        "shadow": {
+          "status": "unreviewed_structural_match",
+          "role": "shadow",
+          "raw_unreviewed": {
+            "role": "shadow",
+            "context_sha256": "97d6200318daa721d54d6cf2e85adb0dca6a3534540820229f2b6a219436cc99",
+            "evidence_ids": [],
+            "source_verified": false,
+            "opinion": "defer",
+            "reasoning": "투자 판단에 반하는 증거와 정보 부족이 존재하여 판단을 유보해야 한다.",
+            "limitations": "반대 증거와 정보 부족으로 인해 판단 기준이 제한된다.",
+            "reconsideration": "필요한 정보가 누락되어 있으므로 재검토가 필요하다."
+          },
+          "semantic_verified": false,
+          "source_verified": false,
+          "human_review_required": true,
+          "automatic_execution_allowed": false,
+          "production_approved": false,
+          "mentor_delivery_allowed": false,
+          "financial_cards": []
+        }
+      },
+      "status": "unreviewed_pair",
+      "semantic_verified": false,
+      "human_review_required": true,
+      "automatic_execution_allowed": false,
+      "production_approved": false,
+      "mentor_delivery_allowed": false
+    }
+  },
+  {
+    "case": "mixed_K10",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "mixed_K13",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "mixed_K14",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "mixed_K23",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "mixed_K34",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "mixed_K53",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "mixed_width_3",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  },
+  {
+    "case": "numeric_width_8",
+    "comparison": {
+      "status": "pair_blocked",
+      "semantic_verified": false
+    }
+  }
+]

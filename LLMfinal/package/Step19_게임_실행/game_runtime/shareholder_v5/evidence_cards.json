@@ -1,0 +1,116 @@
+[
+  {
+    "id": "BF01",
+    "statement": "유명세나 권위는 사업 이해를 대신하지 않는다. 수익원·고객·경쟁 구조를 설명하지 못하면 평가를 보류한다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/1996.html",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF02",
+    "statement": "가격 하락률과 가치 대비 저평가는 다르다. 지속 가능한 이익과 보수적 가치가 없으면 싸다고 단정하지 않는다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/1996.html",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF21",
+    "statement": "회계 이익에 비현금 비용을 더하는 것만으로 소유주가 쓸 현금이 되지는 않는다. 사업 유지에 필요한 자본 지출과 필요한 운전자본 증가를 고려해야 한다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/1986.html",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF23",
+    "statement": "성장률만으로 가치 창출을 알 수 없다. 추가 자본이 매력적인 수익을 만들어야 성장도 주주에게 도움이 된다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/1992.html",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF24",
+    "statement": "미래 현금 추정은 틀릴 수 있으므로 보수적 가치와 가격 사이에 충분한 안전마진이 필요하다. 고정 할인율 하나가 모든 상황의 정답은 아니다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/1992.html",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF33",
+    "statement": "장기 보유는 확인된 오류를 방치하는 이유가 아니다. 신뢰할 만한 반대 증거가 핵심 가정을 깨면 판단을 수정한다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF35",
+    "statement": "충분한 유동성과 감당 가능한 단기 의무는 위기를 견디는 토대다. 미래 차환을 확실한 현금으로 보지 않는다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF36",
+    "statement": "새 사실이 기존 생각과 충돌하면 다시 검토해야 한다. 오래 보유했다는 이유로 불리한 증거를 무시하지 않는다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF37",
+    "statement": "사업을 유지하는 데 필요한 자본 지출은 회계상 감가상각보다 클 수 있다. 회계 이익을 그대로 인출 가능한 현금으로 보지 않는다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF38",
+    "statement": "추가 자본을 높은 수익률로 재투자할 수 있는 지속 가능한 사업을 선호한다. 매출이나 투자 규모의 증가만으로 가치 창출을 확정하지 않는다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF39",
+    "statement": "규제 수익과 손실 부담에 관한 과거 가정이 깨지면 가치 추정도 다시 검토해야 한다. 오래 안정적이던 업종도 미래 손실에서 자유롭지 않다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF40",
+    "statement": "능력과 신뢰를 함께 보며 관리 장치만으로 부정직한 경영진의 위험을 없앨 수 있다고 보지 않는다. 의혹과 확인된 사실을 구분한다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF41",
+    "statement": "경기 전망만으로 주식시장의 상승과 하락을 예측할 수는 없다. 사업의 경쟁력과 재무 체력을 따로 검토한다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "BF42",
+    "statement": "가격 하락과 사업가치 훼손은 별개다. 질 좋은 사업도 가격과 가치, 사용 가능한 자금이 검토되어야 하며 하락률만으로 저평가를 확정하지 않는다.",
+    "source_url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+    "kind": "authored_interpretation_not_quote"
+  },
+  {
+    "id": "SEC01",
+    "statement": "공식 공시로 사건과 계약, 경영진 변화를 확인한다. 조사와 소문은 최종 사실과 구분한다.",
+    "source_url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8",
+    "kind": "system_education_from_primary_reference_not_investment_recommendation"
+  },
+  {
+    "id": "SEC02",
+    "statement": "투자 기간과 손실 감당 능력은 위험 선택의 조건이다. 장기 가치와 가까운 현금 필요를 구분한다.",
+    "source_url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+    "kind": "system_education_from_primary_reference_not_investment_recommendation"
+  },
+  {
+    "id": "SEC03",
+    "statement": "상품 수보다 실제 기초 자산과 업종의 중복을 확인해 집중 위험을 본다.",
+    "source_url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+    "kind": "system_education_from_primary_reference_not_investment_recommendation"
+  },
+  {
+    "id": "SEC04",
+    "statement": "주문 기준 가격이 실제 체결 가격을 보장하지 않고 지정가 주문은 체결되지 않을 수 있다.",
+    "source_url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15",
+    "kind": "system_education_from_primary_reference_not_investment_recommendation"
+  },
+  {
+    "id": "SEC05",
+    "statement": "과거 수익과 예상, 가상 결과는 미래 수익을 보장하지 않는다. 결과의 조건과 빠진 위험을 점검한다.",
+    "source_url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47",
+    "kind": "system_education_from_primary_reference_not_investment_recommendation"
+  }
+]

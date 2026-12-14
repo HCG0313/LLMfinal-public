@@ -1,0 +1,29 @@
+{
+  "judgment_contract_tests": {
+    "passed": 10,
+    "total": 10
+  },
+  "retrieval_contract_tests": {
+    "passed": 9,
+    "total": 9,
+    "search_model_test_doubles": true
+  },
+  "finance_tests": {
+    "passed": 5,
+    "total": 5,
+    "real_calculation": true
+  },
+  "original_game_tests": {
+    "passed": 27,
+    "total": 27,
+    "peft_import_stub": true,
+    "generation_test_double": true
+  },
+  "js_syntax_checked": true,
+  "school_gpu_executed": false,
+  "actual_search_weights_executed": false,
+  "actual_tokenizer_budget_verified": false,
+  "semantic_correctness_verified": false,
+  "production_approved": false,
+  "held_corpus_used": false
+}

@@ -1,0 +1,206 @@
+{
+  "income": [
+    "손익계산서",
+    [
+      [
+        "매출액",
+        "revenue"
+      ],
+      [
+        "매출원가",
+        "cost"
+      ],
+      [
+        "매출총이익",
+        "gross"
+      ],
+      [
+        "판매비와 관리비",
+        "opex"
+      ],
+      [
+        "영업이익",
+        "operating"
+      ],
+      [
+        "이자비용",
+        "interest"
+      ],
+      [
+        "세전이익",
+        "pretax"
+      ],
+      [
+        "법인세",
+        "tax"
+      ],
+      [
+        "당기순이익",
+        "net"
+      ]
+    ]
+  ],
+  "balance": [
+    "재무상태표",
+    [
+      [
+        "현금 및 현금성자산",
+        "cash"
+      ],
+      [
+        "매출채권",
+        "receivables"
+      ],
+      [
+        "재고자산",
+        "inventory"
+      ],
+      [
+        "기타유동자산",
+        "other_current"
+      ],
+      [
+        "유동자산",
+        "current_assets"
+      ],
+      [
+        "유형자산",
+        "ppe"
+      ],
+      [
+        "기타비유동자산",
+        "other_assets"
+      ],
+      [
+        "자산총계",
+        "assets"
+      ],
+      [
+        "매입채무",
+        "payables"
+      ],
+      [
+        "단기차입금",
+        "short_debt"
+      ],
+      [
+        "기타유동부채",
+        "other_current_liabilities"
+      ],
+      [
+        "유동부채",
+        "current_liabilities"
+      ],
+      [
+        "장기차입금",
+        "long_debt"
+      ],
+      [
+        "기타비유동부채",
+        "other_liabilities"
+      ],
+      [
+        "부채총계",
+        "liabilities"
+      ],
+      [
+        "자본총계",
+        "equity"
+      ]
+    ]
+  ],
+  "cashflow": [
+    "현금흐름표",
+    [
+      [
+        "당기순이익",
+        "net"
+      ],
+      [
+        "감가상각비",
+        "depreciation"
+      ],
+      [
+        "운전자본 변동",
+        "working_capital"
+      ],
+      [
+        "기타 영업 조정",
+        "other_operating"
+      ],
+      [
+        "영업활동현금흐름",
+        "cfo"
+      ],
+      [
+        "유형자산 취득",
+        "capex"
+      ],
+      [
+        "기타 투자활동",
+        "other_investing"
+      ],
+      [
+        "투자활동현금흐름",
+        "cfi"
+      ],
+      [
+        "차입금 순증감",
+        "net_borrowing"
+      ],
+      [
+        "주식 발행",
+        "equity_issuance"
+      ],
+      [
+        "배당금 지급",
+        "dividends"
+      ],
+      [
+        "재무활동현금흐름",
+        "cff"
+      ],
+      [
+        "현금 순증감",
+        "cash_change"
+      ],
+      [
+        "기초 현금",
+        "opening_cash"
+      ],
+      [
+        "기말 현금",
+        "cash"
+      ],
+      [
+        "잉여현금흐름¹",
+        "fcf"
+      ]
+    ]
+  ],
+  "metrics": [
+    "핵심 지표",
+    [
+      [
+        "영업이익률",
+        "operating_margin"
+      ],
+      [
+        "순이익률",
+        "net_margin"
+      ],
+      [
+        "ROE (평균 자본)",
+        "roe"
+      ],
+      [
+        "부채비율",
+        "debt_ratio"
+      ],
+      [
+        "유동비율",
+        "current_ratio"
+      ]
+    ]
+  ]
+}

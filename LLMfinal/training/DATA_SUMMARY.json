@@ -1,0 +1,40 @@
+{
+  "rows": 48,
+  "counts": {
+    "game_full_context": 12,
+    "counterfactual_application": 12,
+    "replay": 24
+  },
+  "new_decisions": {
+    "hold": 6,
+    "defer": 11,
+    "reduce": 3,
+    "buy": 3,
+    "sell": 1
+  },
+  "source_archives": {
+    "STEP19_5_V5_EXPANDED_RAG_20261208_V01.zip": "7d362a8a4659dfd1d3e2ecf4e19ed0d16960d2639efc59ae4dea7a84a4c35a4a",
+    "STEP18_2_V5_EXISTING_DATA_TRAINING_20261208_V01.zip": "6a41fda518fc729de00234d13959a2c9eca4a673ae4d59270b6932c27f4843db",
+    "STEP18_3_V5_SOURCE_CONTINUATION_20261208_V01.zip": "ece7b415453f6f555a73aa173b7266df1f1d84de5c5ff441ae0e40e5ff62270c",
+    "STEP18_4_V5_HISTORICAL_CASE_TRAINING_20261208_V01.zip": "c6c9f39ba890c633a1df38e849af4d152a40dde81eb98f8aadcb77a915ff3ce1",
+    "STEP18_5_V5_FINANCIAL_JUDGMENT_TRAINING_20261208_V01.zip": "1babf700eda4d2d22b64af0eb7d143ccb47395057aa293811cac3a7e79c0655d",
+    "STEP18_6_V5_TARGETED_CORRECTION_TRAINING_20261208_V01.zip": "d445711748c7d9e84482b94aff5ddd420a7198457721423bbf42a603f921735e"
+  },
+  "no_eval_rows": true,
+  "no_catalog_events_used": true,
+  "shared_game_data_not_independent_eval": true,
+  "excluded_raw_cpt_sft": true,
+  "original_hold_flags_unchanged": true,
+  "independent_review_completed": false,
+  "school_tokenizer_checked": false,
+  "actual_gpu_training_completed": false,
+  "actual_rag_executed": false,
+  "reference_selection": "manual, date-gated, existing train-lineage notes; not E5/BGE retrieval",
+  "release_approved": false,
+  "training_contract": "per-row system/user (19-5 runtime messages_for), assistant-only labels and EOS; school preflight actual token lengths before training; no truncation",
+  "max_utf8_prompt_bytes": 9319,
+  "parent_archive_sha256": "609791aab55d8e1c102faeb489db6afa6fea12ce6ef11eb34f12892001c5a79e",
+  "parent_result_sha256": "52d010f7a862ee0bc48d70d42c8f468afc4c91f0bc44c197df926dc5d5fb7efa",
+  "parent_global_step": 54,
+  "parent_trainable_tensors": 144
+}

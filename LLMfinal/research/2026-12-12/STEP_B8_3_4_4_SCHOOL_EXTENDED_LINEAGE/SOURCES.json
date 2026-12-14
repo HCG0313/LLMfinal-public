@@ -1,0 +1,138 @@
+[
+  {
+    "group": "SFT18",
+    "split": "historical_train",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-sft-v1.aTcG7fN0.zip!training_data.json",
+    "sha256": "711b7d3984d1c2bfa47c74c0cfa02259043ed43f8568aa3e117ce58c0206f78e",
+    "count": 18
+  },
+  {
+    "group": "Finance50",
+    "split": "historical_train",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-finance-v2.rJWzO0GW-train.zip!training.json",
+    "sha256": "7e07f3c85b0548efd4e167a941c465542b295a5de65a90317e2d79ef7b0257b8",
+    "count": 50
+  },
+  {
+    "group": "Finance50_dev",
+    "split": "historical_eval",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-finance-v2.rJWzO0GW-train.zip!development.json",
+    "sha256": "678cd305d5304ee5e1b8a0927e17dfd73359dc0c80705c24656bde7aaf3ffd2d",
+    "count": 16
+  },
+  {
+    "group": "Judgment50",
+    "split": "historical_train",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-judgment-v1.lWBkpO0X-train.zip!training.json",
+    "sha256": "21e54b65221f7a78bca01d053a39d3d4612cdfa65b647c1181a02d3915c118be",
+    "count": 50
+  },
+  {
+    "group": "Judgment50_dev",
+    "split": "historical_eval",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-judgment-v1.lWBkpO0X-train.zip!development.json",
+    "sha256": "676674cff25d80cbaeb7b213324f2139a5ff7f7e1d0c5d9a4cd88f82daeadc93",
+    "count": 16
+  },
+  {
+    "group": "SFT18_eval",
+    "split": "historical_eval",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-sft-v1.aTcG7fN0-eval-C.zip!questions.json",
+    "sha256": "14f594ebd8aaa0a692909d1fd45a972ab995f2de8e089dc4b83621976cac5376",
+    "count": 12
+  },
+  {
+    "group": "Holdout20",
+    "split": "historical_eval",
+    "archive": "step15-export.p2LTc6wK.zip",
+    "member": "experiments/step15-final-holdout-v1.Q3YpOqfq.zip!holdout.json",
+    "sha256": "f4ba4753bf319588dbc7ca723cce0657098a9265dddf74839bd3730f2fc76377",
+    "count": 20
+  },
+  {
+    "group": "Pilot48",
+    "split": "historical_train",
+    "archive": "STEP15_12_ORIGINAL_SYNTHETIC_PILOT_20261208_V01.zip",
+    "member": "ORIGINAL_SYNTHETIC_TRAIN.json",
+    "sha256": "914e8acd167ab19e376e7a998c4bdf7640c56be8aabce753306c25a0dc6da4c8",
+    "count": 48
+  },
+  {
+    "group": "V04_48",
+    "split": "historical_train",
+    "archive": "STEP19_7_V5_GAME_CONTEXT_TRAINING_20261208_V04_LIGHT.zip",
+    "member": "DATASET19_6.zip!TRAIN.json",
+    "sha256": "266bcb86583920dcff3fac5778208c4d4fd4c43fab524b99539f172c97ac96f3",
+    "count": 48
+  },
+  {
+    "group": "B81",
+    "split": "current_eval",
+    "archive": "STEP_B8_1_LLM_JUDGMENT_EVALUATION_20261211.zip",
+    "member": "FROZEN_EVAL_CASES.json",
+    "sha256": "8a8b7ba630a728a3455734bf7f32523adf0f259de2f81997c5f81eb0f3fb4fb1",
+    "count": 72
+  },
+  {
+    "group": "B822",
+    "split": "current_eval",
+    "archive": "STEP_B8_2_2_CORRECTION_DESIGN_20261211.zip",
+    "member": "EVALUATION_ONLY_PROBES.json",
+    "sha256": "ed34d3e910e3876cf562edf7909df1e1b7ab6d3c42dc0ac92c6d5097e3964c09",
+    "count": 18
+  },
+  {
+    "group": "B833",
+    "split": "candidate",
+    "archive": "STEP_B8_3_3_REPLACEMENT_REVALIDATION_20261211.zip",
+    "member": "BALANCED_PROVISIONAL.json",
+    "sha256": "aa5ea0971edd92afd98b1e1bf9c59f711dfc45a4b46500dfc295205321ba0532",
+    "count": 27
+  },
+  {
+    "group": "Step18_2",
+    "split": "historical_train",
+    "archive": "STEP18_2_V5_EXISTING_DATA_TRAINING_20261208_V01.zip",
+    "member": "TRAIN.json",
+    "sha256": "1f7e3af4bb7b1f262724d34772ff3683d2ba8eb6ae8cfafd0a683a60741fd3d5",
+    "count": 198
+  },
+  {
+    "group": "Step18_3",
+    "split": "historical_train",
+    "archive": "STEP18_3_V5_SOURCE_CONTINUATION_20261208_V01.zip",
+    "member": "TRAIN.json",
+    "sha256": "bec872054f3fe5855aaa75b55789f1023bdfbbd4ea62bcd28c900e19f4e3e409",
+    "count": 78
+  },
+  {
+    "group": "Step18_4",
+    "split": "historical_train",
+    "archive": "STEP18_4_V5_HISTORICAL_CASE_TRAINING_20261208_V01.zip",
+    "member": "TRAIN.json",
+    "sha256": "7387fdacc9b5314ee981f0b11e238246089089bb9d170e56f7d60c19c3f24e7e",
+    "count": 42
+  },
+  {
+    "group": "Step18_5",
+    "split": "historical_train",
+    "archive": "STEP18_5_V5_FINANCIAL_JUDGMENT_TRAINING_20261208_V01.zip",
+    "member": "TRAIN.json",
+    "sha256": "9e049a489ba9b24e1ee660b4bf8c829e217030f577faff4c3de31355c6bf51e9",
+    "count": 60
+  },
+  {
+    "group": "Step18_6",
+    "split": "historical_train",
+    "archive": "STEP18_6_V5_TARGETED_CORRECTION_TRAINING_20261208_V01.zip",
+    "member": "TRAIN.json",
+    "sha256": "db9b3b97f20bb001ff253f526dc13900b26f0c293f40019347d7af3018b70aad",
+    "count": 72
+  }
+]

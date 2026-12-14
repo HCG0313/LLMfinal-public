@@ -1,0 +1,8 @@
+fastapi==0.115.14
+uvicorn==0.34.3
+transformers==4.53.3
+peft==0.16.0
+bitsandbytes==0.46.1
+accelerate==1.8.1
+numpy==2.2.6
+sentencepiece==0.2.0

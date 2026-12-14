@@ -1,0 +1,23 @@
+{
+  "retrieval_contract_tests": {
+    "passed": 9,
+    "total": 9,
+    "encoder_and_ce": "synthetic test doubles"
+  },
+  "finance_tests": {
+    "passed": 5,
+    "total": 5,
+    "real_calculation": true
+  },
+  "game_regression": {
+    "passed": 27,
+    "total": 27,
+    "peft_import_stub": true,
+    "generation_test_double": true
+  },
+  "schoolgame_actual_case_construction": true,
+  "real_search_weights_executed": false,
+  "real_llm_generation_executed": false,
+  "held_corpus_used": false,
+  "production_approved": false
+}

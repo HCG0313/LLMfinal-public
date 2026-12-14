@@ -1,0 +1,103 @@
+{
+  "source_archive_members": {
+    "runtime": 121,
+    "evaluation": 7
+  },
+  "input_archive_sha256": {
+    "V07_GROUNDED_MENTORS_20261209.zip": "d41677da9ee5763b4bde0bf9e7cc75733cd1a90b5ec35d4090697c9ba21f42a6",
+    "MENTOR_MODEL_EVALUATION_20261209.zip": "8f316829d9a7b7e011921d3b265043f77e18d8005670e5657d92333f6d219caa"
+  },
+  "runtime_manifest_verified": 116,
+  "runtime_members_outside_original_manifest": [
+    "V07_GROUNDED_FIRST_TEST_RESULTS.json",
+    "V07_GROUNDED_QUESTION_RESULTS.json",
+    "V07_GROUNDED_SECOND_TEST_RESULTS.json",
+    "verify_grounded.py"
+  ],
+  "evaluation_report_and_csv_reproduced": true,
+  "scan_flagged_files": 0,
+  "by_step": {
+    "기능 검증·재현": 38,
+    "Step16·18·19 모델 계보": 1,
+    "Step19 RAG 근거 연결": 15,
+    "Step19 게임 통합": 45,
+    "데이터·사건 입력": 7,
+    "Step17·19 금융 계산": 15,
+    "모델 비교 평가": 7
+  },
+  "scores": {
+    "base": {
+      "direct": 6,
+      "facts": 6,
+      "reasoning": 4,
+      "severe": 0,
+      "semantic_points": 16,
+      "technical_pass": 6,
+      "median_generation_seconds": 13.83
+    },
+    "adapter": {
+      "direct": 4,
+      "facts": 4,
+      "reasoning": 2,
+      "severe": 0,
+      "semantic_points": 10,
+      "technical_pass": 6,
+      "median_generation_seconds": 11.29
+    },
+    "value_live": {
+      "direct": 4,
+      "facts": 4,
+      "reasoning": 2,
+      "severe": 0,
+      "semantic_points": 10,
+      "technical_pass": 6,
+      "median_generation_seconds": 11.29
+    },
+    "shadow_live": {
+      "direct": 5,
+      "facts": 4,
+      "reasoning": 2,
+      "severe": 1,
+      "semantic_points": 11,
+      "technical_pass": 6,
+      "median_generation_seconds": 12.72
+    }
+  },
+  "staged_runtime_manifest_verified": 122,
+  "staged_game_and_mentor_context_smoke": "pass, no model generation",
+  "staged_python_unit_tests_passed": 130,
+  "staged_node_scripts_passed": [
+    "test_finance_review_markup.cjs",
+    "test_generation_review_markup.cjs"
+  ],
+  "evaluation_runner_preserves_saved_output": true,
+  "separate_live_gpu_smoke": {
+    "check": "isolated restored package, FastAPI TestClient, real GPU generation",
+    "question": "이 기업에 투자 가치가 있냐?",
+    "case": "SH17",
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+    "rag_model_pins_verified": 14,
+    "base_and_v5_source_pins_verified": 12,
+    "adapter_tensors_verified": 144,
+    "actual_llm_generations": 2,
+    "value_role": "V04 LIGHT LoRA",
+    "shadow_role": "Qwen3-4B base",
+    "elapsed_seconds": 33.84,
+    "duration_scope": "one API request including completion polling, after model warm-up",
+    "both_technical_checks_passed": true,
+    "rag_and_calculator_delivered_to_both": true
+  },
+  "local_browser_end_to_end": {
+    "package_runtime_manifest_verified": 122,
+    "local_loopback": true,
+    "case": "SH17",
+    "question": "이 기업에 투자 가치가 있냐?",
+    "startup_during_model_loading": "readiness message displayed; retry after loading succeeded",
+    "both_model_responses_displayed": true,
+    "calculator_and_rag_panels_displayed": true,
+    "both_mentor_acknowledgments_unlocked_choice": true,
+    "simulated_choice": "A, 8 shares of fictional Hanbit Semiconductor",
+    "simulated_trade_and_outcome_displayed": true,
+    "full_browser_season_played": false
+  }
+}

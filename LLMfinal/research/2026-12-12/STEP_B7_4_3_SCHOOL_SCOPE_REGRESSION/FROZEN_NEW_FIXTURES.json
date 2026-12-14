@@ -1,0 +1,3070 @@
+[
+  {
+    "formula_id": "K01",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K01",
+      "formula_id": "K01",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable"
+      },
+      "inputs": {
+        "assets": {
+          "value": "240",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "liabilities": {
+          "value": "85",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "155000000"
+    }
+  },
+  {
+    "formula_id": "K02",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K02",
+      "formula_id": "K02",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "cash_definition": "including_restricted",
+        "components_non_overlapping": true
+      },
+      "inputs": {
+        "begin": {
+          "value": "150",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "begin"
+        },
+        "cfo": {
+          "value": "42",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "cfi": {
+          "value": "-35",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "cff": {
+          "value": "17",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "fx_other": {
+          "value": "-4",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "restricted_cash_end": {
+          "value": "12",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "170000000",
+      "unrestricted_cash_end": "158000000"
+    }
+  },
+  {
+    "formula_id": "K03",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K03",
+      "formula_id": "K03",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable"
+      },
+      "inputs": {
+        "revenue": {
+          "value": "250",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "cogs": {
+          "value": "175",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".3"
+    }
+  },
+  {
+    "formula_id": "K04",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K04",
+      "formula_id": "K04",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable"
+      },
+      "inputs": {
+        "operating_income": {
+          "value": "36",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "revenue": {
+          "value": "240",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".15"
+    }
+  },
+  {
+    "formula_id": "K05",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K05",
+      "formula_id": "K05",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable"
+      },
+      "inputs": {
+        "profit_common": {
+          "value": "84",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "weighted_shares": {
+          "value": "28",
+          "unit": "shares",
+          "scale": "1000000",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": {
+      "value": "3"
+    }
+  },
+  {
+    "formula_id": "K06",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K06",
+      "formula_id": "K06",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "operating_nwc_scope_confirmed": true
+      },
+      "inputs": {
+        "op_current_assets": {
+          "value": "235",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "op_current_liabilities": {
+          "value": "145",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "90000000"
+    }
+  },
+  {
+    "formula_id": "K07",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K07",
+      "formula_id": "K07",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable"
+      },
+      "inputs": {
+        "current_assets": {
+          "value": "180",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "current_liabilities": {
+          "value": "120",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "1.5"
+    }
+  },
+  {
+    "formula_id": "K08",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K08",
+      "formula_id": "K08",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable"
+      },
+      "inputs": {
+        "cogs": {
+          "value": "180",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "inv_begin": {
+          "value": "30",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "begin"
+        },
+        "inv_end": {
+          "value": "60",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "4"
+    }
+  },
+  {
+    "formula_id": "K09",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K09",
+      "formula_id": "K09",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "all_reconciliations_included": true,
+        "operating_nwc_scope_confirmed": true
+      },
+      "inputs": {
+        "net_income": {
+          "value": "125",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "noncash": {
+          "value": "25",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "other_recon": {
+          "value": "-3",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "delta_nwc": {
+          "value": "12",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "135000000",
+      "cfo_minus_net_income": "10000000"
+    }
+  },
+  {
+    "formula_id": "K10",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K10",
+      "formula_id": "K10",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "cash_capex_basis_confirmed": true
+      },
+      "inputs": {
+        "cfo": {
+          "value": "175",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "capex": {
+          "value": "95",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "80000000"
+    }
+  },
+  {
+    "formula_id": "K11",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K11",
+      "formula_id": "K11",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "nonfinancial_business": true,
+        "operating_nwc_scope_confirmed": true,
+        "simple_tax_model_confirmed": true
+      },
+      "inputs": {
+        "ebit": {
+          "value": "240",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "tax": {
+          "value": "0.2",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "da": {
+          "value": "35",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "capex": {
+          "value": "110",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "delta_nwc": {
+          "value": "17",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "100000000",
+      "nopat": "192000000"
+    }
+  },
+  {
+    "formula_id": "K12",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K12",
+      "formula_id": "K12",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "common_profit_and_claims_confirmed": true,
+        "operating_nwc_scope_confirmed": true,
+        "net_borrowing_signed_confirmed": true
+      },
+      "inputs": {
+        "ni": {
+          "value": "90",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "da": {
+          "value": "25",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "capex": {
+          "value": "65",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "delta_nwc": {
+          "value": "15",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "net_borrowing": {
+          "value": "-10",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "25000000"
+    }
+  },
+  {
+    "formula_id": "K13",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K13",
+      "formula_id": "K13",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "common_equity_basis_confirmed": true
+      },
+      "inputs": {
+        "ni_common": {
+          "value": "72",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "avg_common_equity": {
+          "value": "450",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": {
+      "value": ".16"
+    }
+  },
+  {
+    "formula_id": "K14",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K14",
+      "formula_id": "K14",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "nonfinancial_business": true,
+        "operating_capital_scope_confirmed": true,
+        "nopat_basis": "direct_nopat"
+      },
+      "inputs": {
+        "nopat": {
+          "value": "96",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "avg_ic": {
+          "value": "800",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": {
+      "value": ".12"
+    }
+  },
+  {
+    "formula_id": "K15",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K15",
+      "formula_id": "K15",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "nonfinancial_business": true,
+        "operating_capital_scope_confirmed": true,
+        "wacc_period_basis_confirmed": true
+      },
+      "inputs": {
+        "nopat": {
+          "value": "120",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "wacc": {
+          "value": "0.09",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "avg_ic": {
+          "value": "900",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": {
+      "value": "39000000",
+      "capital_charge": "81000000"
+    }
+  },
+  {
+    "formula_id": "K16",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K16",
+      "formula_id": "K16",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "comparable_periods_and_scope": true,
+        "operating_capital_scope_confirmed": true
+      },
+      "inputs": {
+        "delta_nopat": {
+          "value": "24",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "comparison_delta"
+        },
+        "delta_ic": {
+          "value": "160",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "comparison_delta"
+        }
+      }
+    },
+    "expected": {
+      "value": ".15"
+    }
+  },
+  {
+    "formula_id": "K17",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K17",
+      "formula_id": "K17",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "stable_marginal_return_scenario": true
+      },
+      "inputs": {
+        "reinvest_rate": {
+          "value": "0.3",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "marginal_roic": {
+          "value": "0.15",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".045"
+    }
+  },
+  {
+    "formula_id": "K18",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K18",
+      "formula_id": "K18",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "period_rate_compatible": true,
+        "risk_and_nominal_real_basis_confirmed": true
+      },
+      "inputs": {
+        "cashflow": {
+          "value": "144",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "rate": {
+          "value": "0.2",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "periods": {
+          "value": "2",
+          "unit": "period_count",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "horizon"
+        }
+      }
+    },
+    "expected": {
+      "value": "100000000"
+    }
+  },
+  {
+    "formula_id": "K19",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K19",
+      "formula_id": "K19",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "period_rate_compatible": true,
+        "risk_and_nominal_real_basis_confirmed": true,
+        "terminal_excluded_from_explicit_flows": true,
+        "cashflow_basis": "FCFF",
+        "discount_basis": "WACC",
+        "horizon_mode": "two_period",
+        "terminal_period": 2,
+        "cashflow_timing": "period_end"
+      },
+      "inputs": {
+        "cf1": {
+          "value": "120",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "cf2": {
+          "value": "144",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "tv2": {
+          "value": "720",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "rate": {
+          "value": "0.2",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        }
+      }
+    },
+    "expected": {
+      "value": "700000000",
+      "pv_explicit_cashflows": "200000000",
+      "pv_terminal_value": "500000000"
+    }
+  },
+  {
+    "formula_id": "K20",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K20",
+      "formula_id": "K20",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "period_rate_compatible": true,
+        "risk_and_nominal_real_basis_confirmed": true,
+        "normalized_next_cashflow": true,
+        "sustainable_growth_and_reinvestment_confirmed": true,
+        "cashflow_basis": "FCFF",
+        "discount_basis": "WACC"
+      },
+      "inputs": {
+        "cf_next": {
+          "value": "72",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "rate": {
+          "value": "0.11",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "growth": {
+          "value": "0.03",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        }
+      }
+    },
+    "expected": {
+      "value": "900000000",
+      "rate_growth_spread": ".08"
+    }
+  },
+  {
+    "formula_id": "K21",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K21",
+      "formula_id": "K21",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "market_value_weights": true,
+        "two_claim_model_no_preferred": true,
+        "tax_shield_basis_confirmed": true,
+        "consistent_capital_structure_and_rate_period": true
+      },
+      "inputs": {
+        "market_equity": {
+          "value": "750",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "market_debt": {
+          "value": "250",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "ke": {
+          "value": "0.12",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "kd": {
+          "value": "0.06",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "tax": {
+          "value": "0.2",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        }
+      }
+    },
+    "expected": {
+      "value": ".102",
+      "equity_weight": ".75",
+      "debt_weight": ".25",
+      "after_tax_debt_cost": ".048"
+    }
+  },
+  {
+    "formula_id": "K22",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K22",
+      "formula_id": "K22",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "operating_ev_basis_confirmed": true,
+        "nonoverlapping_bridge_components": true,
+        "same_valuation_date_confirmed": true
+      },
+      "inputs": {
+        "operating_ev": {
+          "value": "1250",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "excess_cash": {
+          "value": "80",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "other_assets": {
+          "value": "40",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "debt": {
+          "value": "350",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "preferred": {
+          "value": "50",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "nci": {
+          "value": "25",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "other_claims": {
+          "value": "15",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "930000000",
+      "nonoperating_assets": "120000000",
+      "noncommon_claims": "440000000"
+    }
+  },
+  {
+    "formula_id": "K23",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K23",
+      "formula_id": "K23",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "development_fixture",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "not_applicable",
+        "value_basis": "money_per_share",
+        "conservative_value_basis_confirmed": true,
+        "same_valuation_date_confirmed": true
+      },
+      "inputs": {
+        "value_lower": {
+          "value": "125",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "development_fixture",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "price": {
+          "value": "95",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "development_fixture",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": ".24"
+    }
+  },
+  {
+    "formula_id": "K24",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K24",
+      "formula_id": "K24",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "common_eps_basis_confirmed": true,
+        "earnings_period_basis_confirmed": true
+      },
+      "inputs": {
+        "price": {
+          "value": "72",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "eps": {
+          "value": "4.5",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "16"
+    }
+  },
+  {
+    "formula_id": "K25",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K25",
+      "formula_id": "K25",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "nonfinancial_business": true,
+        "ev_ebitda_scope_confirmed": true,
+        "earnings_period_basis_confirmed": true
+      },
+      "inputs": {
+        "enterprise_value": {
+          "value": "720",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "ebitda": {
+          "value": "90",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "8"
+    }
+  },
+  {
+    "formula_id": "K26",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K26",
+      "formula_id": "K26",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "common_equity_basis_confirmed": true,
+        "same_valuation_date_confirmed": true
+      },
+      "inputs": {
+        "market_equity": {
+          "value": "800",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "book_equity": {
+          "value": "500",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "1.6"
+    }
+  },
+  {
+    "formula_id": "K27",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K27",
+      "formula_id": "K27",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "not_applicable",
+        "value_basis": "not_applicable",
+        "common_equity_and_shares_confirmed": true,
+        "cash_only_no_operating_value_change": true,
+        "no_transaction_costs": true,
+        "same_valuation_date_confirmed": true
+      },
+      "inputs": {
+        "intrinsic_equity": {
+          "value": "960",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "shares": {
+          "value": "80",
+          "unit": "shares",
+          "scale": "1000000",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "buyback_shares": {
+          "value": "20",
+          "unit": "shares",
+          "scale": "1000000",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        },
+        "price": {
+          "value": "9",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        }
+      }
+    },
+    "expected": {
+      "value": "13",
+      "cash_outflow": "180000000",
+      "before_value_per_share": "12",
+      "change_per_share": "1",
+      "post_shares": "60000000",
+      "post_equity_residual": "780000000"
+    }
+  },
+  {
+    "formula_id": "K28",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K28",
+      "formula_id": "K28",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "not_applicable",
+        "value_basis": "not_applicable",
+        "common_equity_and_shares_confirmed": true,
+        "cash_only_no_operating_value_change": true,
+        "all_issue_fees_included": true,
+        "same_valuation_date_confirmed": true
+      },
+      "inputs": {
+        "intrinsic_equity": {
+          "value": "960",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "shares": {
+          "value": "80",
+          "unit": "shares",
+          "scale": "1000000",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "new_shares": {
+          "value": "20",
+          "unit": "shares",
+          "scale": "1000000",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        },
+        "issue_price": {
+          "value": "8",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        },
+        "fees": {
+          "value": "20",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        }
+      }
+    },
+    "expected": {
+      "value": "11",
+      "gross_proceeds": "160000000",
+      "net_proceeds": "140000000",
+      "before_value_per_share": "12",
+      "change_per_share": "-1",
+      "post_shares": "100000000",
+      "post_equity_residual": "1100000000"
+    }
+  },
+  {
+    "formula_id": "K29",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K29",
+      "formula_id": "K29",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "common_dividends_and_income_confirmed": true,
+        "same_earnings_period_confirmed": true
+      },
+      "inputs": {
+        "common_dividends": {
+          "value": "42",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "ni_common": {
+          "value": "120",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".35"
+    }
+  },
+  {
+    "formula_id": "K30",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K30",
+      "formula_id": "K30",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "incremental_cashflows_confirmed": true,
+        "period_rate_compatible": true,
+        "risk_and_nominal_real_basis_confirmed": true,
+        "all_project_cashflows_included": true,
+        "horizon_mode": "two_period",
+        "horizon_periods": 2,
+        "cashflow_timing": "period_end"
+      },
+      "inputs": {
+        "initial": {
+          "value": "180",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "begin"
+        },
+        "cf1": {
+          "value": "120",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "cf2": {
+          "value": "144",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "rate": {
+          "value": "0.2",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_ALLOCATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        }
+      }
+    },
+    "expected": {
+      "value": "20000000",
+      "pv_future_cashflows": "200000000",
+      "initial_outlay": "180000000"
+    }
+  },
+  {
+    "formula_id": "K31",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K31",
+      "formula_id": "K31",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "consecutive_nonoverlapping_periods": true,
+        "no_external_cashflows": true
+      },
+      "inputs": {
+        "r1": {
+          "value": "0.2",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "subperiod_1"
+        },
+        "r2": {
+          "value": "-0.25",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "subperiod_2"
+        },
+        "r3": {
+          "value": "0.1",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "subperiod_3"
+        }
+      }
+    },
+    "expected": {
+      "value": "-.01"
+    }
+  },
+  {
+    "formula_id": "K32",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K32",
+      "formula_id": "K32",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "same_period_and_currency_basis": true,
+        "consistent_tax_basis": true
+      },
+      "inputs": {
+        "nominal": {
+          "value": "0.092",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "inflation": {
+          "value": "0.04",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".05"
+    }
+  },
+  {
+    "formula_id": "K33",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K33",
+      "formula_id": "K33",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "loss_fraction_of_initial_value": true
+      },
+      "inputs": {
+        "loss_fraction": {
+          "value": "0.375",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".6"
+    }
+  },
+  {
+    "formula_id": "K34",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K34",
+      "formula_id": "K34",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "same_period_and_interest_scope": true
+      },
+      "inputs": {
+        "ebit": {
+          "value": "84",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "interest": {
+          "value": "12",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "7"
+    }
+  },
+  {
+    "formula_id": "K35",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K35",
+      "formula_id": "K35",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "interest_bearing_debt_definition_confirmed": true,
+        "lease_treatment_confirmed": true,
+        "unrestricted_cash_only": true,
+        "same_balance_date": true
+      },
+      "inputs": {
+        "debt": {
+          "value": "260",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "unrestricted_cash": {
+          "value": "95",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": "165000000"
+    }
+  },
+  {
+    "formula_id": "K36",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K36",
+      "formula_id": "K36",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "same_payment_date": true,
+        "only_certain_inflows": true,
+        "no_double_counting": true,
+        "all_mandatory_outflows_and_buffer_included": true
+      },
+      "inputs": {
+        "available_cash": {
+          "value": "85",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "begin"
+        },
+        "certain_inflows": {
+          "value": "15",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "mandatory_outflows": {
+          "value": "72",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "required_buffer": {
+          "value": "40",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        }
+      }
+    },
+    "expected": {
+      "value": "-12000000"
+    }
+  },
+  {
+    "formula_id": "K37",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K37",
+      "formula_id": "K37",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "annual_fixed_coupon_amount": true,
+        "annual_effective_yield": true,
+        "noncallable_no_default_assumption": true,
+        "coupon_date_no_accrued_interest": true
+      },
+      "inputs": {
+        "face": {
+          "value": "200",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "annual_coupon": {
+          "value": "12",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "future"
+        },
+        "yield": {
+          "value": "0.06",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "years": {
+          "value": "3",
+          "unit": "period_count",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "horizon"
+        }
+      }
+    },
+    "expected": {
+      "value": "200000000"
+    }
+  },
+  {
+    "formula_id": "K38",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K38",
+      "formula_id": "K38",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "modified_not_macaulay_duration": true,
+        "parallel_yield_shift": true
+      },
+      "inputs": {
+        "modified_duration": {
+          "value": "4.5",
+          "unit": "duration_years",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "delta_yield": {
+          "value": "-0.008",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        }
+      }
+    },
+    "expected": {
+      "value": ".036"
+    }
+  },
+  {
+    "formula_id": "K39",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K39",
+      "formula_id": "K39",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "earned_premium_denominator_for_both": true,
+        "consistent_gross_or_net_basis": true,
+        "investment_income_excluded": true
+      },
+      "inputs": {
+        "losses": {
+          "value": "72",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "expenses": {
+          "value": "36",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "earned_premium": {
+          "value": "120",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": ".9"
+    }
+  },
+  {
+    "formula_id": "K40",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K40",
+      "formula_id": "K40",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "same_period_and_float_scope": true,
+        "signed_underwriting_loss_confirmed": true
+      },
+      "inputs": {
+        "underwriting_loss": {
+          "value": "-6",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "avg_float": {
+          "value": "150",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": {
+      "value": "-.04"
+    }
+  },
+  {
+    "formula_id": "K41",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K41",
+      "formula_id": "K41",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "two_mutually_exclusive_exhaustive_outcomes": true,
+        "same_payoff_period": true,
+        "probability_basis_confirmed": true
+      },
+      "inputs": {
+        "prob_success": {
+          "value": "0.6",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "gain": {
+          "value": "80",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        },
+        "loss_signed": {
+          "value": "-40",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        }
+      }
+    },
+    "expected": {
+      "value": "32000000"
+    }
+  },
+  {
+    "formula_id": "K42",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K42",
+      "formula_id": "K42",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "long_only_unlevered_complete_portfolio": true,
+        "same_weight_date": true
+      },
+      "inputs": {
+        "w1": {
+          "value": "0.6",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "w2": {
+          "value": "0.25",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "w3": {
+          "value": "0.15",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "hhi": ".445",
+      "max_weight": ".6"
+    }
+  },
+  {
+    "formula_id": "K43",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K43",
+      "formula_id": "K43",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "same_risk_horizon": true,
+        "simplified_ecl_only": true
+      },
+      "inputs": {
+        "pd": {
+          "value": "0.04",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "lgd": {
+          "value": "0.25",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "ead": {
+          "value": "250",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "scenario"
+        }
+      }
+    },
+    "expected": {
+      "value": "2500000"
+    }
+  },
+  {
+    "formula_id": "K44",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K44",
+      "formula_id": "K44",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": null,
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "constant_annual_return_and_asset_fee": true,
+        "year_end_fee": true,
+        "no_external_cashflows": true
+      },
+      "inputs": {
+        "gross_return": {
+          "value": "0.12",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "fee": {
+          "value": "0.025",
+          "unit": "ratio",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "assumption"
+        },
+        "years": {
+          "value": "2",
+          "unit": "period_count",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "horizon"
+        }
+      }
+    },
+    "expected": {
+      "value": ".192464"
+    }
+  },
+  {
+    "formula_id": "K48",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K48",
+      "formula_id": "K48",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "nonrecurring_items_confirmed": true,
+        "same_pretax_operating_scope": true
+      },
+      "inputs": {
+        "reported_ebit": {
+          "value": "130",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "verified_gain": {
+          "value": "35",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "reported",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "verified_loss": {
+          "value": "8",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "reported",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "103000000",
+      "reported_ebit": "130000000"
+    }
+  },
+  {
+    "formula_id": "K52",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K52",
+      "formula_id": "K52",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2019-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "no_external_cashflows": true,
+        "comparable_start_end_values": true,
+        "annual_horizon_confirmed": true
+      },
+      "inputs": {
+        "start": {
+          "value": "200",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2019-12-31",
+          "end": "2021-12-31",
+          "time_role": "begin"
+        },
+        "end": {
+          "value": "288",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2019-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "years": {
+          "value": "2",
+          "unit": "period_count",
+          "scale": "1",
+          "currency": null,
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2019-12-31",
+          "end": "2021-12-31",
+          "time_role": "horizon"
+        }
+      }
+    },
+    "expected": {
+      "value": ".2"
+    }
+  },
+  {
+    "formula_id": "K53",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K53",
+      "formula_id": "K53",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "consolidated",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "consolidated_income_and_assets_confirmed": true
+      },
+      "inputs": {
+        "net_income": {
+          "value": "-24",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "consolidated",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "avg_assets": {
+          "value": "600",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "consolidated",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": {
+      "value": "-.04"
+    }
+  },
+  {
+    "formula_id": "K54",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K54",
+      "formula_id": "K54",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "common_fcfe_basis_confirmed": true,
+        "earnings_period_basis_confirmed": true
+      },
+      "inputs": {
+        "fcfe": {
+          "value": "45",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "market_equity": {
+          "value": "750",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": {
+      "value": ".06"
+    }
+  },
+  {
+    "formula_id": "K55",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B742_NEW_K55",
+      "formula_id": "K55",
+      "context": {
+        "entity": "SYNTHETIC_FIXTURE",
+        "scope": "synthetic_company",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "nonfinancial_business": true,
+        "net_debt_definition_confirmed": true,
+        "matching_scope_and_ebitda_period": true
+      },
+      "inputs": {
+        "net_debt": {
+          "value": "180",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "ebitda": {
+          "value": "75",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_FIXTURE",
+          "scope": "synthetic_company",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        }
+      }
+    },
+    "expected": {
+      "value": "2.4"
+    }
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "stage": "19-9-6-2",
+  "source_package_sha256": "e4a899468b8f5d3b3ed1950783f91de160f7d5e171a716851251ccf5f73bea1f",
+  "review_sha256": "aaadaff40ea02bc30158140fc53a968ac1aab4eb2998a1e35c6ffd9ce90ade07",
+  "actual_cpu_review_rows": 23,
+  "original_reproduction": 9,
+  "unittest": {
+    "passed": 130,
+    "total": 130,
+    "previous": 124,
+    "new": 6
+  },
+  "actual_plan_cases_stub": 85,
+  "actual_score_replay_cases": 3,
+  "finance_markup_checks": 3,
+  "generation_markup_checks": 3,
+  "changed_existing": [
+    "README_SCHOOL.txt",
+    "game_runtime/expanded_rag.py",
+    "game_runtime/rag_connection.py"
+  ],
+  "new_files": [
+    "game_runtime/rag_review_policy.py",
+    "game_runtime/test_reviewed_rag_policy.py",
+    "RAG_ACTUAL_REVIEW.json",
+    "STEP19_9_6_2_LOCAL_TEST_RESULTS.json"
+  ],
+  "unchanged_previous_files": 109,
+  "policy": "exact reviewed contexts only; strict > -3, all others >0",
+  "actual_new_cpu_policy_run": false,
+  "actual_new_gpu_run": false,
+  "actual_browser_run": false,
+  "independent_evaluation": false,
+  "production_approved": false,
+  "training_performed": false,
+  "stubs": [
+    "PEFT import",
+    "E5/BGE scores",
+    "LLM generation"
+  ]
+}

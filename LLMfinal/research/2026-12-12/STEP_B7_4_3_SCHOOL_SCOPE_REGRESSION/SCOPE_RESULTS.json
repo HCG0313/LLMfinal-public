@@ -1,0 +1,296 @@
+[
+  {
+    "formula_id": "K23",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B743_NEW_K23",
+      "formula_id": "K23",
+      "context": {
+        "entity": "SYNTHETIC_VALUATION",
+        "scope": "development_fixture",
+        "start": "2021-12-31",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "not_applicable",
+        "value_basis": "money_per_share",
+        "conservative_value_basis_confirmed": true,
+        "same_valuation_date_confirmed": true
+      },
+      "inputs": {
+        "value_lower": {
+          "value": "200",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "development_fixture",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        },
+        "price": {
+          "value": "150",
+          "unit": "money_per_share",
+          "scale": "1",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "development_fixture",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "time_role": "end"
+        }
+      }
+    },
+    "expected": "0.25",
+    "outcome": {
+      "status": "calculated_development_only",
+      "result": {
+        "schema_version": "6.2.1",
+        "status": "ok",
+        "formula_id": "K23",
+        "request_id": "B743_NEW_K23",
+        "request_sha256": "cdc24bbebf3ba95747fd8bef49d31b717d640c40037e894cab920d4f03239fd3",
+        "results": [
+          {
+            "name": "value",
+            "value": "0.25",
+            "unit": "ratio_decimal",
+            "currency": null
+          }
+        ],
+        "warnings": [
+          "Margin relative to positive conservative value, not upside relative to price; no automatic buy threshold.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "engine_version": "6.5.1",
+        "formula": "(Conservative_value−Price)/Conservative_value",
+        "result_sha256": "6129ffcf3316845cf423959a63a19b2f0f437f1a42c8bdbfad3c295d6888649a"
+      },
+      "selected_formula_id": "K23",
+      "calculation_executed": true,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "evidence": {
+        "schema": "finance_evidence_v1",
+        "formula_id": "K23",
+        "knowledge_title": "안전마진",
+        "knowledge_document_sha256": "3336930dcaf7590c13346626d23912deb6175979c741ee063d22a398e8a5d2e3",
+        "requirements_source_sha256": "81a3b079620bb80b975ab385791eabfd10bfe27b1d7090ea5348f9289e700bd0",
+        "corpus_sha256": "66c2b2c4e81144c14c14a6d5f9a7cf7836e517817afbd01c91b9a2b94690ac10",
+        "review_sha256": "4a6771af9c580a591ffa3f54d52eff2aab98ecde7f290c3a7d85597f56d1c5bb",
+        "request_sha256": "cdc24bbebf3ba95747fd8bef49d31b717d640c40037e894cab920d4f03239fd3",
+        "result_sha256": "6129ffcf3316845cf423959a63a19b2f0f437f1a42c8bdbfad3c295d6888649a",
+        "context": {
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "development_fixture",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "currency": "USD",
+          "period_unit": "not_applicable",
+          "value_basis": "money_per_share",
+          "conservative_value_basis_confirmed": true,
+          "same_valuation_date_confirmed": true
+        },
+        "inputs": {
+          "value_lower": {
+            "value": "200",
+            "unit": "money_per_share",
+            "scale": "1",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_VALUATION",
+            "scope": "development_fixture",
+            "start": "2021-12-31",
+            "end": "2021-12-31",
+            "time_role": "end"
+          },
+          "price": {
+            "value": "150",
+            "unit": "money_per_share",
+            "scale": "1",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_VALUATION",
+            "scope": "development_fixture",
+            "start": "2021-12-31",
+            "end": "2021-12-31",
+            "time_role": "end"
+          }
+        },
+        "formula": "(Conservative_value−Price)/Conservative_value",
+        "conditions": "양의 보수적 가치, 가격 0 이상",
+        "warnings": [
+          "Margin relative to positive conservative value, not upside relative to price; no automatic buy threshold.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "source_facts_independently_verified": false,
+        "review_authenticated": false,
+        "mentor_delivery_allowed": false,
+        "production_approved": false,
+        "fixture_exception": null,
+        "scope_policy": "new_synthetic_assumption_scope",
+        "evidence_sha256": "db5a1155feb160c3de7027b3f6c4b6b1500f7670880d64b2f603c11ccce14f08"
+      }
+    }
+  },
+  {
+    "formula_id": "K53",
+    "request": {
+      "schema_version": "6.2.1",
+      "request_id": "B743_NEW_K53",
+      "formula_id": "K53",
+      "context": {
+        "entity": "SYNTHETIC_CAPITAL_RETURN",
+        "scope": "consolidated",
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "currency": "USD",
+        "period_unit": "year",
+        "value_basis": "not_applicable",
+        "consolidated_income_and_assets_confirmed": true
+      },
+      "inputs": {
+        "net_income": {
+          "value": "30",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "consolidated",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period"
+        },
+        "avg_assets": {
+          "value": "500",
+          "unit": "money",
+          "scale": "1000000",
+          "currency": "USD",
+          "evidence_kind": "assumption",
+          "source_ref": "B742 new synthetic assumption",
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "consolidated",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "time_role": "period_average"
+        }
+      }
+    },
+    "expected": "0.06",
+    "outcome": {
+      "status": "calculated_development_only",
+      "result": {
+        "schema_version": "6.2.1",
+        "status": "ok",
+        "formula_id": "K53",
+        "request_id": "B743_NEW_K53",
+        "request_sha256": "527da9367bd0bebbfffd560255c791711eea8e9fd19148e7480233e6129f9d93",
+        "results": [
+          {
+            "name": "value",
+            "value": "0.06",
+            "unit": "ratio_decimal",
+            "currency": null
+          }
+        ],
+        "warnings": [
+          "ROA uses consolidated net income and average total assets, not after-tax EBIT or invested capital.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "engine_version": "6.4.1",
+        "formula": "Consolidated_NI/Avg_total_assets",
+        "result_sha256": "cf7d48166150b9a0e0ef9e05221ce2836680f3fd6e392c406b6aa601dd914385"
+      },
+      "selected_formula_id": "K53",
+      "calculation_executed": true,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "evidence": {
+        "schema": "finance_evidence_v1",
+        "formula_id": "K53",
+        "knowledge_title": "ROA",
+        "knowledge_document_sha256": "a12880a0a9c1b3bafa45aaabf9cd38610d93dd4793cb212badb09eb7c6eb661e",
+        "requirements_source_sha256": "81a3b079620bb80b975ab385791eabfd10bfe27b1d7090ea5348f9289e700bd0",
+        "corpus_sha256": "66c2b2c4e81144c14c14a6d5f9a7cf7836e517817afbd01c91b9a2b94690ac10",
+        "review_sha256": "70ae6b4a0313a964f99ce4e058e45871a323e206007d39befe47b51cc0d22702",
+        "request_sha256": "527da9367bd0bebbfffd560255c791711eea8e9fd19148e7480233e6129f9d93",
+        "result_sha256": "cf7d48166150b9a0e0ef9e05221ce2836680f3fd6e392c406b6aa601dd914385",
+        "context": {
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "consolidated",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "currency": "USD",
+          "period_unit": "year",
+          "value_basis": "not_applicable",
+          "consolidated_income_and_assets_confirmed": true
+        },
+        "inputs": {
+          "net_income": {
+            "value": "30",
+            "unit": "money",
+            "scale": "1000000",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_CAPITAL_RETURN",
+            "scope": "consolidated",
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "time_role": "period"
+          },
+          "avg_assets": {
+            "value": "500",
+            "unit": "money",
+            "scale": "1000000",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_CAPITAL_RETURN",
+            "scope": "consolidated",
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "time_role": "period_average"
+          }
+        },
+        "formula": "Consolidated_NI/Avg_total_assets",
+        "conditions": "양의 평균 총자산; 연결 이익 범위 일치",
+        "warnings": [
+          "ROA uses consolidated net income and average total assets, not after-tax EBIT or invested capital.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "source_facts_independently_verified": false,
+        "review_authenticated": false,
+        "mentor_delivery_allowed": false,
+        "production_approved": false,
+        "fixture_exception": null,
+        "scope_policy": "new_synthetic_assumption_scope",
+        "evidence_sha256": "4e0029956532261ad4be232376d5bce698a16512a577ea19abfc9e757eab41b5"
+      }
+    }
+  }
+]

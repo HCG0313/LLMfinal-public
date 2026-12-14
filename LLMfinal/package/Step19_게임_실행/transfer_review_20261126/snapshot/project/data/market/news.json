@@ -1,0 +1,74 @@
+[
+  {
+    "id": "fed-20211215",
+    "published_at": "2021-12-15T14:00:00-05:00",
+    "source": "미국 연준",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm",
+    "title": "연준, 자산 매입 축소 속도를 높이기로 결정",
+    "body": "연준은 기준금리 목표 범위를 0~0.25%로 유지하고 국채·주택저당증권 매입 축소 속도를 높이기로 했어요. 당시 발표 내용이며, 이후 주가 방향을 보장하는 설명은 아니에요."
+  },
+  {
+    "id": "fed-minutes-20220105",
+    "published_at": "2022-01-05T14:00:00-05:00",
+    "source": "미국 연준",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220105a.htm",
+    "title": "연준, 2021년 12월 회의록 공개",
+    "body": "2021년 12월 14~15일 회의의 기록이 공개됐어요. 회의가 열린 날과 투자자가 회의록을 볼 수 있게 된 날은 달라요."
+  },
+  {
+    "id": "cpi-20220112",
+    "published_at": "2022-01-12T08:30:00-05:00",
+    "source": "미국 노동통계국",
+    "url": "https://www.bls.gov/news.release/archives/cpi_01122022.htm",
+    "title": "미국 2021년 12월 소비자물가, 전년 대비 7.0% 상승",
+    "body": "미국 노동통계국은 2021년 12월 전체 소비자물가지수가 1년 전보다 7.0% 올랐다고 발표했어요. 관측 대상은 12월이지만 발표일은 2022년 1월 12일이에요."
+  },
+  {
+    "id": "fed-20220126",
+    "published_at": "2022-01-26T14:00:00-05:00",
+    "source": "미국 연준",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220126a.htm",
+    "title": "연준, 금리 유지하면서 조만간 인상 가능성 시사",
+    "body": "연준은 목표금리 0~0.25%를 유지했지만, 곧 금리를 올리는 것이 적절할 수 있다고 밝혔어요. 이날 이미 금리를 인상한 것은 아니에요."
+  },
+  {
+    "id": "cpi-20220210",
+    "published_at": "2022-02-10T08:30:00-05:00",
+    "source": "미국 노동통계국",
+    "url": "https://www.bls.gov/news.release/archives/cpi_02102022.htm",
+    "title": "미국 2022년 1월 소비자물가, 전년 대비 7.5% 상승",
+    "body": "1월 전체 소비자물가지수는 1년 전보다 7.5% 올랐어요. 이 수치는 2월 10일 발표 이후부터 게임에서 공개돼요."
+  },
+  {
+    "id": "cpi-20220310",
+    "published_at": "2022-03-10T08:30:00-05:00",
+    "source": "미국 노동통계국",
+    "url": "https://www.bls.gov/news.release/archives/cpi_03102022.htm",
+    "title": "미국 2022년 2월 소비자물가, 전년 대비 7.9% 상승",
+    "body": "2월 전체 소비자물가지수는 1년 전보다 7.9% 올랐어요. 당시 알려진 물가 자료이며, 다음 달 수치를 미리 알려주는 것은 아니에요."
+  },
+  {
+    "id": "fed-20220316",
+    "published_at": "2022-03-16T14:00:00-04:00",
+    "source": "미국 연준",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+    "title": "연준, 목표금리를 0.25~0.50%로 인상",
+    "body": "연준은 목표금리를 0.25~0.50%로 올리고 추가 인상이 적절할 것으로 예상한다고 밝혔어요. 러시아의 우크라이나 침공에 따른 경제 영향도 불확실하다고 설명했어요."
+  },
+  {
+    "id": "fed-minutes-20220406",
+    "published_at": "2022-04-06T14:00:00-04:00",
+    "source": "미국 연준",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220406a.htm",
+    "title": "연준, 2022년 3월 회의록 공개",
+    "body": "3월 15~16일 회의 기록이 4월 6일 공개됐어요. 게임은 회의일이 아닌 실제 공개 시점 이후에 이 자료를 보여줘요."
+  },
+  {
+    "id": "cpi-20220412",
+    "published_at": "2022-04-12T08:30:00-04:00",
+    "source": "미국 노동통계국",
+    "url": "https://www.bls.gov/news.release/archives/cpi_04122022.htm",
+    "title": "미국 2022년 3월 소비자물가, 전년 대비 8.5% 상승",
+    "body": "3월 전체 소비자물가지수는 1년 전보다 8.5% 올랐어요. 이 발표를 1월이나 2월의 판단에 미리 사용하지 않아요."
+  }
+]

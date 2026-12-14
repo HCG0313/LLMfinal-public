@@ -1,0 +1,72 @@
+[
+  {
+    "group": "V5_buffett_train",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/buffett_train.json",
+    "expected_sha256": "73ad205dd4817afd76e01511a8198a8f65d5c3d5678c64238d6dc0d4e7cf59fa",
+    "expected_rows": 112
+  },
+  {
+    "group": "V5_buffett_dev",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/buffett_dev.json",
+    "expected_sha256": "202280afb29705d974878b4f0f2712f6cb3476263aa2f19b5b050aff1ca676a4",
+    "expected_rows": 8
+  },
+  {
+    "group": "V5_buffett_test",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/buffett_test.json",
+    "expected_sha256": "7580f2e5015a643fa69708cc0f75dc9fac5016d27538362b184b00397b91ebeb",
+    "expected_rows": 8
+  },
+  {
+    "group": "V5_shadow_train",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/shadow_train.json",
+    "expected_sha256": "a2091b7ae765c616cc8beaef1ede20c53f4af42f3f8d2b22a9adb7e387c00947",
+    "expected_rows": 112
+  },
+  {
+    "group": "V5_shadow_dev",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/shadow_dev.json",
+    "expected_sha256": "9d0c558ac67c2d75e8bc1df101008de5d45196b9b53907610123884773ece473",
+    "expected_rows": 8
+  },
+  {
+    "group": "V5_shadow_test",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/shadow_test.json",
+    "expected_sha256": "41a24ff6967f6326bf2ba49afe81e9b973fc4463224443407f689f587555464c",
+    "expected_rows": 8
+  },
+  {
+    "group": "V6_shadow_train",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/corrective_v6/train.json",
+    "expected_sha256": "89e03087c6e164d0c7aef1b32b0e757c68f50551148c6a40c2633c07179c3a3f",
+    "expected_rows": 64
+  },
+  {
+    "group": "V6_shadow_dev",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/shareholder_v5/corrective_v6/dev.json",
+    "expected_sha256": "af20419d4e573bb96e673b391c0f326cf573abeb123461edcce4bf89ab3d11d6",
+    "expected_rows": 8
+  },
+  {
+    "group": "V4_new",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/improvement/train_new.json",
+    "expected_sha256": "8c1fb473fe77057ec699e014a94fc1e8d762472f0a81f1596ba25d1afda653cb",
+    "expected_rows": 64
+  },
+  {
+    "group": "V4_test",
+    "archive": "LLM_Data.zip",
+    "member": "LLM_Project/game_runtime/improvement/test_unseen.json",
+    "expected_sha256": "9223dabe5179ebbe16e4964de731ee6a6834bd2010b500998ba32c898155cbbc",
+    "expected_rows": 8
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "before": {
+    "generated": 3,
+    "eos": 0,
+    "length_limited": 3,
+    "repeat12_mean": 0.6399694889397407
+  },
+  "after": {
+    "generated": 3,
+    "eos": 2,
+    "length_limited": 1,
+    "repeat12_mean": 0.3648650548551267
+  },
+  "training_rows": 48,
+  "matched_pairs": 3,
+  "actual_outputs": 6,
+  "manual_findings": 16,
+  "outer_manifest_verified": 5,
+  "inner_manifest_verified": 9,
+  "independent_evaluation": false,
+  "new_inference": false,
+  "weights_changed": false
+}

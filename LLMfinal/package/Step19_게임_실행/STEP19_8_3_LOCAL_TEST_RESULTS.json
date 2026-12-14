@@ -1,0 +1,43 @@
+{
+  "stage": "19-8-3",
+  "base_package_sha256": "13cf1c5f243d49f000afdc9d100217857f52a47ac10748e844ad08ebc00d8d70",
+  "unittest": {
+    "passed": 111,
+    "total": 111,
+    "previous": 105,
+    "new": 6
+  },
+  "plan_occurrences_with_stub_retrieval": 85,
+  "existing_point_in_time_symbol_days": 264,
+  "corpus": {
+    "original": 6,
+    "principle_summaries": 21,
+    "historical_summaries": 11,
+    "total": 38,
+    "excluded": 4,
+    "corpus_sha256": "377bcf6316c6407f325cabbc1ff937c2ba90468c6c9e20f22d53d12470f30b01"
+  },
+  "smoke_stub_execution": {
+    "concept_probes": 6,
+    "demo_contexts": 3
+  },
+  "finance_markup_checks": 3,
+  "modified": [
+    "README_SCHOOL.txt",
+    "game_runtime/SCHOOL_GAME.py",
+    "game_runtime/independent_mentors.py",
+    "game_runtime/test_expanded_rag.py"
+  ],
+  "unchanged_previous_files": 97,
+  "new_files": [
+    "game_runtime/rag_connection.py",
+    "game_runtime/test_rag_connection.py",
+    "STEP19_8_3_LOCAL_TEST_RESULTS.json"
+  ],
+  "actual_search_model_run": false,
+  "actual_gpu_generation": false,
+  "actual_browser_run": false,
+  "expanded_gate_calibrated": false,
+  "production_approved": false,
+  "semantic_relevance_verified": false
+}

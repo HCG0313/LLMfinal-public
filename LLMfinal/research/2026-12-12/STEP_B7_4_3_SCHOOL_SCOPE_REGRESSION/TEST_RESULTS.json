@@ -1,0 +1,2715 @@
+[
+  {
+    "test": "K01:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "155000000"
+      },
+      "expected": {
+        "value": "155000000"
+      }
+    }
+  },
+  {
+    "test": "K01:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K01:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K01:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K01:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K01:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K01:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K02:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "170000000",
+        "unrestricted_cash_end": "158000000"
+      },
+      "expected": {
+        "value": "170000000",
+        "unrestricted_cash_end": "158000000"
+      }
+    }
+  },
+  {
+    "test": "K02:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K02:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K02:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K02:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K02:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K02:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.3"
+      },
+      "expected": {
+        "value": ".3"
+      }
+    }
+  },
+  {
+    "test": "K03:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K03:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K04:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.15"
+      },
+      "expected": {
+        "value": ".15"
+      }
+    }
+  },
+  {
+    "test": "K04:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K04:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K04:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K04:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K04:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K04:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K05:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "3"
+      },
+      "expected": {
+        "value": "3"
+      }
+    }
+  },
+  {
+    "test": "K05:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K05:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K05:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K05:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K05:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K05:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K06:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "90000000"
+      },
+      "expected": {
+        "value": "90000000"
+      }
+    }
+  },
+  {
+    "test": "K06:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K06:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K06:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K06:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K06:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K06:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K07:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "1.5"
+      },
+      "expected": {
+        "value": "1.5"
+      }
+    }
+  },
+  {
+    "test": "K07:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K07:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K07:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K07:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K07:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K07:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K08:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "4"
+      },
+      "expected": {
+        "value": "4"
+      }
+    }
+  },
+  {
+    "test": "K08:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K08:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K08:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K08:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K08:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K08:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K09:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "135000000",
+        "cfo_minus_net_income": "10000000"
+      },
+      "expected": {
+        "value": "135000000",
+        "cfo_minus_net_income": "10000000"
+      }
+    }
+  },
+  {
+    "test": "K09:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K09:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K09:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K09:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K09:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K09:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "80000000"
+      },
+      "expected": {
+        "value": "80000000"
+      }
+    }
+  },
+  {
+    "test": "K10:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K10:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K11:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "100000000",
+        "nopat": "192000000"
+      },
+      "expected": {
+        "value": "100000000",
+        "nopat": "192000000"
+      }
+    }
+  },
+  {
+    "test": "K11:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K11:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K11:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K11:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K11:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K11:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K12:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "25000000"
+      },
+      "expected": {
+        "value": "25000000"
+      }
+    }
+  },
+  {
+    "test": "K12:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K12:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K12:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K12:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K12:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K12:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.16"
+      },
+      "expected": {
+        "value": ".16"
+      }
+    }
+  },
+  {
+    "test": "K13:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K13:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.12"
+      },
+      "expected": {
+        "value": ".12"
+      }
+    }
+  },
+  {
+    "test": "K14:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K14:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K15:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "39000000",
+        "capital_charge": "81000000"
+      },
+      "expected": {
+        "value": "39000000",
+        "capital_charge": "81000000"
+      }
+    }
+  },
+  {
+    "test": "K15:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K15:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K15:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K15:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K15:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K15:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K16:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.15"
+      },
+      "expected": {
+        "value": ".15"
+      }
+    }
+  },
+  {
+    "test": "K16:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K16:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K16:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K16:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K16:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K16:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K17:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.045"
+      },
+      "expected": {
+        "value": ".045"
+      }
+    }
+  },
+  {
+    "test": "K17:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K17:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K17:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K17:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K17:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K17:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "100000000"
+      },
+      "expected": {
+        "value": "100000000"
+      }
+    }
+  },
+  {
+    "test": "K18:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K18:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K19:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "700000000",
+        "pv_explicit_cashflows": "200000000",
+        "pv_terminal_value": "500000000"
+      },
+      "expected": {
+        "value": "700000000",
+        "pv_explicit_cashflows": "200000000",
+        "pv_terminal_value": "500000000"
+      }
+    }
+  },
+  {
+    "test": "K19:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K19:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K19:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K19:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K19:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K19:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K20:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "900000000",
+        "rate_growth_spread": "0.08"
+      },
+      "expected": {
+        "value": "900000000",
+        "rate_growth_spread": ".08"
+      }
+    }
+  },
+  {
+    "test": "K20:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K20:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K20:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K20:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K20:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K20:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K21:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.102",
+        "equity_weight": "0.75",
+        "debt_weight": "0.25",
+        "after_tax_debt_cost": "0.048"
+      },
+      "expected": {
+        "value": ".102",
+        "equity_weight": ".75",
+        "debt_weight": ".25",
+        "after_tax_debt_cost": ".048"
+      }
+    }
+  },
+  {
+    "test": "K21:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K21:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K21:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K21:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K21:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K21:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K22:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "930000000",
+        "nonoperating_assets": "120000000",
+        "noncommon_claims": "440000000"
+      },
+      "expected": {
+        "value": "930000000",
+        "nonoperating_assets": "120000000",
+        "noncommon_claims": "440000000"
+      }
+    }
+  },
+  {
+    "test": "K22:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K22:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K22:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K22:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K22:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K22:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.24"
+      },
+      "expected": {
+        "value": ".24"
+      }
+    }
+  },
+  {
+    "test": "K23:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K23:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "16"
+      },
+      "expected": {
+        "value": "16"
+      }
+    }
+  },
+  {
+    "test": "K24:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K24:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K25:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "8"
+      },
+      "expected": {
+        "value": "8"
+      }
+    }
+  },
+  {
+    "test": "K25:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K25:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K25:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K25:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K25:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K25:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K26:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "1.6"
+      },
+      "expected": {
+        "value": "1.6"
+      }
+    }
+  },
+  {
+    "test": "K26:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K26:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K26:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K26:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K26:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K26:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K27:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "13",
+        "cash_outflow": "180000000",
+        "before_value_per_share": "12",
+        "change_per_share": "1",
+        "post_shares": "60000000",
+        "post_equity_residual": "780000000"
+      },
+      "expected": {
+        "value": "13",
+        "cash_outflow": "180000000",
+        "before_value_per_share": "12",
+        "change_per_share": "1",
+        "post_shares": "60000000",
+        "post_equity_residual": "780000000"
+      }
+    }
+  },
+  {
+    "test": "K27:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K27:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K27:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K27:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K27:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K27:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K28:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "11",
+        "gross_proceeds": "160000000",
+        "net_proceeds": "140000000",
+        "before_value_per_share": "12",
+        "change_per_share": "-1",
+        "post_shares": "100000000",
+        "post_equity_residual": "1100000000"
+      },
+      "expected": {
+        "value": "11",
+        "gross_proceeds": "160000000",
+        "net_proceeds": "140000000",
+        "before_value_per_share": "12",
+        "change_per_share": "-1",
+        "post_shares": "100000000",
+        "post_equity_residual": "1100000000"
+      }
+    }
+  },
+  {
+    "test": "K28:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K28:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K28:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K28:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K28:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K28:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K29:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.35"
+      },
+      "expected": {
+        "value": ".35"
+      }
+    }
+  },
+  {
+    "test": "K29:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K29:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K29:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K29:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K29:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K29:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K30:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "20000000",
+        "pv_future_cashflows": "200000000",
+        "initial_outlay": "180000000"
+      },
+      "expected": {
+        "value": "20000000",
+        "pv_future_cashflows": "200000000",
+        "initial_outlay": "180000000"
+      }
+    }
+  },
+  {
+    "test": "K30:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K30:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K30:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K30:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K30:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K30:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "-0.01"
+      },
+      "expected": {
+        "value": "-.01"
+      }
+    }
+  },
+  {
+    "test": "K31:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K31:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K32:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.05"
+      },
+      "expected": {
+        "value": ".05"
+      }
+    }
+  },
+  {
+    "test": "K32:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K32:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K32:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K32:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K32:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K32:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K33:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.6"
+      },
+      "expected": {
+        "value": ".6"
+      }
+    }
+  },
+  {
+    "test": "K33:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K33:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K33:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K33:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K33:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K33:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "7"
+      },
+      "expected": {
+        "value": "7"
+      }
+    }
+  },
+  {
+    "test": "K34:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K34:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K35:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "165000000"
+      },
+      "expected": {
+        "value": "165000000"
+      }
+    }
+  },
+  {
+    "test": "K35:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K35:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K35:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K35:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K35:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K35:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K36:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "-12000000"
+      },
+      "expected": {
+        "value": "-12000000"
+      }
+    }
+  },
+  {
+    "test": "K36:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K36:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K36:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K36:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K36:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K36:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "200000000"
+      },
+      "expected": {
+        "value": "200000000"
+      }
+    }
+  },
+  {
+    "test": "K37:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K37:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K38:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.036"
+      },
+      "expected": {
+        "value": ".036"
+      }
+    }
+  },
+  {
+    "test": "K38:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K38:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K38:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K38:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K38:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K38:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.9"
+      },
+      "expected": {
+        "value": ".9"
+      }
+    }
+  },
+  {
+    "test": "K39:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K39:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K40:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "-0.04"
+      },
+      "expected": {
+        "value": "-.04"
+      }
+    }
+  },
+  {
+    "test": "K40:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K40:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K40:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K40:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K40:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K40:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K41:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "32000000"
+      },
+      "expected": {
+        "value": "32000000"
+      }
+    }
+  },
+  {
+    "test": "K41:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K41:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K41:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K41:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K41:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K41:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K42:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "hhi": "0.445",
+        "max_weight": "0.6"
+      },
+      "expected": {
+        "hhi": ".445",
+        "max_weight": ".6"
+      }
+    }
+  },
+  {
+    "test": "K42:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K42:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K42:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K42:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K42:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K42:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K43:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "2500000"
+      },
+      "expected": {
+        "value": "2500000"
+      }
+    }
+  },
+  {
+    "test": "K43:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K43:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K43:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K43:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K43:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K43:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K44:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.192464"
+      },
+      "expected": {
+        "value": ".192464"
+      }
+    }
+  },
+  {
+    "test": "K44:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K44:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K44:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K44:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K44:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K44:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K48:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "103000000",
+        "reported_ebit": "130000000"
+      },
+      "expected": {
+        "value": "103000000",
+        "reported_ebit": "130000000"
+      }
+    }
+  },
+  {
+    "test": "K48:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K48:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K48:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K48:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K48:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K48:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K52:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.2"
+      },
+      "expected": {
+        "value": ".2"
+      }
+    }
+  },
+  {
+    "test": "K52:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K52:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K52:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K52:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K52:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K52:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "-0.04"
+      },
+      "expected": {
+        "value": "-.04"
+      }
+    }
+  },
+  {
+    "test": "K53:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K53:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K54:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "0.06"
+      },
+      "expected": {
+        "value": ".06"
+      }
+    }
+  },
+  {
+    "test": "K54:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K54:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K54:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K54:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K54:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K54:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K55:engine",
+    "passed": true,
+    "detail": {
+      "actual": {
+        "value": "2.4"
+      },
+      "expected": {
+        "value": "2.4"
+      }
+    }
+  },
+  {
+    "test": "K55:retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K55:bridge",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K55:no_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K55:no_auto",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K55:missing_input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K55:evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:scope_diagnostic",
+    "passed": true,
+    "detail": "calculated_development_only"
+  },
+  {
+    "test": "K53:scope_diagnostic",
+    "passed": true,
+    "detail": "contract_rejected"
+  },
+  {
+    "test": "K38:large_shift_guard",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03+K04:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03+K04:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03+K04:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K03+K04:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10+K29:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10+K29:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10+K29:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K10+K29:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13+K14:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13+K14:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13+K14:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K13+K14:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14+K15:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14+K15:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14+K15:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K14+K15:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18+K20:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18+K20:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18+K20:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K18+K20:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24+K26:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24+K26:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24+K26:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K24+K26:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31+K33:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31+K33:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31+K33:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K31+K33:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34+K35:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34+K35:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34+K35:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K34+K35:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37+K38:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37+K38:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37+K38:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K37+K38:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39+K40:parent_retrieval",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39+K40:batch",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39+K40:no_aggregation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K39+K40:no_batch_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:new_scope_values",
+    "passed": true,
+    "detail": {
+      "status": "calculated_development_only",
+      "result": {
+        "schema_version": "6.2.1",
+        "status": "ok",
+        "formula_id": "K23",
+        "request_id": "B743_NEW_K23",
+        "request_sha256": "cdc24bbebf3ba95747fd8bef49d31b717d640c40037e894cab920d4f03239fd3",
+        "results": [
+          {
+            "name": "value",
+            "value": "0.25",
+            "unit": "ratio_decimal",
+            "currency": null
+          }
+        ],
+        "warnings": [
+          "Margin relative to positive conservative value, not upside relative to price; no automatic buy threshold.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "engine_version": "6.5.1",
+        "formula": "(Conservative_value−Price)/Conservative_value",
+        "result_sha256": "6129ffcf3316845cf423959a63a19b2f0f437f1a42c8bdbfad3c295d6888649a"
+      },
+      "selected_formula_id": "K23",
+      "calculation_executed": true,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "evidence": {
+        "schema": "finance_evidence_v1",
+        "formula_id": "K23",
+        "knowledge_title": "안전마진",
+        "knowledge_document_sha256": "3336930dcaf7590c13346626d23912deb6175979c741ee063d22a398e8a5d2e3",
+        "requirements_source_sha256": "81a3b079620bb80b975ab385791eabfd10bfe27b1d7090ea5348f9289e700bd0",
+        "corpus_sha256": "66c2b2c4e81144c14c14a6d5f9a7cf7836e517817afbd01c91b9a2b94690ac10",
+        "review_sha256": "4a6771af9c580a591ffa3f54d52eff2aab98ecde7f290c3a7d85597f56d1c5bb",
+        "request_sha256": "cdc24bbebf3ba95747fd8bef49d31b717d640c40037e894cab920d4f03239fd3",
+        "result_sha256": "6129ffcf3316845cf423959a63a19b2f0f437f1a42c8bdbfad3c295d6888649a",
+        "context": {
+          "entity": "SYNTHETIC_VALUATION",
+          "scope": "development_fixture",
+          "start": "2021-12-31",
+          "end": "2021-12-31",
+          "currency": "USD",
+          "period_unit": "not_applicable",
+          "value_basis": "money_per_share",
+          "conservative_value_basis_confirmed": true,
+          "same_valuation_date_confirmed": true
+        },
+        "inputs": {
+          "value_lower": {
+            "value": "200",
+            "unit": "money_per_share",
+            "scale": "1",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_VALUATION",
+            "scope": "development_fixture",
+            "start": "2021-12-31",
+            "end": "2021-12-31",
+            "time_role": "end"
+          },
+          "price": {
+            "value": "150",
+            "unit": "money_per_share",
+            "scale": "1",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_VALUATION",
+            "scope": "development_fixture",
+            "start": "2021-12-31",
+            "end": "2021-12-31",
+            "time_role": "end"
+          }
+        },
+        "formula": "(Conservative_value−Price)/Conservative_value",
+        "conditions": "양의 보수적 가치, 가격 0 이상",
+        "warnings": [
+          "Margin relative to positive conservative value, not upside relative to price; no automatic buy threshold.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "source_facts_independently_verified": false,
+        "review_authenticated": false,
+        "mentor_delivery_allowed": false,
+        "production_approved": false,
+        "fixture_exception": null,
+        "scope_policy": "new_synthetic_assumption_scope",
+        "evidence_sha256": "db5a1155feb160c3de7027b3f6c4b6b1500f7670880d64b2f603c11ccce14f08"
+      }
+    }
+  },
+  {
+    "test": "K23:new_scope_evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:scope_reject:real_entity",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:reported",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:derived",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:wrong_scope",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:wrong_entity",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:wrong_period",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:missing_source",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:wrong_formula",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:scope_reject:empty_inputs",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K23:condition:conservative_value_basis_confirmed",
+    "passed": true,
+    "detail": {
+      "status": "contract_rejected",
+      "result": null,
+      "selected_formula_id": null,
+      "calculation_executed": false,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "error_code": "APPLICABILITY_UNCONFIRMED",
+      "error_field": "context.conservative_value_basis_confirmed"
+    }
+  },
+  {
+    "test": "K23:condition:same_valuation_date_confirmed",
+    "passed": true,
+    "detail": {
+      "status": "contract_rejected",
+      "result": null,
+      "selected_formula_id": null,
+      "calculation_executed": false,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "error_code": "APPLICABILITY_UNCONFIRMED",
+      "error_field": "context.same_valuation_date_confirmed"
+    }
+  },
+  {
+    "test": "K23:changed_after_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K23:no_review_new_scope",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:new_scope_values",
+    "passed": true,
+    "detail": {
+      "status": "calculated_development_only",
+      "result": {
+        "schema_version": "6.2.1",
+        "status": "ok",
+        "formula_id": "K53",
+        "request_id": "B743_NEW_K53",
+        "request_sha256": "527da9367bd0bebbfffd560255c791711eea8e9fd19148e7480233e6129f9d93",
+        "results": [
+          {
+            "name": "value",
+            "value": "0.06",
+            "unit": "ratio_decimal",
+            "currency": null
+          }
+        ],
+        "warnings": [
+          "ROA uses consolidated net income and average total assets, not after-tax EBIT or invested capital.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "engine_version": "6.4.1",
+        "formula": "Consolidated_NI/Avg_total_assets",
+        "result_sha256": "cf7d48166150b9a0e0ef9e05221ce2836680f3fd6e392c406b6aa601dd914385"
+      },
+      "selected_formula_id": "K53",
+      "calculation_executed": true,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "evidence": {
+        "schema": "finance_evidence_v1",
+        "formula_id": "K53",
+        "knowledge_title": "ROA",
+        "knowledge_document_sha256": "a12880a0a9c1b3bafa45aaabf9cd38610d93dd4793cb212badb09eb7c6eb661e",
+        "requirements_source_sha256": "81a3b079620bb80b975ab385791eabfd10bfe27b1d7090ea5348f9289e700bd0",
+        "corpus_sha256": "66c2b2c4e81144c14c14a6d5f9a7cf7836e517817afbd01c91b9a2b94690ac10",
+        "review_sha256": "70ae6b4a0313a964f99ce4e058e45871a323e206007d39befe47b51cc0d22702",
+        "request_sha256": "527da9367bd0bebbfffd560255c791711eea8e9fd19148e7480233e6129f9d93",
+        "result_sha256": "cf7d48166150b9a0e0ef9e05221ce2836680f3fd6e392c406b6aa601dd914385",
+        "context": {
+          "entity": "SYNTHETIC_CAPITAL_RETURN",
+          "scope": "consolidated",
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "currency": "USD",
+          "period_unit": "year",
+          "value_basis": "not_applicable",
+          "consolidated_income_and_assets_confirmed": true
+        },
+        "inputs": {
+          "net_income": {
+            "value": "30",
+            "unit": "money",
+            "scale": "1000000",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_CAPITAL_RETURN",
+            "scope": "consolidated",
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "time_role": "period"
+          },
+          "avg_assets": {
+            "value": "500",
+            "unit": "money",
+            "scale": "1000000",
+            "currency": "USD",
+            "evidence_kind": "assumption",
+            "source_ref": "B742 new synthetic assumption",
+            "entity": "SYNTHETIC_CAPITAL_RETURN",
+            "scope": "consolidated",
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "time_role": "period_average"
+          }
+        },
+        "formula": "Consolidated_NI/Avg_total_assets",
+        "conditions": "양의 평균 총자산; 연결 이익 범위 일치",
+        "warnings": [
+          "ROA uses consolidated net income and average total assets, not after-tax EBIT or invested capital.",
+          "Applicability and source evidence are declared, not independently verified; no automatic annualization.",
+          "Includes assumed inputs; results are conditional."
+        ],
+        "evidence_status": "input_provenance_declared_not_verified",
+        "source_facts_independently_verified": false,
+        "review_authenticated": false,
+        "mentor_delivery_allowed": false,
+        "production_approved": false,
+        "fixture_exception": null,
+        "scope_policy": "new_synthetic_assumption_scope",
+        "evidence_sha256": "4e0029956532261ad4be232376d5bce698a16512a577ea19abfc9e757eab41b5"
+      }
+    }
+  },
+  {
+    "test": "K53:new_scope_evidence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:scope_reject:real_entity",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:reported",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:derived",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:wrong_scope",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:wrong_entity",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:wrong_period",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:missing_source",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:scope_reject:wrong_formula",
+    "passed": true,
+    "detail": "formula_not_in_candidates"
+  },
+  {
+    "test": "K53:scope_reject:empty_inputs",
+    "passed": true,
+    "detail": "scope_not_supported"
+  },
+  {
+    "test": "K53:condition:consolidated_income_and_assets_confirmed",
+    "passed": true,
+    "detail": {
+      "status": "contract_rejected",
+      "result": null,
+      "selected_formula_id": null,
+      "calculation_executed": false,
+      "dispatcher_invoked": true,
+      "automatic_execution_allowed": false,
+      "mentor_delivery_allowed": false,
+      "production_approved": false,
+      "development_only": true,
+      "evidence_verified": false,
+      "error_code": "APPLICABILITY_UNCONFIRMED",
+      "error_field": "context.consolidated_income_and_assets_confirmed"
+    }
+  },
+  {
+    "test": "K53:changed_after_review",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "K53:no_review_new_scope",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "special_scope_batch",
+    "passed": true,
+    "detail": "complete_development_only"
+  }
+]

@@ -1,0 +1,1811 @@
+[
+  {
+    "candidate": "B831_002",
+    "train": [
+      {
+        "candidate": "B831_002",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC510R-003",
+        "cosine": 0.13885092433763216,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_002",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC510R-002",
+        "cosine": 0.12373795672859869,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_002",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-LUMI-2021-B",
+        "cosine": 0.09734199052080898,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_002",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_072",
+        "cosine": 0.06523537402089631,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_002",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_010",
+        "cosine": 0.0589039540768067,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_002",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N15",
+        "cosine": 0.05653145433108541,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_004",
+    "train": [
+      {
+        "candidate": "B831_004",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-021",
+        "cosine": 0.10592946965416261,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_004",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-059",
+        "cosine": 0.10592946965416261,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_004",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-020",
+        "cosine": 0.09418875089288614,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_004",
+        "group": "Judgment50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "J06-R",
+        "cosine": 0.08676039967844695,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_004",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_003",
+        "cosine": 0.07642447055700231,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_004",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_009",
+        "cosine": 0.07163599781005318,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_005",
+    "train": [
+      {
+        "candidate": "B831_005",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-016",
+        "cosine": 0.06637323547443497,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_005",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-039",
+        "cosine": 0.0647970977549128,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_005",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3R004019-A",
+        "cosine": 0.06445625158471861,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_005",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_004",
+        "cosine": 0.21840191504949466,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_005",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_017",
+        "cosine": 0.09747945290013658,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_005",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_072",
+        "cosine": 0.06257932422503802,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_006",
+    "train": [
+      {
+        "candidate": "B831_006",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-037",
+        "cosine": 0.1868061725989833,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_006",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-038",
+        "cosine": 0.15263176965057904,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_006",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3FINAL15_V3R006839-A",
+        "cosine": 0.11581075818785054,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_006",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_003",
+        "cosine": 0.2452695892536209,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_006",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_027",
+        "cosine": 0.15304714659556864,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_006",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_028",
+        "cosine": 0.12229615518570544,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_007",
+    "train": [
+      {
+        "candidate": "B831_007",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3R005422-P",
+        "cosine": 0.13221051247569976,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_007",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-020",
+        "cosine": 0.11173693497977967,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_007",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "REPLAY-FC57-020",
+        "cosine": 0.11173693497977967,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_007",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_005",
+        "cosine": 0.1369959799109223,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_007",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N04",
+        "cosine": 0.056927691584612056,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_007",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N03",
+        "cosine": 0.05682521882619206,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_008",
+    "train": [
+      {
+        "candidate": "B831_008",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-COR-5",
+        "cosine": 0.08263409100634876,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_008",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC56-023",
+        "cosine": 0.07348642656165162,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_008",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "REPLAY-FC56-023",
+        "cosine": 0.07348642656165162,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_008",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_006",
+        "cosine": 0.112529371858871,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_008",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T05",
+        "cosine": 0.06976188956915956,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_008",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T06",
+        "cosine": 0.06967955372958301,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_009",
+    "train": [
+      {
+        "candidate": "B831_009",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-027",
+        "cosine": 0.15658038813543745,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_009",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-045",
+        "cosine": 0.10975752111129002,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_009",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-032",
+        "cosine": 0.09572260492437845,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_009",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_005",
+        "cosine": 0.11088950380799478,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_009",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N05",
+        "cosine": 0.0503240465664837,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_009",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N06",
+        "cosine": 0.05021578909766791,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_010",
+    "train": [
+      {
+        "candidate": "B831_010",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-012",
+        "cosine": 0.11330297915621083,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_010",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-018",
+        "cosine": 0.11312518027471395,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_010",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-015",
+        "cosine": 0.11082014335141156,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_010",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_012",
+        "cosine": 0.08664857287704139,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_010",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K16-06",
+        "cosine": 0.07711872454600954,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_010",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K05-06",
+        "cosine": 0.07687409406057068,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_011",
+    "train": [
+      {
+        "candidate": "B831_011",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3R004288-P",
+        "cosine": 0.13799021258407704,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_011",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "REPLAY5-S18-3-V3R004288-P",
+        "cosine": 0.13799021258407704,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_011",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-003",
+        "cosine": 0.1338587359155176,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_011",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T08",
+        "cosine": 0.07637871279017638,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_011",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_018",
+        "cosine": 0.058894102835221174,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_011",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K16-05",
+        "cosine": 0.05821094111734317,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_012",
+    "train": [
+      {
+        "candidate": "B831_012",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-009",
+        "cosine": 0.10901434607998577,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_012",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-008",
+        "cosine": 0.10792523633076112,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_012",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-007",
+        "cosine": 0.10581908137952013,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_012",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_012",
+        "cosine": 0.09768406355248307,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_012",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_011",
+        "cosine": 0.08432929196100934,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_012",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N20",
+        "cosine": 0.06556789559266422,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_017",
+    "train": [
+      {
+        "candidate": "B831_017",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-035",
+        "cosine": 0.1644357228108646,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_017",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-049",
+        "cosine": 0.1616560411963388,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_017",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-066",
+        "cosine": 0.15448377434137592,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_017",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_002",
+        "cosine": 0.13942198863682617,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_017",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_001",
+        "cosine": 0.1359258327307542,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_017",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_057",
+        "cosine": 0.07461160876783794,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_018",
+    "train": [
+      {
+        "candidate": "B831_018",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-MORW-2019-A",
+        "cosine": 0.11014045293865694,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_018",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-MORW-2020-A",
+        "cosine": 0.09476580813986278,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_018",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-MORW-2019-B",
+        "cosine": 0.09115188046431089,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_018",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_012",
+        "cosine": 0.12480603135453187,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_018",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N14",
+        "cosine": 0.07594715519158919,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_018",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N20",
+        "cosine": 0.0634655028282831,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_019",
+    "train": [
+      {
+        "candidate": "B831_019",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-036",
+        "cosine": 0.13344761649754097,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_019",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-013",
+        "cosine": 0.11067726253036633,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_019",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-021",
+        "cosine": 0.10516644805397538,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_019",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_009",
+        "cosine": 0.198897490908365,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_019",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_014",
+        "cosine": 0.18516739062963386,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_019",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_013",
+        "cosine": 0.16973356834262884,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_020",
+    "train": [
+      {
+        "candidate": "B831_020",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-008",
+        "cosine": 0.13387037864717377,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_020",
+        "group": "Finance50",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "N-K16-03",
+        "cosine": 0.08431832770801571,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_020",
+        "group": "Finance50",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "N-K16-02",
+        "cosine": 0.07305746679641646,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_020",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_008",
+        "cosine": 0.12200528652790683,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_020",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_012",
+        "cosine": 0.08945213093399508,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_020",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N14",
+        "cosine": 0.061749904070824944,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_021",
+    "train": [
+      {
+        "candidate": "B831_021",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-007",
+        "cosine": 0.1359964784341986,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_021",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-LUMI-2019-B",
+        "cosine": 0.13417356575795944,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_021",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-058",
+        "cosine": 0.1313767515590917,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_021",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_014",
+        "cosine": 0.08409905989762627,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_021",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T08",
+        "cosine": 0.07499299661009574,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_021",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_010",
+        "cosine": 0.05894505154001537,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_023",
+    "train": [
+      {
+        "candidate": "B831_023",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-020",
+        "cosine": 0.06374119781373817,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_023",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "REPLAY-FC57-020",
+        "cosine": 0.06374119781373817,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_023",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-019",
+        "cosine": 0.06185182809387787,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_023",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_006",
+        "cosine": 0.0976998095406981,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_023",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_015",
+        "cosine": 0.06150990017807926,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_023",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_003",
+        "cosine": 0.0559580076771546,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_024",
+    "train": [
+      {
+        "candidate": "B831_024",
+        "group": "V04_48",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S196-042",
+        "cosine": 0.10021652919599597,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_024",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-019",
+        "cosine": 0.10021652919599597,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_024",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-023",
+        "cosine": 0.10009213872056215,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_024",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K23-05",
+        "cosine": 0.08032387686221164,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_024",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K23-06",
+        "cosine": 0.08002573168973055,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_024",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N17",
+        "cosine": 0.0692134515882838,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_026",
+    "train": [
+      {
+        "candidate": "B831_026",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-038",
+        "cosine": 0.2168162520306472,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_026",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC510R-004",
+        "cosine": 0.19771503579552469,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_026",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-038",
+        "cosine": 0.15326959857118735,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_026",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_058",
+        "cosine": 0.19503022108699097,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_026",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_037",
+        "cosine": 0.1632558779946512,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_026",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_038",
+        "cosine": 0.12972921464196943,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B831_027",
+    "train": [
+      {
+        "candidate": "B831_027",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-LUMI-2019-B",
+        "cosine": 0.12045510340161047,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_027",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-MORW-2020-B",
+        "cosine": 0.10719105019712147,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_027",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-071",
+        "cosine": 0.10719105019712147,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B831_027",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_001",
+        "cosine": 0.12945229974840236,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_027",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_002",
+        "cosine": 0.11926826151260468,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B831_027",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_018",
+        "cosine": 0.07818958989106922,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_001",
+    "train": [
+      {
+        "candidate": "B833_001",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC57-021",
+        "cosine": 0.09620065610406003,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_001",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-059",
+        "cosine": 0.09620065610406003,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_001",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC56-023",
+        "cosine": 0.08853442002778406,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_001",
+        "group": "Judgment50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "J15-S",
+        "cosine": 0.08308497019081436,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_001",
+        "group": "Judgment50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "J15-R",
+        "cosine": 0.08176344756265738,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_001",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N20",
+        "cosine": 0.0755458882401508,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_002",
+    "train": [
+      {
+        "candidate": "B833_002",
+        "group": "Judgment50",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "J17-S",
+        "cosine": 0.0611237850930527,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_002",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-023",
+        "cosine": 0.0549816722222691,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_002",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "REPLAY5-FC54-023",
+        "cosine": 0.0549816722222691,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_002",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K05-05",
+        "cosine": 0.04446049780812283,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_002",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T02",
+        "cosine": 0.037605047858514325,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_002",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_015",
+        "cosine": 0.03261793560990983,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_003",
+    "train": [
+      {
+        "candidate": "B833_003",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-035",
+        "cosine": 0.06219666207557253,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_003",
+        "group": "Finance50",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "N-K36-02",
+        "cosine": 0.058875775753916636,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_003",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3R000600-A",
+        "cosine": 0.05794529662203571,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_003",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K36-05",
+        "cosine": 0.046030169280459624,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_003",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N19",
+        "cosine": 0.042843884943241504,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_003",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_003",
+        "cosine": 0.0412639126018135,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_004",
+    "train": [
+      {
+        "candidate": "B833_004",
+        "group": "Pilot48",
+        "role": "experiment_or_shared",
+        "split": "historical_train",
+        "reference": "PILOT-018",
+        "cosine": 0.0557180367231281,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_004",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-LUMI-2019-B",
+        "cosine": 0.054945769826786936,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_004",
+        "group": "Step18_5",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S185-LUMI-2020-B",
+        "cosine": 0.05456503181614216,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_004",
+        "group": "Holdout20",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "N09",
+        "cosine": 0.053637396791700646,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_004",
+        "group": "Judgment50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "J18-R",
+        "cosine": 0.0433135406268072,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_004",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T03",
+        "cosine": 0.043191830145743064,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_005",
+    "train": [
+      {
+        "candidate": "B833_005",
+        "group": "Step18_4",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-4-V3R000490-A",
+        "cosine": 0.13033624394430696,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_005",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC510R-007",
+        "cosine": 0.07192890582161812,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_005",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC56-013",
+        "cosine": 0.06344534104885087,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_005",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_072",
+        "cosine": 0.10547277628695617,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_005",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_068",
+        "cosine": 0.10494955560848787,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_005",
+        "group": "B81",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B81_067",
+        "cosine": 0.1037010468606461,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_006",
+    "train": [
+      {
+        "candidate": "B833_006",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-003",
+        "cosine": 0.09642488816207452,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_006",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-003",
+        "cosine": 0.09586599424623572,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_006",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC55-069",
+        "cosine": 0.08237837363642167,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_006",
+        "group": "Judgment50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "J18-R",
+        "cosine": 0.043244645569465744,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_006",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K10-06",
+        "cosine": 0.038480084588750886,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_006",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K10-05",
+        "cosine": 0.03833493469118557,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_007",
+    "train": [
+      {
+        "candidate": "B833_007",
+        "group": "Step18_6",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S186-004",
+        "cosine": 0.11283783993976523,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_007",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "CARD-P14",
+        "cosine": 0.10486453081606918,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_007",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3R005422-P",
+        "cosine": 0.09647647713388069,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_007",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T12",
+        "cosine": 0.05652160658965377,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_007",
+        "group": "SFT18_eval",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "T01",
+        "cosine": 0.054570800953960566,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_007",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_002",
+        "cosine": 0.052543908929504404,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  },
+  {
+    "candidate": "B833_008",
+    "train": [
+      {
+        "candidate": "B833_008",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-C04",
+        "cosine": 0.10218518412477091,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_008",
+        "group": "Step18_2",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "FC54-051",
+        "cosine": 0.09921357845459684,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_008",
+        "group": "Step18_3",
+        "role": "buffett",
+        "split": "historical_train",
+        "reference": "S18-3-V3R000088-P",
+        "cosine": 0.0951984321318925,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ],
+    "eval": [
+      {
+        "candidate": "B833_008",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K23-05",
+        "cosine": 0.06911393731765761,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_008",
+        "group": "Finance50_dev",
+        "role": "experiment_or_shared",
+        "split": "historical_eval",
+        "reference": "V-K23-06",
+        "cosine": 0.06885740106010413,
+        "exact_question": false,
+        "exact_pair": false
+      },
+      {
+        "candidate": "B833_008",
+        "group": "B822",
+        "role": "experiment_or_shared",
+        "split": "current_eval",
+        "reference": "B822_003",
+        "cosine": 0.05745707129801697,
+        "exact_question": false,
+        "exact_pair": false
+      }
+    ]
+  }
+]
