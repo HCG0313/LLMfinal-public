@@ -2,33 +2,31 @@
 
 ## 두 명의 멘토
 
-같은 가상 투자 사건에 대해 가치 중심 멘토와 위험 분석 멘토의 의견을 비교하고, 사용자가 직접 판단한 결과를 돌아보는 투자 학습 게임입니다.
+**AI가 대신 결정하지 않고, 사용자가 두 판단 근거를 비교해 직접 선택하는 투자 학습 게임입니다.** 같은 가상 사건을 가치 중심 멘토와 위험 분석 멘토에게 묻고, 내 선택이 가상 계좌에 반영된 결과를 돌아봅니다.
 
-**홍찬기 · LLM 기말 프로젝트** | 데이터 구성, 멘토 학습·비교 평가, 게임 연동 및 제출 재현을 담당했습니다.
+**홍찬기 · LLM 기말 프로젝트** | 학습 데이터 구성, 멘토 추가학습과 비교 평가, 게임 API 연동 및 실행 검증을 담당했습니다.
 
-**핵심 구현:** FastAPI 기반 가상 투자 게임 · 역할별 LLM 응답 · 재무 계산과 근거 검색
+[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [V10 후속 실험](LLMfinal/research/2026-12-14/B12/)
 
 ## 수업 제출 자료
 
-채점용 코드와 데이터는 기본 브랜치 `main`의 최상위 [**`LLMfinal/`**](LLMfinal/)에 있습니다.
+채점 자료는 기본 브랜치 `main` 최상위의 **`LLMfinal/`**에 있습니다. 로그인 없이 열 수 있습니다.
 
-| 확인 항목 | 바로가기 |
+| 채점 항목 | 들어 있는 자료 |
 | --- | --- |
-| **코드** | [게임 웹·API 코드](LLMfinal/package/Step19_게임_실행/game_runtime/) · [학습 코드](LLMfinal/training/RUN_TRAIN.py) · [평가 코드](LLMfinal/package/모델_평가/score_comparison.py) |
-| **데이터** | [게임 상황](LLMfinal/package/Step19_게임_실행/game_runtime/web/game-data.json) · [가상 재무제표](LLMfinal/package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 입력](LLMfinal/package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) · [학습 문답 48개](LLMfinal/training/TRAIN.json) · [원본 학습 ZIP과 선행 체크포인트](LLMfinal/training/inputs/) |
-| **실행·재현** | [실행 및 검증 안내](LLMfinal/docs/reproduce.md) · [검증 코드](LLMfinal/verify_submission.py) |
-| **발표자료** | [최종 발표 PPTX](LLMfinal/presentation/final-presentation.pptx) |
-| **12월 14일 추가 실험** | [B12 · V10 Epoch 1](LLMfinal/research/2026-12-14/B12/) · 추가학습 코드·데이터, 모델 비교, 학교 GPU 검증, 복원 명령 |
-
-## 발표자료 미리보기
+| 코드 | [게임 웹·API](LLMfinal/package/Step19_게임_실행/game_runtime/) · [LoRA 학습](LLMfinal/training/RUN_TRAIN.py) · [모델 평가](LLMfinal/package/모델_평가/score_comparison.py) |
+| 데이터 | [가상 사건](LLMfinal/package/Step19_게임_실행/game_runtime/web/game-data.json) · [가상 재무제표](LLMfinal/package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 입력](LLMfinal/package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) · [V04 문답 48개](LLMfinal/training/TRAIN.json) · [학습 입력과 체크포인트](LLMfinal/training/) |
+| 실행·재현 | [환경별 실행 절차](LLMfinal/docs/reproduce.md) · [파일 및 저장된 평가 검증 코드](LLMfinal/verify_submission.py) |
+| 발표자료 | [최종 PPT 22장](LLMfinal/presentation/final-presentation.pptx) · 첫 장 학번을 제외한 공개본 |
+| 최신 실험 | [B12 · V10 Epoch 1](LLMfinal/research/2026-12-14/B12/) · 학습 문답 252개, 체크포인트 5개, 평가 자료와 학교 GPU 검증 보고 |
 
 <a href="LLMfinal/presentation/final-presentation.pptx"><img src="LLMfinal/presentation/presentation-cover.png" width="560" alt="최종 발표 표지: 투자 판단 비교를 위한 LLM 기반 멘토링 시스템"></a>
 
-최종 발표 자료의 첫 장입니다. 표지를 누르면 [전체 발표 자료(22장)](LLMfinal/presentation/final-presentation.pptx)를 열 수 있습니다.
+*표지를 누르면 전체 발표자료로 이동합니다.*
 
 ## 실행 및 재현
 
-공개 제출용 저장소입니다. GitHub 로그인 없이 열 수 있으며, 첫 검증에는 Git과 Python 3.11 이상만 필요합니다.
+Git과 Python 3.11 이상이 있으면 모델 다운로드 없이 제출 파일과 저장된 평가 점수부터 확인할 수 있습니다.
 
 ```bash
 git clone https://github.com/HCG0313/LLMfinal-public.git LLMfinal-repo
@@ -36,16 +34,15 @@ cd LLMfinal-repo/LLMfinal
 python -X utf8 -B verify_submission.py
 ```
 
-게임 패키지 135개 파일의 무결성, 학습 자료와 체크포인트, 발표자료를 검사하고 저장된 평가 점수를 재계산합니다. 우선 파일 검사를 완료한 뒤 아래에서 필요한 실행을 선택하세요.
+이 명령은 게임 패키지 135개 파일, 학습 자료와 체크포인트, PPT의 무결성을 확인하고 저장된 평가 점수를 재계산합니다. 하려는 검증에 따라 다음 단계가 다릅니다.
 
 | 실행 목적 | 필요 환경 | 확인할 수 있는 것 |
 | --- | --- | --- |
-| [CPU 게임·API 테스트](LLMfinal/docs/reproduce.md#2-cpu에서-게임과-api-재현) | Python 3.12, CPU용 PyTorch. 모델 다운로드 불필요 | 테스트용 멘토 답변으로 사건·거래·결과 집계 16개 확인 |
-| [실제 V07 게임 실행](LLMfinal/docs/reproduce.md#3-실제-v07-게임-실행) | Python 3.12, NVIDIA CUDA, 공개 모델 약 11 GB | 실제 두 멘토 답변과 가상 거래. 환경 확인 → 모델 복원 → 실행 순서 |
+| [CPU 게임·API 테스트](LLMfinal/docs/reproduce.md#2-cpu에서-게임과-api-재현) | Python 3.12, CPU용 PyTorch | 테스트용 멘토 응답으로 사건 진행·가상 거래·결과 집계 확인 |
+| [실제 V07 게임 실행](LLMfinal/docs/reproduce.md#3-실제-v07-게임-실행) | Python 3.12, NVIDIA CUDA, 공개 모델 약 11 GB | 모델을 복원하고 실제 두 멘토 답변과 가상 거래 실행 |
+| [B12 저장 결과 확인](LLMfinal/research/2026-12-14/B12/#로컬에서-확인하기) | Python 3.11 이상 | 후속 실험의 공개 데이터·체크포인트·API 기록 확인 |
 
-이 사본은 발표 표지의 학번과 연구 기록의 서버 접속 정보를 제외하고 제출에 필요한 코드를 보존했습니다. [실행 검증 안내](LLMfinal/docs/reproduce.md)와 [제3자 고지](LLMfinal/docs/THIRD_PARTY_NOTICES.txt)를 참고하세요.
-
-## 게임 흐름
+## 구현 구조와 기술 선택
 
 ```mermaid
 flowchart TD
@@ -59,15 +56,25 @@ flowchart TD
     F --> H([가상 거래 결과와 선택 기록 확인])
 ```
 
-가치 중심 멘토는 장기 현금창출력과 가격 대비 가치를, 위험 분석 멘토는 하방 위험과 불확실성을 살핍니다. 두 멘토의 답변은 판단 근거이고, 가상 거래는 사용자의 선택으로만 처리합니다. [API 요청 순서와 처리 구조](LLMfinal/docs/architecture.md) · [구현과 기술 선택](LLMfinal/README.md#구현과-기술-선택)
+| 선택 | 이유 |
+| --- | --- |
+| **같은 Qwen3-4B 기반, 가치 중심 멘토만 LoRA 적용** | 전체 가중치를 다시 학습하지 않고 가치 중심 멘토의 추가 가중치만 학습했습니다. 가치 중심 멘토는 현금창출력과 가격 대비 가치를, 위험 분석 멘토는 하방 위험과 불확실성을 살핍니다. |
+| **재무 계산·근거 검색을 답변 생성과 분리** | 계산값과 검색 근거를 따로 검증할 수 있습니다. 근거가 있어도 생성 답변의 오류 가능성은 남습니다. |
+| **답변 생성과 가상 거래를 분리** | 멘토는 의견만 제시합니다. 서버는 두 의견을 확인한 사용자의 선택만 가상 계좌에 반영합니다. |
+
+[API 시퀀스 다이어그램](LLMfinal/docs/architecture.md) · [기술 선택의 대안과 제약](LLMfinal/README.md#구현과-기술-선택)
 
 ## 검증 결과와 한계
 
-- 제출 커밋에서 꺼낸 파일만으로 **CPU 게임·API 테스트 16개**를 통과했습니다. 시연 3개 사건과 가상 거래는 확인했지만, 이 테스트의 멘토 답변은 테스트용입니다.
-- 기존 V04의 6문항 비교에서 기본 모델 **16/18점**, 추가학습 모델 **10/18점**이었습니다. [기존 비교 자료](LLMfinal/package/모델_평가/)
-- [12월 14일 후속 B12 실험](LLMfinal/research/2026-12-14/B12/)에서는 V04 대비 V10 Epoch 1의 판단 라벨이 **8/16 → 15/16**, 대조 상황 쌍이 **2/8 → 7/8**로 개선됐습니다. 모델 자체 금융 수치는 **2/7**만 일치했습니다. 지표와 문항이 다른 위 6문항 시험과는 별개이며, B12는 게임 기본 실행본에 적용하지 않았습니다.
-- [12월 10일 실제 GPU 시연 기록](LLMfinal/docs/v07-verification-20261210.json)은 단일 사건의 검증입니다. 새 채점 환경에서 전체 모델 복원과 CUDA 실행을 다시 검증한 것은 아닙니다.
+| 무엇을 검증했나 | 결과 | 해석 범위 |
+| --- | --- | --- |
+| V07 게임·API | **CPU 테스트 16개 통과** · [단일 사건 GPU 시연 기록](LLMfinal/docs/v07-verification-20261210.json) | CPU는 테스트용 답변을 사용했습니다. GPU 기록은 전체 시즌이 아닌 한 사건의 시연입니다. |
+| [기존 V04 답변 비교](LLMfinal/package/모델_평가/) | 6문항에서 기본 **16/18점**, V04 **10/18점** | 이 평가에서는 추가학습이 답변 품질을 개선하지 못했습니다. |
+| [V10 Epoch 1 후속 실험](LLMfinal/research/2026-12-14/B12/) | V04 대비 판단 라벨 **8/16 → 15/16**, 대조 상황 쌍 **2/8 → 7/8** | 위의 6문항 평가와는 다른 실험입니다. 모델 자체 금융 수치는 **2/7**만 일치했습니다. |
+| [B12 격리 GPU 실험](LLMfinal/research/2026-12-14/B12/) | 4개 상황에서 생성한 응답 **8/8 기술 검사 통과** | 의미 정확도나 전체 게임 플레이의 검증은 아닙니다. |
+
+**기본 게임은 V07·V04 LIGHT입니다.** V10 Epoch 1은 실제 추가학습과 격리 GPU 실험까지 진행한 후속 후보이며, 기본 게임에는 적용하지 않았습니다.
 
 ## 개발 기록
 
-[날짜별 문제 해결 기록](LLMfinal/docs/development-log.md)에서 문제, 원인, 조치, 검증 결과를 확인할 수 있습니다. [B12 후속 연구](LLMfinal/research/2026-12-14/B12/)는 실제로 학습·실험했으나 현재 게임의 기본 실행 모델에는 반영하지 않았습니다.
+[날짜별 문제 해결 기록](LLMfinal/docs/development-log.md) · [실행·재현 검증 기록](LLMfinal/docs/reproduction-audit-20261213.md) · [외부 모델과 자료 출처](LLMfinal/docs/THIRD_PARTY_NOTICES.txt)
