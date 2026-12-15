@@ -66,7 +66,10 @@ class FixtureService(Fake):
         return result
 
 
-def exercise(page, service):
+def exercise(page, service, choice):
+    calls_before = len(service.calls)
+    service.shadow_started.clear()
+    service.release_shadow.clear()
     errors, asset_errors = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda response: asset_errors.append(response.url)
@@ -98,9 +101,9 @@ def exercise(page, service):
     state = snapshot()
     initial = state["account"]
     ids = {"session_id": sid, "event_id": "SH17"}
-    trade = dict(ids, choice="A", request_id=uuid4().hex)
+    trade = dict(ids, choice=choice, request_id=uuid4().hex)
     ack = lambda role: dialog.locator('[data-ack="' + role + '"]')
-    option = dialog.locator('input[name="choice"][value="A"]')
+    option = dialog.locator('input[name="choice"][value="' + choice + '"]')
     commit = dialog.locator("#commit")
     expect(ack("buffett")).to_be_disabled()
     expect(ack("shadow")).to_be_disabled()
@@ -155,12 +158,42 @@ def exercise(page, service):
     restored = snapshot()
     require(restored["id"] == sid and restored["account"] == initial and restored["decisions"] == [],
             "reloading or selecting modified the ledger")
-    require(len(service.calls) == 2, "unexpected generation retry")
+    # Capture the actual request emitted by the browser's commit button.
+    with page.expect_response(lambda res: res.url == ORIGIN + "/api/duel/choose" and
+                              res.request.method == "POST") as submitted:
+        commit.click()
+    response = submitted.value
+    require(response.ok, "browser trade failed")
+    request = response.request.post_data_json
+    require(request["choice"] == choice and request["session_id"] == sid and
+            request["event_id"] == "SH17", "browser sent a different choice")
+    after = response.json()
+    reconciliation = GUARD["check_trade"](restored, after, choice)
+    require(after["decisions"][-1]["request_id"] == request["request_id"], "request ID mismatch")
+    expect(dialog).not_to_be_visible(timeout=20000)
+    expect(page.locator(".journal-row")).to_have_count(1)
+    expect(page.locator(".journal-row strong")).to_contain_text(choice + " ·")
+    expect(page.locator(".outcome")).to_contain_text(str(reconciliation["quantity"]) + "주")
+    for key in ("cash", "equity"):
+        shown = "$" + format(GUARD["amount"](after["account"][key]), ",.2f")
+        expect(page.locator(".account-totals")).to_contain_text(shown)
+    require(snapshot() == after, "stored trade differs from browser response")
+    duplicate = post("choose", request)
+    require(duplicate.ok and duplicate.json() == after, "duplicate request changed state")
+    conflict = post("choose", dict(request, choice="B" if choice == "A" else "A"))
+    require(conflict.status == 409 and snapshot() == after, "conflicting request changed state")
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator(".journal-row")).to_have_count(1, timeout=20000)
+    require(snapshot() == after, "committed trade not preserved on reload")
+    require(len(service.calls) - calls_before == 2, "unexpected generation retry")
     require(not errors and not asset_errors, "browser page or asset errors: " + repr(errors + asset_errors))
     return {"status": "BROWSER_CPU_INTEGRATION_PASS", "scope": "real Chromium / HTTP; synthetic generation and encoders",
-            "case": "SH17", "role_fixture_calls": len(service.calls), "rag_status": evidence["rag_status"],
-            "cookie_origin_checks": 2, "early_trade_rejections": 2, "acknowledgements": 2,
-            "reload_preserved_session": True, "ledger_unchanged": True,
+            "case": "SH17", "choice": choice, "role_fixture_calls": len(service.calls) - calls_before,
+            "rag_status": evidence["rag_status"], "cookie_origin_checks": 2,
+            "early_trade_rejections": 2, "acknowledgements": 2, "reload_preserved_session": True,
+            "ledger_unchanged_before_commit": True, "trade": reconciliation,
+            "idempotent_replay": True, "conflicting_request_rejected": True,
+            "committed_trade_preserved_on_reload": True,
             "page_errors": len(errors), "asset_errors": len(asset_errors),
             "gpu_inference_executed": False, "semantic_accuracy_verified": False,
             "production_approved": False}
@@ -191,10 +224,18 @@ def main():
                 with sync_playwright() as playwright:
                     browser = playwright.chromium.launch(headless=True)
                     try:
-                        context = browser.new_context(viewport={"width": 1440, "height": 1000},
-                                                      reduced_motion="reduce")
-                        report = exercise(context.new_page(), service)
-                        context.close()
+                        reports = []
+                        for choice in ("A", "B"):
+                            # Separate browser and saved session for each order direction.
+                            context = browser.new_context(viewport={"width": 1440, "height": 1000},
+                                                          reduced_motion="reduce")
+                            try:
+                                reports.append(exercise(context.new_page(), service, choice))
+                            finally:
+                                context.close()
+                        report = {"status": "BROWSER_CPU_TRADE_INTEGRATION_PASS",
+                                  "independent_demo_sessions": len(reports), "cases": reports,
+                                  "gpu_inference_executed": False, "production_approved": False}
                     finally:
                         browser.close()
                 print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)

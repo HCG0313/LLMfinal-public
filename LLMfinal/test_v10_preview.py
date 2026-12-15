@@ -221,7 +221,7 @@ class V10PreviewTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Finance API snapshot"):
             guard["check_evidence"](result, event, finance)
 
-    def test_live_ledger_check_accepts_an_engine_demo_trade(self):
+    def ledger_fixture(self, choice):
         from investment_game import Game
         from test_investment_game import opposed_fixture
 
@@ -232,11 +232,70 @@ class V10PreviewTests(unittest.TestCase):
         eid = game.event(state)["id"]
         for role in ("buffett", "shadow"):
             game.ack(state, eid, role)
-        before = game.public(state)
-        game.choose(state, eid, "A", "", "preview-ledger-test")
-        after = game.public(state)
+        before = copy.deepcopy(game.public(state))
+        game.choose(state, eid, choice, "", "preview-ledger-test")
+        after = copy.deepcopy(game.public(state))
         guard = runpy.run_path(str(ROOT / "research/v10-game-preview/verify_live.py"))
-        self.assertEqual(guard["check_trade"](before, after, "A")["side"], "buy")
+        return guard, before, after
+
+    def test_live_ledger_check_accepts_an_engine_demo_trade(self):
+        guard, before, after = self.ledger_fixture("A")
+        result = guard["check_trade"](before, after, "A")
+        self.assertEqual(result["side"], "buy")
+        self.assertTrue(result["account_reconciled"])
+        self.assertEqual(result["realized_pnl_delta"], "0")
+
+    def test_live_ledger_check_reconciles_sale(self):
+        guard, before, after = self.ledger_fixture("B")
+        result = guard["check_trade"](before, after, "B")
+        self.assertEqual(result["side"], "sell")
+        self.assertTrue(result["account_reconciled"])
+        self.assertLess(result["qty_after"], result["qty_before"])
+
+    def test_live_ledger_rejects_modified_order_or_identity(self):
+        guard, before, after = self.ledger_fixture("A")
+        for key, value in (("price", "1.00"), ("fee", "2.00"), ("event_id", "SH99"),
+                           ("quantity", True), ("side", "hold"), ("mentor_analysis_id", "wrong"),
+                           ("equity_after", "1.00"), ("valuation_day", 99)):
+            with self.subTest(key=key):
+                modified = copy.deepcopy(after)
+                modified["decisions"][-1][key] = value
+                with self.assertRaises(RuntimeError):
+                    guard["check_trade"](before, modified, "A")
+
+    def test_live_ledger_rejects_corrupt_account_or_market(self):
+        guard, before, after = self.ledger_fixture("B")
+        for key, value in (("cash", "NaN"), ("equity", "1.00"), ("market_value", "1.00"),
+                           ("realized_pnl", "Infinity"), ("total_pnl", "0.001"),
+                           ("fees", "2.00"), ("unrealized_pnl", "NaN")):
+            with self.subTest(key=key):
+                modified = copy.deepcopy(after)
+                modified["account"][key] = value
+                with self.assertRaises(RuntimeError):
+                    guard["check_trade"](before, modified, "B")
+        for key, value in (("qty", True), ("basis", "-1.00"), ("price", "0.00"),
+                           ("average_cost", "99.00"), ("value", "1.00")):
+            with self.subTest(position=key):
+                modified = copy.deepcopy(after)
+                row = next(r for r in modified["account"]["positions"] if r["symbol"] == "LUMI")
+                row[key] = value
+                with self.assertRaises(RuntimeError):
+                    guard["check_trade"](before, modified, "B")
+
+    def test_live_ledger_rejects_counterfactual_or_history_tampering(self):
+        guard, before, after = self.ledger_fixture("A")
+        for change in (
+            lambda x: x["last_result"].update(no_trade_equity="1.00"),
+            lambda x: x["last_result"].update(choice_difference="999.00"),
+            lambda x: x["equity_history"][-1].update(equity="1.00"),
+            lambda x: x["profile"].update(buy_count=9),
+            lambda x: x.update(revision=x["revision"] + 1),
+            lambda x: x["decisions"].append(copy.deepcopy(x["decisions"][-1])),
+        ):
+            modified = copy.deepcopy(after)
+            change(modified)
+            with self.assertRaises(RuntimeError):
+                guard["check_trade"](before, modified, "A")
 
 
 if __name__ == "__main__":
