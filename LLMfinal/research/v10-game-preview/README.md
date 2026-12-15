@@ -10,7 +10,7 @@
 
 ## 1. 학교 GPU 접속 후 복원
 
-학교 서버의 Bash에서 실행합니다. 명령에는 접속 정보가 필요하지 않습니다. 이미 받은 연구 브랜치가 있다면 아래와 다른 새 경로를 지정합니다. Python 3.12 또는 기존의 호환 GPU 환경과 CUDA/BF16을 사용합니다. 환경 설치는 [GPU 안내](../../docs/reproduce.md#3-실제-v07-게임-실행)를 참고합니다.
+학교 서버의 Bash에서 실행합니다. 명령에는 접속 정보가 필요하지 않습니다. 기존 게임이나 다른 사용자가 사용하는 GPU 작업을 종료하지 마세요. 아래 실행용 경로가 이미 있다면 새 경로를 지정합니다. Python 3.12 또는 기존의 호환 GPU 환경과 CUDA/BF16을 사용합니다. 환경 설치는 [GPU 안내](../../docs/reproduce.md#3-실제-v10-게임-실행)를 참고합니다.
 
 ```bash
 git clone --single-branch --branch main https://github.com/HCG0313/LLMfinal-public.git "$HOME/llmfinal-main-v10"

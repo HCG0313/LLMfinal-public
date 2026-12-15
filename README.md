@@ -6,7 +6,7 @@
 
 **홍찬기 · LLM 기말 프로젝트** | 학습 데이터 구성, 멘토 추가학습과 비교 평가, 게임 API 연동 및 실행 검증을 담당했습니다.
 
-[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [최종 제출 점검](LLMfinal/docs/submission-check-20261215.md) · [날짜별 오류 해결](#날짜별-오류-해결)
+[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [현재 V10 검증 범위](LLMfinal/docs/reproduce.md) · [날짜별 오류 해결](#날짜별-오류-해결)
 
 | 찾는 내용 | 바로 가기 |
 | --- | --- |
@@ -22,7 +22,7 @@
 
 | 채점 항목 | 들어 있는 자료 |
 | --- | --- |
-| 코드 | [게임 웹·API](LLMfinal/package/Step19_게임_실행/game_runtime/) · [LoRA 학습](LLMfinal/training/RUN_TRAIN.py) · [모델 평가](LLMfinal/package/모델_평가/score_comparison.py) |
+| 코드 | [게임 웹·API](LLMfinal/package/Step19_게임_실행/game_runtime/) · [현재 V10 LoRA 학습 자료 및 재실행 한계](LLMfinal/training/v10-epoch1/) · [기존 V04 비교 평가 코드](LLMfinal/package/모델_평가/score_comparison.py) |
 | 데이터 | [V10 학습 문답 252개와 체크포인트](LLMfinal/training/v10-epoch1/) · [가상 사건 64개](LLMfinal/package/Step19_게임_실행/game_runtime/shareholder_v5/case_catalog.json) · [가상 재무제표](LLMfinal/package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 입력](LLMfinal/package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) · [전체 데이터 목록](LLMfinal/docs/data-inventory.md) |
 | 실행·재현 | [환경별 실행 절차](LLMfinal/docs/reproduce.md) · [파일 및 저장된 평가 검증 코드](LLMfinal/verify_submission.py) |
 | 발표자료 | [최종 PPT 22장](LLMfinal/presentation/final-presentation.pptx) · 첫 장 학번을 제외한 공개본 |
@@ -56,7 +56,7 @@ cd LLMfinal-repo/LLMfinal
 python -X utf8 -B verify_submission.py
 ```
 
-이 명령은 게임 패키지 135개 파일, 학습 자료와 체크포인트, PPT의 무결성을 확인하고 저장된 평가 점수를 재계산합니다. 하려는 검증에 따라 다음 단계가 다릅니다.
+이 명령은 게임 패키지 137개 파일, V10 학습 문답·코드·체크포인트, V04 보존 자료와 PPT의 무결성을 확인하고 저장된 V04 비교 점수를 재계산합니다. 이 명령은 GPU 게임 실행이나 V10 재학습을 검증하지 않습니다.
 
 | 실행 목적 | 필요 환경 | 확인할 수 있는 것 |
 | --- | --- | --- |
