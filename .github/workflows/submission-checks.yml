@@ -68,3 +68,6 @@ jobs:
         run: python -X utf8 -B prepare_runtime.py smoke
       - name: V10 checkpoint, public app and restore tests
         run: python -X utf8 -B -m unittest -v test_v10_preview test_public_game test_prepare_runtime
+      - name: Offline RAG regression (synthetic encoders)
+        working-directory: LLMfinal/package/Step19_게임_실행/game_runtime
+        run: python -X utf8 -B -m unittest -v test_game_rag test_expanded_rag test_reviewed_rag_policy
