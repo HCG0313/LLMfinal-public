@@ -1,13 +1,11 @@
-# GitHub 제출 전 내부 작업 묶음
+# 채점용 실행 패키지와 평가
 
-최신 V07 실행 코드·사건 데이터·저장된 검증 결과와 실제 멘토 평가 파일을 단계별로 정리했다. 계산기와 RAG 모듈은 참조 경로를 유지하기 위해 `Step19_게임_실행/game_runtime/` 내부에 둔다. Step15~18의 보관 원본은 각 단계 안내에서 찾을 수 있다.
+이 폴더는 **V07 게임 + V04 LIGHT**의 재현 자료입니다. 학교 서버 전용 경로를 직접 따라 하기보다 [공개 복원·실행 안내](../docs/reproduce.md)를 기준으로 실행합니다. [V10은 별도 게임 브랜치](https://github.com/HCG0313/LLMfinal-public/tree/game/v10-epoch1/LLMfinal)입니다.
 
-`Step19_게임_실행/ORIGINAL_MANIFEST.json`은 수정 전 실행 ZIP의 해시다. 같은 폴더의 `MANIFEST.json`은 현재 실행 코드가 읽는 해시다. 전체 묶음의 해시는 루트 `SHA256.json`에 있다. 파일별 검사와 수정 내역은 별도 `GITHUB_REVIEW_20261210.zip`에 있다.
+| 위치 | 내용 |
+| --- | --- |
+| [게임 실행 파일](Step19_게임_실행/) | 웹·API, 사건과 재무 데이터, 시장 입력, 검색 근거 및 모델 핀 |
+| [모델 비교 평가](모델_평가/) | 동일 입력에서 얻은 저장 답변, 채점 자료와 비교 코드 |
+| [SHA256.json](SHA256.json) | 제출 게임·평가 파일의 검증 목록 |
 
-현재 실행 모드는 `Step19_게임_실행` 폴더에서 `python -X utf8 game_runtime/SCHOOL_GAME.py --model step19_7`이다. 기존 GPU 환경 또는 호환 자원이 필요하며 런타임에 `hashlib.file_digest`가 사용되므로 Python 3.11 이상 환경을 사용한다. `README_SCHOOL.txt`의 이전 모델 명령과 당시 상태는 개발 이력이다.
-
-실제 확인한 환경은 Python 3.12.16, PyTorch 2.6.0+cu124, Transformers 4.53.3, PEFT 0.16.0, bitsandbytes 0.46.1, FastAPI 0.115.14, NumPy 2.5.5다. `MODEL_PINS.json`의 기반 모델과 V5 원본은 `~/LLM/step15-probe.iX9mF8xW/`, Step19.7 ZIP은 `~/LLM/outputs/`, 검색 모델은 `~/LLM/rag-model-cache/`에서 읽는다. 기존 해시와 일치하는 자원을 사용한다. GPU 실측은 별도 검토 ZIP의 `Gate1/검증_결과.json`에 있다.
-
-기존 비교 점수 재현은 `모델_평가`에서 `python -X utf8 score_comparison.py report`로 실행한다. 새 모델 비교를 실행할 때에는 `python -X utf8 run_comparison.py --output 새_결과_폴더`로 별도 저장한다. 실행 코드 위치가 다르면 `--runtime`으로 `SCHOOL_GAME.py`가 있는 폴더를 지정한다.
-
-이 ZIP은 내부 검토용이다. 실제 응답, 평가 메타데이터, 검색 자료와 시장 데이터가 들어 있으므로 공개 권한을 확인한 뒤 게시할 파일을 선별한다. 새 PC 실행에는 기반 모델, LoRA 가중치, 검색 모델 및 환경 설정이 필요하다.
+실행 패키지의 [원본 기록](Step19_게임_실행/ORIGINAL_MANIFEST.json)과 [현재 실행 매니페스트](Step19_게임_실행/MANIFEST.json)는 구분합니다. 저장 답변의 재채점은 `python -X utf8 -B verify_submission.py`로 확인하며 실제 멘토 답변을 새로 생성하는 단계와는 별개입니다.

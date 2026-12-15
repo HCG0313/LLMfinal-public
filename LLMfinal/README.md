@@ -2,7 +2,9 @@
 
 ## 두 명의 멘토
 
-홍찬기 · LLM 기말 프로젝트 · 기존 실행본 V07/V04 LIGHT · 최신 연구 B12 (2026-12-14 KST)
+홍찬기 · LLM 기말 프로젝트 · **과제 제출용 V07/V04 LIGHT**
+
+**과제 제출 링크:** [공개 main의 LLMfinal](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal). 로그인 없이 열 수 있습니다. [최신 V10 게임 실행본](https://github.com/HCG0313/LLMfinal-public/tree/game/v10-epoch1/LLMfinal)은 별도이며, [B13의 V12](../B13-RESEARCH-20261215.md)는 비교 연구 후보입니다.
 
 같은 가상 투자 사건을 가치 중심 멘토와 위험 분석 멘토가 서로 다른 기준으로 살펴봅니다. 사용자는 두 판단 근거를 비교해 직접 선택하고, 게임이 끝나면 선택 결과를 돌아봅니다.
 
@@ -13,9 +15,9 @@
 | [게임 코드와 실행 데이터](package/Step19_게임_실행/) | V07 API·웹 UI, 가상 사건 및 재무 입력, 시장 시뮬레이션 입력, 금융 계산, RAG 자료와 테스트 |
 | [학습 소스와 문답](training/) | 기본 게임 V04의 실제 학습 48문답, 학습 코드·원본 입력 ZIP, V03 선행 체크포인트, V04 LIGHT 어댑터와 초기 V5 검증 파일 |
 | [모델 비교 평가](package/모델_평가/) | 실제 생성 답변, 채점 기준·점수, 재현 스크립트 |
-| [최신 B12 연구 자료](research/2026-12-14/B12/) | V10 학습 코드·문답·체크포인트·평가 응답 및 학교 GPU 검증 보고. 접속 정보를 제외한 공개 자료이며 V07 실행본과 구분 |
-| [발표자료](presentation/final-presentation.pptx) | 기말 발표 PPTX |
-| [실행·재현 안내](docs/reproduce.md) | 무결성 검사, CPU 게임 검증, CUDA로 실제 두 멘토 실행 |
+| [연구 자료와 버전별 적용 범위](research/) | B12의 V10 학습·평가 자료, V10 실행과 B13의 V12 비교 결과 위치 |
+| [발표자료](presentation/) | 기말 발표 PPTX와 표지 |
+| [문서와 검증 근거](docs/) · [실행·재현 안내](docs/reproduce.md) | 무결성 검사, CPU 게임 검증, CUDA로 실제 두 멘토 실행 |
 | [데이터 목록](docs/data-inventory.md) · [새 환경 점검](docs/reproduction-audit-20261215.md) | 제출 데이터별 파일과 사용처, 공개 저장소에서 새로 실행한 테스트의 결과 및 범위 |
 | [게임 구조와 API 흐름](docs/architecture.md) | 의견 생성, 서버 상태 조회, 사용자 선택 및 가상 거래 반영 |
 | [문제 해결 기록](docs/development-log.md) | 작업 날짜별 문제·조치·검증·남은 작업 |

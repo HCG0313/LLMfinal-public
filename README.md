@@ -8,6 +8,12 @@
 
 [채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [최종 제출 점검](LLMfinal/docs/submission-check-20261215.md) · [날짜별 오류 해결](#날짜별-오류-해결)
 
+| 찾는 내용 | 바로 가기 |
+| --- | --- |
+| 과제에 제출할 주소 | [공개 main/LLMfinal](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal) |
+| 게임·학습·발표 파일 | [실행 패키지](LLMfinal/package/) · [학습 원본](LLMfinal/training/) · [발표 폴더](LLMfinal/presentation/) |
+| 실행 방법·최신 연구 | [문서와 검증 근거](LLMfinal/docs/) · [버전별 연구 자료](LLMfinal/research/) |
+
 **채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** V10 Epoch 1은 별도 게임 연결 실험, V12 Epoch 1은 B13에서 새로 학습한 비교 후보입니다. 두 모델 모두 채점용 게임에 배포하지 않았습니다. [B13 후속 연구 결과](B13-RESEARCH-20261215.md) · [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
 
 **게임 업그레이드:** [V10 Epoch 1 기본 실행 브랜치](https://github.com/HCG0313/LLMfinal-public/tree/game/v10-epoch1)에서는 가치 중심 멘토가 V10으로 시작합니다. 채점용 폴더나 세이브와 분리되며, 학교 GPU에서의 새 통합 시연은 검증 전입니다.
