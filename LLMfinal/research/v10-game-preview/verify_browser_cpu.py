@@ -1,0 +1,209 @@
+"""Real Chromium + loopback FastAPI integration, using synthetic mentor/encoder fixtures.
+
+Never loads model weights, runs GPU inference, or uses an operational save directory.
+Do not use these test outputs as evidence of actual LLM generation.
+"""
+import json
+from pathlib import Path
+import runpy
+import sys
+import tempfile
+import threading
+import time
+from unittest.mock import patch
+from uuid import uuid4
+
+import uvicorn
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNTIME = next((ROOT / "package").glob("Step19_*")) / "game_runtime"
+sys.path.insert(0, str(RUNTIME))
+from SCHOOL_GAME import SchoolGame, create_app
+from expanded_rag import ExpandedGameRAG
+from independent_mentors import analyze_independent
+from rag_connection import retrieve_for_case
+from test_expanded_rag import MultiCE
+from test_game_rag import E5Stub
+from test_independent_mentors import Fake
+from v10_preview import PINS, V10_ARM, V10_NAME, V10_PORT
+
+ORIGIN = f"http://127.0.0.1:{V10_PORT}"
+GUARD = runpy.run_path(str(Path(__file__).with_name("verify_live.py")))
+
+
+def require(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+
+
+class FixtureService(Fake):
+    def __init__(self):
+        super().__init__()
+        self.model_id = "Qwen/Qwen3-4B"
+        self.loaded = {"buffett": V10_NAME, "shadow": "base"}
+        self.role_metadata = {"buffett": {"adapter_sha256": PINS["adapter_model.safetensors"]}, "shadow": {}}
+        self.ns = dict(self.ns, MODEL_REVISION7=GUARD["MODEL_REVISION"],
+                       SELECTED_ADAPTER_FINAL=V10_NAME, ALL_ADAPTER_STATES_FINAL={V10_NAME: {}})
+        self.rag = ExpandedGameRAG(E5Stub(), MultiCE())
+        self.shadow_started = threading.Event()
+        self.release_shadow = threading.Event()
+
+    def generate(self, messages, adapter, **kwargs):
+        if adapter == "base":
+            self.shadow_started.set()
+            require(self.release_shadow.wait(30), "fixture shadow release timeout")
+        return dict(super().generate(messages, adapter, **kwargs),
+                    brief_answer=False, prompt_sha256="a"*64,
+                    input_tokens=100, generated_tokens=20)
+
+    def analyze(self, case, reason="", response_format="problem_opinion", on_progress=None):
+        require(response_format == "problem_opinion" and not reason, "fixture scope")
+        case, report = retrieve_for_case(self.rag, case)
+        result = analyze_independent(self, case, reason, on_progress)
+        result.update(hybrid_rag=report, rag_context_provided=bool(report["notes"]),
+                      financial_calculations=case["financial_calculations"])
+        return result
+
+
+def exercise(page, service):
+    errors, asset_errors = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda response: asset_errors.append(response.url)
+            if response.request.resource_type in ("script", "stylesheet") and response.status >= 400 else None)
+    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(ORIGIN + "/")
+               else route.abort())
+    api = page.request
+    post = lambda path, body, origin=ORIGIN: api.post(ORIGIN + "/api/duel/" + path,
+                                                    data=body, headers={"Origin": origin})
+    # A new browser context has no session cookie yet.
+    require(post("new", {"season_mode": "demo"}).status == 401, "missing cookie accepted")
+    page.goto(ORIGIN + "/?demo=1", wait_until="domcontentloaded")
+    expect(page.locator("#enter")).to_have_text("3상황 시연 시작", timeout=20000)
+    expect(page.locator("#llm-runtime")).to_contain_text("V10 Epoch 1")
+    require(post("new", {"season_mode": "demo"}, "https://invalid.example").status == 403,
+            "foreign Origin accepted")
+    page.locator("#enter").click()
+    dialog = page.locator("#event-dialog")
+    expect(dialog).to_be_visible(timeout=20000)
+    expect(dialog).to_have_attribute("data-event-id", "SH17")
+    sid = page.evaluate("localStorage.getItem('investor-three-case-demo-v1')")
+    require(isinstance(sid, str) and len(sid) == 32, "demo session was not stored")
+
+    def snapshot():
+        r = api.get(ORIGIN + "/api/duel/session/" + sid)
+        require(r.ok, "session read failed")
+        return r.json()
+
+    state = snapshot()
+    initial = state["account"]
+    ids = {"session_id": sid, "event_id": "SH17"}
+    trade = dict(ids, choice="A", request_id=uuid4().hex)
+    ack = lambda role: dialog.locator('[data-ack="' + role + '"]')
+    option = dialog.locator('input[name="choice"][value="A"]')
+    commit = dialog.locator("#commit")
+    expect(ack("buffett")).to_be_disabled()
+    expect(ack("shadow")).to_be_disabled()
+    expect(option).to_be_disabled()
+    expect(commit).to_be_disabled()
+    require(post("choose", trade).status == 400, "trade accepted before generation")
+
+    dialog.locator("[data-generate]").click()
+    require(service.shadow_started.wait(15), "fixture did not reach shadow")
+    expect(dialog.locator("[data-generate]")).to_be_disabled()
+    expect(ack("buffett")).to_be_disabled()
+    expect(ack("shadow")).to_be_disabled()
+    expect(commit).to_be_disabled()
+    running = snapshot()
+    require(running["mentor_job"]["status"] == "running" and running["account"] == initial,
+            "running job or account state mismatch")
+    service.release_shadow.set()
+    expect(ack("buffett")).to_be_enabled(timeout=20000)
+    expect(ack("shadow")).to_be_enabled(timeout=20000)
+    ready = snapshot()
+    require(ready["mentor_job"]["status"] == "ready" and ready["account"] == initial,
+            "ready job or account state mismatch")
+    result = ready["mentor_job"]["result"]
+    finance = api.get(ORIGIN + "/api/duel/financials/" + sid)
+    require(finance.ok, "finance read failed")
+    GUARD["check_mentors"](result)
+    evidence = GUARD["check_evidence"](result, ready["event"], finance.json())
+    for role, selector in (("buffett", ".stage-left"), ("shadow", ".stage-right")):
+        expect(dialog.locator(selector + " .argument")).to_contain_text(result["mentors"][role]["raw_answer"])
+    expect(dialog.get_by_text("검색 참고 자료 및 재무 입력", exact=True)).to_have_count(2)
+    expect(option).to_be_disabled()
+    ack("buffett").click()
+    expect(ack("buffett")).to_have_text("의견 확인 완료")
+    expect(option).to_be_disabled()
+    require(snapshot()["seen"] == ["buffett"] and post("choose", trade).status == 400,
+            "one acknowledgement did not preserve trade gate")
+    ack("shadow").click()
+    expect(option).to_be_enabled()
+    expect(commit).to_be_disabled()
+    require(set(snapshot()["seen"]) == {"buffett", "shadow"}, "second acknowledgement missing")
+
+    # Reload through the actual browser; restore the saved demo and retain acknowledgements.
+    page.reload(wait_until="domcontentloaded")
+    expect(dialog).to_be_visible(timeout=20000)
+    expect(dialog).to_have_attribute("data-event-id", "SH17")
+    expect(ack("buffett")).to_have_text("의견 확인 완료")
+    expect(ack("shadow")).to_have_text("의견 확인 완료")
+    expect(option).to_be_enabled()
+    expect(commit).to_be_disabled()
+    option.check()
+    expect(commit).to_be_enabled()
+    restored = snapshot()
+    require(restored["id"] == sid and restored["account"] == initial and restored["decisions"] == [],
+            "reloading or selecting modified the ledger")
+    require(len(service.calls) == 2, "unexpected generation retry")
+    require(not errors and not asset_errors, "browser page or asset errors: " + repr(errors + asset_errors))
+    return {"status": "BROWSER_CPU_INTEGRATION_PASS", "scope": "real Chromium / HTTP; synthetic generation and encoders",
+            "case": "SH17", "role_fixture_calls": len(service.calls), "rag_status": evidence["rag_status"],
+            "cookie_origin_checks": 2, "early_trade_rejections": 2, "acknowledgements": 2,
+            "reload_preserved_session": True, "ledger_unchanged": True,
+            "page_errors": len(errors), "asset_errors": len(asset_errors),
+            "gpu_inference_executed": False, "semantic_accuracy_verified": False,
+            "production_approved": False}
+
+
+def main():
+    service = FixtureService()
+    with tempfile.TemporaryDirectory(prefix="v10-browser-cpu-") as directory:
+        root = Path(directory)
+        game = SchoolGame(root / "sessions")
+
+        def initialize(state, arm, adapter):
+            require(arm == V10_ARM, "wrong fixture app arm")
+            state.update(v5=service, rag=service.rag, status="CPU test fixture; no GPU")
+
+        # Only the model initializer is replaced. All HTTP routes, assets and session
+        # operations are those of the actual V10 application.
+        with patch("SCHOOL_GAME.initialize_model_state", side_effect=initialize):
+            app = create_app(V10_ARM, game=game, v10_adapter=root / "fixture-adapter")
+            server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=V10_PORT, log_level="error"))
+            worker = threading.Thread(target=server.run, daemon=True)
+            worker.start()
+            try:
+                deadline = time.monotonic() + 20
+                while not server.started and worker.is_alive() and time.monotonic() < deadline:
+                    time.sleep(.05)
+                require(server.started, "isolated loopback server did not start")
+                with sync_playwright() as playwright:
+                    browser = playwright.chromium.launch(headless=True)
+                    try:
+                        context = browser.new_context(viewport={"width": 1440, "height": 1000},
+                                                      reduced_motion="reduce")
+                        report = exercise(context.new_page(), service)
+                        context.close()
+                    finally:
+                        browser.close()
+                print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
+            finally:
+                service.release_shadow.set()
+                server.should_exit = True
+                worker.join(timeout=10)
+                require(not worker.is_alive(), "fixture server did not stop")
+
+
+if __name__ == "__main__":
+    main()
