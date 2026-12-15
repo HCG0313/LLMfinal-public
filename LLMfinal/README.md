@@ -2,7 +2,11 @@
 
 ## 두 명의 멘토
 
-홍찬기 · LLM 기말 프로젝트 · 기존 실행본 V07/V04 LIGHT · 최신 연구 B12 (2026-12-14 KST)
+홍찬기 · LLM 기말 프로젝트 · **V10 Epoch 1 기본 실행본**
+
+이 공개 폴더의 `prepare_runtime.py launch`는 가치 중심 멘토에 **V10 Epoch 1**, 그림자 멘토에 **Qwen3-4B Base**를 사용합니다. [V10 설치·실행 순서](research/v10-game-preview/README.md) · [기존 채점본(V04) 보존 위치](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal)
+
+GitHub에서는 코드·데이터·PPT와 실행 결과 기록을 열어볼 수 있습니다. 라이브 게임은 GitHub에서 바로 실행되지 않으며 CUDA/BF16 환경에서 별도로 복원한 뒤 로컬 포트 `8768`로 엽니다. **로컬 테스트 30개 통과**와 **두 실제 응답부터 가상 계좌 반영까지의 새 GPU 통합 검증**은 별개이며, 후자는 아직 확인하지 않았습니다.
 
 같은 가상 투자 사건을 가치 중심 멘토와 위험 분석 멘토가 서로 다른 기준으로 살펴봅니다. 사용자는 두 판단 근거를 비교해 직접 선택하고, 게임이 끝나면 선택 결과를 돌아봅니다.
 
@@ -15,7 +19,7 @@
 | [모델 비교 평가](package/모델_평가/) | 실제 생성 답변, 채점 기준·점수, 재현 스크립트 |
 | [최신 B12 연구 자료](research/2026-12-14/B12/) | V10 학습 코드·문답·체크포인트·평가 응답 및 학교 GPU 검증 보고. 접속 정보를 제외한 공개 자료이며 V07 실행본과 구분 |
 | [발표자료](presentation/final-presentation.pptx) | 기말 발표 PPTX |
-| [실행·재현 안내](docs/reproduce.md) | 무결성 검사, CPU 게임 검증, CUDA로 실제 두 멘토 실행 |
+| [V10 실행·재현 안내](research/v10-game-preview/README.md) | V10 체크포인트·입력 복원, GPU 게임 시작, 한 사건의 실제 응답과 가상 거래 검증 |
 | [데이터 목록](docs/data-inventory.md) · [새 환경 점검](docs/reproduction-audit-20261215.md) | 제출 데이터별 파일과 사용처, 공개 저장소에서 새로 실행한 테스트의 결과 및 범위 |
 | [게임 구조와 API 흐름](docs/architecture.md) | 의견 생성, 서버 상태 조회, 사용자 선택 및 가상 거래 반영 |
 | [문제 해결 기록](docs/development-log.md) | 작업 날짜별 문제·조치·검증·남은 작업 |
