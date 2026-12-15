@@ -189,7 +189,8 @@ class OpinionTests(unittest.TestCase):
   stale=opposed_fixture();stale['opposition_contract_version']=1
   self.assertIn('OLD_DIALOGUE_CONTRACT',opposition_status(stale)['issues'])
  def test_same_choice_cannot_be_acknowledged_or_traded(self):
-  g=Game(ROOT/'investment_test_data'/uuid.uuid4().hex);s=g.create();g.begin(s);s['mentor_job']={'status':'ready','result':opposed_fixture('A','A')};s['seen']=['buffett','shadow'];before=copy.deepcopy(s)
+  directory=self.enterContext(TemporaryDirectory(prefix='legacy-opinion-'))
+  g=Game(directory);s=g.create();g.begin(s);s['mentor_job']={'status':'ready','result':opposed_fixture('A','A')};s['seen']=['buffett','shadow'];before=copy.deepcopy(s)
   with self.assertRaises(GameError):g.ack(s,g.event(s)['id'],'shadow')
   with self.assertRaises(GameError):g.choose(s,g.event(s)['id'],'A','',uuid.uuid4().hex)
   self.assertEqual(s,before);g.save(s);g.recover_interrupted_jobs();after=g.load(s['id'])

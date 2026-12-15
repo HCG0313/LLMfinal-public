@@ -36,6 +36,24 @@
 
 2026-12-15 · [V10 기본 실행 전환](https://github.com/HCG0313/LLMfinal-public/commit/5cf9f55d46ad1018f5dba3a76b8ec92b44b8a01f): 기존 V07 게임 엔진에 V10 Epoch 1을 기본 모델로 연결하고 V04 보존 경로와 분리했습니다. 이는 실행 코드 전환 기록이며, 새 CUDA에서 실제 답변과 가상 거래를 검증했다는 뜻은 아닙니다. [현재 버전·검증 범위](reproduce.md#모델-버전과-검증-범위) · [남은 GPU 검증 #14](https://github.com/HCG0313/LLMfinal-public/issues/14).
 
+### 2026-12-15 공개 제출본 회귀 검사 및 코드 안정화
+
+기존 학습 데이터·가중치·연구 기록은 유지하면서 실행 경로의 실패 처리와 검증 계약을 개선했습니다. 아래 결과는 각 PR의 GitHub Actions에서 실제로 통과한 CPU 테스트 수이며, 두 운영체제에서 같은 테스트를 실행한 합계는 독립 모델 평가 문항 수가 아닙니다.
+
+| 병합 PR | 개선 대상 | Windows / Linux 테스트 |
+| --- | --- | ---: |
+| [#23](https://github.com/HCG0313/LLMfinal-public/pull/23) | 제출 파일 무결성 및 CPU CI 도입 | 31 / 31 |
+| [#24](https://github.com/HCG0313/LLMfinal-public/pull/24) | 복원 경로 무결성 및 V10 BF16 사전 검사 | 36 / 36 |
+| [#25](https://github.com/HCG0313/LLMfinal-public/pull/25) | 모델 로딩 계약 및 초기화 오류 처리 | 41 / 41 |
+| [#26](https://github.com/HCG0313/LLMfinal-public/pull/26) | 검색 입력·점수·원본 보호 | 70 / 70 |
+| [#27](https://github.com/HCG0313/LLMfinal-public/pull/27) | 근거 전달 상태 및 출처 검증 | 82 / 82 |
+| [#28](https://github.com/HCG0313/LLMfinal-public/pull/28) | 금융 공개일·요청·계산 교차 검증 | 122 / 122 |
+| [#29](https://github.com/HCG0313/LLMfinal-public/pull/29) | 역할별 생성 계약 및 어댑터 보호 | 148 / 148 |
+| [#30](https://github.com/HCG0313/LLMfinal-public/pull/30) | API 작업 충돌 및 잠금 해제 | 154 / 154 |
+| [#31](https://github.com/HCG0313/LLMfinal-public/pull/31) | 가상 거래 회계 검증과 실패 시 상태 보존 | 160 / 160 |
+
+[PR #31 실제 Actions 로그](https://github.com/HCG0313/LLMfinal-public/actions/runs/49529880933)에서 CPU 320회 성공과 제출 파일 무결성 작업의 성공을 확인했습니다. [전체 회귀 검사 범위](reproduce.md#전체-cpu-회귀-검사-범위)와 이후 실행의 상태는 [Actions](https://github.com/HCG0313/LLMfinal-public/actions/workflows/submission-checks.yml)에서 확인할 수 있습니다. 현재 V10 실제 GPU 생성·의미 평가·재학습과 최신 브라우저 통합 검증은 별도입니다.
+
 ## 대표 문제 해결 사례
 
 다음 여섯 사례는 기존 이슈, 코드 및 저장된 실험 결과를 상황(Situation), 과제(Task), 조치(Action), 결과(Result)로 정리한 것입니다. 지표는 각 실험의 원래 분모와 비교 조건을 유지합니다. 이번 정리는 새로운 실험이나 독립 검증을 수행한 기록이 아닙니다.
@@ -95,7 +113,7 @@
 - **T · 과제:** 교수님이 기존 학교 경로 없이 제출본을 복원할 수 있도록 파일의 버전과 해시를 확인하고 원본을 보호해야 했습니다.
 - **A · 조치:** 원본 매니페스트와 실행용 목록을 분리하고, Windows는 검증된 임시 파일의 이름 변경, POSIX는 하드링크로 파일을 배치했습니다. 현재 V10 경로에서는 실행 복사본의 매니페스트와 파일 해시를 확인하고 불일치 시 새 경로를 요구합니다. 평가 도구는 기존 출력 폴더를 거부합니다.
 - **R · 결과:** 12월 13일 V04 제출 감사에서는 게임 패키지 135개 해시와 복원 테스트 3/3, CPU 게임·API 16/16을 확인했습니다. 12월 15일 당시 별도 수정 기록에서는 복원·앱 테스트 8개와 CPU 게임·API 16개를 통과했습니다. 기존 오류 수정의 기록은 [#4](https://github.com/HCG0313/LLMfinal-public/issues/4), [#6](https://github.com/HCG0313/LLMfinal-public/issues/6), [#10](https://github.com/HCG0313/LLMfinal-public/issues/10), [#13](https://github.com/HCG0313/LLMfinal-public/issues/13)에 있습니다.
-- **한계:** 과거 통과 수치는 현재 V10 테스트를 새로 실행한 결과가 아닙니다. V10 원본 학습에는 공개본에 없는 선행 ZIP이 필요하며, 최신 CUDA 복원·실제 거래 통합 검증 [#14](https://github.com/HCG0313/LLMfinal-public/issues/14)은 미완료입니다. 현재 V04 역사 평가용 작업 복사본 재사용 경로도 현재 제출본과의 해시 비교 여부를 별도 확인해야 합니다.
+- **한계:** 과거 통과 수치는 현재 V10 테스트를 새로 실행한 결과가 아닙니다. V10 원본 학습에는 공개본에 없는 선행 ZIP이 필요하며, 최신 CUDA 복원·실제 거래 통합 검증 [#14](https://github.com/HCG0313/LLMfinal-public/issues/14)은 미완료입니다. V04 역사 평가용 작업 복사본 재사용 경로의 해시 검사는 이후 [PR #24](https://github.com/HCG0313/LLMfinal-public/pull/24)에서 V10과 공통화했으며 CPU 회귀 검사를 통과했습니다.
 
 **근거:** [12월 13일 감사](reproduction-audit-20261213.md) · [복원 코드](../prepare_runtime.py) · [현재 V10 작업 폴더 검증](../prepare_v10_preview.py) · [복원 테스트](../test_prepare_runtime.py) · [V10 테스트](../test_v10_preview.py) · [V10 학습 재현 한계](../training/v10-epoch1/).
 

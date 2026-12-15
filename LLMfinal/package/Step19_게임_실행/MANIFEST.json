@@ -79,7 +79,7 @@
   "game_runtime/test_generation_quality.py": "9b27c8bbe104ffdcc62ce751f1ad9b064561f89630f0590f76bc5f3a5a440919",
   "game_runtime/test_generation_review_markup.cjs": "b907704be7e14b00c4a0c54946e3025a8da2794b94fcbbe672a9988640c295fc",
   "game_runtime/test_independent_mentors.py": "3c6ffb5f11744cda598b74314876d264c3911b5e931b2cbd3bdffd57655c0670",
-  "game_runtime/test_investment_game.py": "fa205c7947ada5b08918f5907f8bf23d221bbcd56f68d37e3c59b91f6799636e",
+  "game_runtime/test_investment_game.py": "11070d3b1fabc1116cea8b56d90483b0c16d487bc844493ef2837739702010b5",
   "game_runtime/test_rag_connection.py": "b92c93f71f4e8be9e0657a3fd7553f3c70f8aaf6deb664eb5bb76abf0d417960",
   "game_runtime/test_reviewed_rag_policy.py": "438d00571339aec8a5e9dd19b94139e450a266af0a1fefbd6232db25c6fd971e",
   "game_runtime/test_step198.py": "4048627c1b2bb45bc7287855f688760195fe74e3b7b5b0846201cb6aa5a6ae5a",
