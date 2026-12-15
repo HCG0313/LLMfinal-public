@@ -17,6 +17,8 @@ MODEL = "buffett_v10_financial_epoch1"
 MODEL_REVISION = "1cfa9a7208912126459214e8b04321603b3df60c"
 ROLE_HASH = "c7ccc4a72ee84156c4f425f2a22c0ee1360c7f917bba8919eed09d6b4519fb0e"
 CASES = ("SH17", "SH01", "SH41")
+CASE_DAYS = (3, 4, 8)
+STARTING_EQUITY = Decimal("15000.00")
 
 
 def require(value, message):
@@ -295,6 +297,90 @@ def check_trade(before, after, choice):
             "valuation_day": after["day"], "account_reconciled": True}
 
 
+def check_advance(before, after, next_index):
+    require(next_index in (1, 2) and before["phase"] == "outcome" and
+            after["phase"] == "debate" and before["id"] == after["id"] and
+            before["season_mode"] == after["season_mode"] == "demo" and
+            before["event_index"] == next_index - 1 and after["event_index"] == next_index and
+            after["event"]["id"] == CASES[next_index] and after["day"] == CASE_DAYS[next_index] and
+            after["revision"] == before["revision"] + 1 and after["end_day"] == 9 and
+            after["event_count"] == 3 and after["seen"] == [] and
+            after["mentor_job"] == {"status": "not_requested"} and after["summary"] is None,
+            "Next event or reset contract mismatch")
+    prior, bases, _ = check_account(before, STARTING_EQUITY)
+    current, new_bases, _ = check_account(after, STARTING_EQUITY)
+    require(after["decisions"] == before["decisions"] and after["profile"] == before["profile"] and
+            all(after["account"][k] == before["account"][k] for k in ("cash", "fees", "realized_pnl")) and
+            bases == new_bases and all(current[k]["qty"] == prior[k]["qty"] for k in prior),
+            "Advancing the market changed the trade ledger")
+    for key in ("history", "equity_history"):
+        require(after[key][:len(before[key])] == before[key], "Historical prefix changed: " + key)
+    days = list(range(before["day"] + 1, after["day"] + 1))
+    added = after["equity_history"][len(before["equity_history"]):]
+    require([r["day"] for r in added] == days, "Skipped or repeated valuation day")
+    bars = {r["day"]: r["bars"] for r in after["history"]}
+    for row in added:
+        expected = amount(before["account"]["cash"]) + sum(
+            (money(amount(bars[row["day"]][k]["close"], positive=True) * prior[k]["qty"])
+             for k in prior), Decimal(0))
+        require(amount(row["equity"]) == expected, "Inter-event valuation mismatch")
+    return {"event": CASES[next_index], "day": after["day"], "valuations_checked": len(added),
+            "trade_ledger_unchanged": True, "mentor_state_reset": True}
+
+
+def check_completion(initial, final, choices):
+    require(len(choices) == 3 and set(choices) <= {"A", "B"} and
+            initial["phase"] == "debate" and initial["event"]["id"] == CASES[0] and
+            initial["day"] == CASE_DAYS[0] and initial["decisions"] == [] and
+            initial["id"] == final["id"] and initial["season_mode"] == final["season_mode"] == "demo" and
+            final["phase"] == "complete" and final["day"] == final["end_day"] == 9 and
+            final["event_index"] == 2 and final["event_count"] == 3,
+            "Demo completion contract mismatch")
+    rows = final["decisions"]
+    require(len(rows) == 3 and [r["event_id"] for r in rows] == list(CASES) and
+            [r["choice"] for r in rows] == list(choices) and [r["day"] for r in rows] == list(CASE_DAYS) and
+            [r["valuation_day"] for r in rows] == [d + 1 for d in CASE_DAYS] and
+            len({r["request_id"] for r in rows}) == len({r["id"] for r in rows}) == 3 and
+            all(sorted(r["mentor_acknowledgements"]) == ["buffett", "shadow"] for r in rows),
+            "Final decision inventory mismatch")
+    prior, _, _ = check_account(initial, STARTING_EQUITY)
+    current, _, prices = check_account(final, STARTING_EQUITY)
+    require(amount(initial["account"]["cash"]) == Decimal("5000.00") and
+            {k: r["qty"] for k, r in prior.items() if r["qty"]} == {"LUMI": 80, "MORW": 60, "WIDE": 20},
+            "Initial demo holdings mismatch")
+    qty = {k: r["qty"] for k, r in prior.items()}
+    for row in rows:
+        qty[row["symbol"]] += row["quantity"] * (1 if row["choice"] == "A" else -1)
+    require(qty == {k: r["qty"] for k, r in current.items()}, "Cumulative holding changes mismatch")
+    old, new = initial["account"], final["account"]
+    cash = amount(old["cash"])
+    equity = amount(new["equity"])
+    without = cash + sum((money(prices[k] * prior[k]["qty"]) for k in prior), Decimal(0))
+    expected = {"initial_equity": STARTING_EQUITY, "final_equity": equity,
+                "total_pnl": equity - STARTING_EQUITY, "initial_cash": cash,
+                "final_cash": amount(new["cash"]), "cash_change": amount(new["cash"]) - cash,
+                "no_trade_equity": without, "choice_effect": equity - without,
+                "market_only_change": without - STARTING_EQUITY,
+                "realized_pnl": amount(new["realized_pnl"]), "unrealized_pnl": amount(new["unrealized_pnl"]),
+                "fees": Decimal("3.00")}
+    summary = final["summary"]
+    require(all(amount(summary[k], cents=True) == v for k, v in expected.items()) and
+            amount(summary["total_return_pct"]) == Decimal(str(round(float((equity - STARTING_EQUITY) / STARTING_EQUITY * 100), 2))),
+            "Final summary reconciliation failed")
+    buys, sells = choices.count("A"), choices.count("B")
+    label = "공격적 선택 우세" if buys > sells else "수비적 선택 우세"
+    require(all(obj["buy_count"] == buys and obj["sell_count"] == sells and obj["label"] == label
+                for obj in (summary, final["profile"])), "Final choice profile mismatch")
+    changes = {r["symbol"]: r for r in summary["positions_changes"]}
+    require(len(changes) == len(summary["positions_changes"]) and
+            set(changes) == {k for k in prior if prior[k]["qty"] or current[k]["qty"]} and
+            all((r["initial_qty"], r["final_qty"], r["quantity_change"], r["name"]) ==
+                (prior[k]["qty"], current[k]["qty"], current[k]["qty"] - prior[k]["qty"], current[k]["name"])
+                for k, r in changes.items()), "Final position summary mismatch")
+    return {**{k: str(v) for k, v in expected.items()}, "buy_count": buys, "sell_count": sells,
+            "label": label, "decision_count": 3, "final_day": 9, "summary_reconciled": True}
+
+
 def run(choices, wait_seconds):
     call = api_client()
     model = wait_for(lambda: call("model"), lambda x: x["status"] in {"ready", "error"}, wait_seconds)
@@ -302,7 +388,8 @@ def run(choices, wait_seconds):
     require(model["active_role_models"] == {"buffett": MODEL, "shadow": "base"}, "Refusing a different runtime")
     sid = call("duel/new", {"season_mode": "demo"})["id"]
     state = call("duel/begin", {"season_mode": "demo", "session_id": sid})
-    report = []
+    starting = state
+    report, advances = [], []
     for index, choice in enumerate(choices):
         eid = state["event"]["id"]
         require(eid == CASES[index], "Demo case order differs")
@@ -329,10 +416,16 @@ def run(choices, wait_seconds):
         report.append({"case": eid, "outputs": mentors, "evidence": evidence, "trade": result})
         print(f"PASS {eid}: two real mentors, two acknowledgements, one simulated trade", flush=True)
         if index < len(choices) - 1:
-            state = call("duel/advance", {"session_id": sid, "revision": state["revision"]})
+            following = call("duel/advance", {"session_id": sid, "revision": state["revision"]})
+            advances.append(check_advance(state, following, index + 1))
+            state = following
+    completion = None
     if len(choices) == len(CASES):
-        require(state["phase"] == "complete", "Three-case demo did not complete")
+        completion = check_completion(starting, state, choices)
+        call("duel/advance", {"session_id": sid, "revision": state["revision"]}, expected=409)
+        require(call("duel/session/" + sid) == state, "Completed session changed after rejected advance")
     return {"status": "PASS", "mode": "simulated_account", "cases": report, "phase": state["phase"],
+            "advances": advances, "completion": completion,
             "semantic_accuracy_verified": False, "independent_execution_provenance_verified": False,
             "production_approved": False}
 
