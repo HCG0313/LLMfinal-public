@@ -191,3 +191,40 @@ python -X utf8 -B training/v10-epoch1/audit_v10_training.py \
 ```
 
 두 번째 옵션은 Transformers 4.53.3 및 원본 토크나이저 계약을 요구하며, 모든 모델 소스 핀과 토큰 열 일치 검사를 통과해야 성공합니다. 이 경로는 이번 CPU 환경에서 실제 실행하지 못했습니다. 원본 학습 코드의 CUDA BF16 및 여유 VRAM 10GiB 조건, 당시 PyTorch 2.3.0과 다른 패키지 조합의 호환성, GPU 재학습 및 재학습 체크포인트 비교는 다음 검증 대상입니다. 기존 게임이나 연구 원본은 변경하지 않았습니다.
+
+## 독립 BPE 재실행 및 학교 서버 사전검사 (STEP 14-7)
+
+원본 B12 ZIP과 SHA-256이 일치하는 `tokenizer.json`을 실제 읽어, 그 안의 NFC 정규화·정규식 분리·ByteLevel BPE 병합 우선순위·추가 토큰 규칙으로 Python 참조 인코더를 구현했습니다. 원본 저장 토큰에서 확인한 두 메시지 non-thinking 프롬프트 형식을 사용했습니다. [독립 BPE 도구](v10_reference_bpe.py)는 실제 252문답의 토큰 ID 및 마스크를 새로 생성해 저장본과 비교합니다.
+
+| 항목 | CPU 실제 결과 |
+| --- | ---: |
+| Prompt 토큰 배열 | 252/252 |
+| Answer 토큰 배열 | 252/252 |
+| Prompt + Answer 결합 인코딩 | 252/252 |
+| 전체 input_ids, attention_mask, labels | 252/252 |
+| 전체 토큰 | 131,946 |
+| Assistant 토큰 | 21,853 |
+| 실패 문답 | 0 |
+
+이 결과는 관찰된 두 메시지 형식에 대해 독립 BPE 계산이 재현됨을 의미합니다. 원본 `tokenizer_config.json`의 해시나 원본 Transformers/Jinja 템플릿 실행을 대체하지 않으며, 해당 설정 파일의 불일치 상태는 유지됩니다. 검증에는 Python 3.11 이상과 regex 패키지가 필요합니다.
+
+```bash
+python -B training/v10-epoch1/v10_reference_bpe.py \
+  --b12 /path/to/LLM_DEVELOPMENT_UPGRADE_B12_20261214_205516_946506.zip \
+  --tokenizer /path/to/tokenizer.json
+```
+
+### 원본 학교 환경 사전검사
+
+[읽기 전용 사전검사](preflight_v10_training.py)는 원본 7개 매니페스트 고정 SHA-256, 등록 선행 파일 82개, 원본 MODEL_PINS.json 및 12개 모델 파일, 당시 주요 패키지 6개 버전과 import, cuda:0의 CUDA/BF16/여유 메모리 10GiB 조건을 확인합니다. 원본 모델·데이터 핀 및 Transformers 버전이 맞는 경우에만 실제 원본 채팅 템플릿과 252문답의 토큰 배열을 검사합니다. 모델 전체 로드나 가중치 변경, 패키지 설치, GPU 프로세스 종료는 수행하지 않습니다.
+
+학교 서버의 기존 학습 가상환경 Python으로 실행합니다. `--llm-root`는 원본 선행 자료 및 모델이 함께 존재하는 LLM 폴더입니다. 명령은 JSON을 표준 출력에 기록하며 실패 시 종료 코드 1을 반환합니다.
+
+```bash
+"$HOME/LLM/venv/bin/python" -B preflight_v10_training.py \
+  --llm-root "$HOME/LLM"
+```
+
+복원한 로컬 CPU 작업 폴더에서 실제로 실행한 결과는 선행 매니페스트 7/7, 등록 파일 82/82, MODEL_PINS 일치, 같은 폴더 모델 파일 3/12 일치·1개 불일치·8개 미확보입니다. 다른 위치의 legacy V5 두 파일에 대한 기존 검증은 별도입니다. CPU PyTorch 2.10.0+cpu와 safetensors 0.7.0만 해당 주요 패키지 중 설치되어 있었고 두 버전 모두 원본과 달랐습니다. CUDA 미사용 상태여서 `PREFLIGHT_BLOCKED`(종료 코드 1)로 올바르게 중단됐습니다. 빈 작업 폴더와 변조된 MODEL_PINS도 차단했습니다.
+
+실제 학교 GPU 상태는 아직 확인되지 않았습니다. 학교에서 `PREFLIGHT_PASS`가 나오더라도 사전검사 조건 충족을 뜻할 뿐, 전체 GPU 학습 및 독립 체크포인트 재현 성공을 의미하지 않습니다. 재학습은 원본 운영 파일과 분리된 작업 공간에서 별도로 수행해야 합니다.
