@@ -108,3 +108,20 @@ python -X utf8 -B prepare_runtime.py evaluate --workspace ../../llmfinal-runtime
 ```
 
 `research/`는 후속 연구 자료를 선별해 담은 곳으로, 모든 과거 후보 실험을 독립 재실행하는 패키지는 아닙니다.
+
+## GitHub Actions 자동 검증
+
+[Submission checks 실행 기록](https://github.com/HCG0313/LLMfinal-public/actions/workflows/submission-checks.yml)에서 main 변경, main 대상 Pull Request 및 수동 실행의 상태를 확인합니다. 워크플로 파일이 있다는 것만으로 실제 통과를 의미하지 않습니다.
+
+| 작업 | 검증 내용 |
+| --- | --- |
+| 무결성 (Ubuntu) | Git에 등록된 Python 구문·JSON 형식, 주요 문서 12개의 로컬 링크 및 Markdown 제목 앵커, 제출 파일·저장 평가, 공개 B12 ZIP |
+| CPU (Ubuntu / Windows) | Python 3.12와 CPU PyTorch 2.6.0, 게임·API smoke, V10 체크포인트·공개 앱·복원 테스트 |
+
+자동 검증은 실제 GPU 생성, 브라우저 JavaScript 실행, 외부 모델 다운로드, 재학습 또는 금융 의미 채점이 아닙니다. 외부 링크와 역사 문서의 링크는 자동 검사 범위에서 제외합니다. 패키지의 기존 해시를 자동으로 수정하거나 테스트 실패를 무시하지 않습니다.
+
+로컬에서도 저장소 최상위에서 다음 명령으로 구문·JSON·주요 링크를 검사할 수 있습니다.
+
+```bash
+python -X utf8 -B .github/scripts/check_source.py
+```
