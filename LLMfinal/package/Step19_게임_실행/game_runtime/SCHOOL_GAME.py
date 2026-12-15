@@ -23,12 +23,11 @@ from game_trends import trend_snapshot, trend_fact
 from game_valuation import valuation_snapshot, valuation_fact
 from finance_grounding import reference
 from rag_connection import retrieve_for_case,verify_corpus
+from v10_preview import V10_ARM,V10_NAME,V10_PORT,validate_adapter
 
 PINS=json.loads((PROJECT/'MODEL_PINS.json').read_text())
 FIN=json.loads((ROOT/'fictional_financials.json').read_text())
 PORT=8767
-HOSTS={f'127.0.0.1:{PORT}',f'localhost:{PORT}'}
-ORIGINS={'http://'+host for host in HOSTS}
 
 def sha(path):
  h=hashlib.sha256()
@@ -95,7 +94,7 @@ def load_continued_adapter(archive,adapter):
  print('STEP18-6 CHECKPOINT VERIFIED:',pin['archive_sha256'],flush=True)
  return adapter
 
-def load_gpu(arm,rag):
+def load_gpu(arm,rag,v10_adapter=None):
  import torch
  from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig, GenerationConfig
  from peft import PeftModel, get_peft_model_state_dict
@@ -103,19 +102,25 @@ def load_gpu(arm,rag):
  from safetensors.torch import load_file
  from service import MentorService
  source=Path.home()/'LLM/step15-probe.iX9mF8xW'
- for name,digest in PINS['source_pins'].items():
+ pinned_sources={n:d for n,d in PINS['source_pins'].items() if arm!=V10_ARM or n.startswith('base/')}
+ for name,digest in pinned_sources.items():
   if sha(source/name)!=digest:raise RuntimeError('Source hash mismatch: '+name)
- print('SCHOOL BASE/V5 SOURCE PINS VERIFIED:',len(PINS['source_pins']),flush=True)
+ print('MODEL SOURCE PINS VERIFIED:',len(pinned_sources),flush=True)
  base=source/'base'
- if arm!='step19_7':raise ValueError('Only the latest cumulative adapter is enabled')
- adapter=load_latest_checkpoint(Path.home()/'LLM/outputs'/PINS['step19_7']['archive'],PROJECT/'step19_7_v04_adapter',PINS)
- name='buffett_v5_step19_7_v04_light'
+ if arm==V10_ARM:
+  if v10_adapter is None:raise ValueError('An explicit pinned V10 adapter is required')
+  adapter=validate_adapter(v10_adapter);name=V10_NAME;compute_dtype=torch.bfloat16
+  if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():raise RuntimeError('V10 preview requires CUDA BF16 support')
+ elif arm=='step19_7' and v10_adapter is None:
+  adapter=load_latest_checkpoint(Path.home()/'LLM/outputs'/PINS['step19_7']['archive'],PROJECT/'step19_7_v04_adapter',PINS)
+  name='buffett_v5_step19_7_v04_light';compute_dtype=torch.float16
+ else:raise ValueError('Unsupported model or adapter combination')
  if not torch.cuda.is_available():raise RuntimeError('CUDA unavailable')
  tokenizer=AutoTokenizer.from_pretrained(str(base),local_files_only=True,trust_remote_code=False)
  assert tokenizer.eos_token_id==151645 and tokenizer.pad_token_id==151643
  assert hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()=='a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8'
  print('GPU:',torch.cuda.get_device_name(0),'LOADING',name,flush=True)
- model=AutoModelForCausalLM.from_pretrained(str(base),local_files_only=True,trust_remote_code=False,device_map={'':0},quantization_config=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=torch.float16))
+ model=AutoModelForCausalLM.from_pretrained(str(base),local_files_only=True,trust_remote_code=False,device_map={'':0},quantization_config=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=compute_dtype))
  model=PeftModel.from_pretrained(model,str(adapter),adapter_name=name,is_trainable=False)
  model.set_adapter(name);model.eval();model.config.use_cache=True
  for p in model.parameters():p.requires_grad_(False)
@@ -162,29 +167,35 @@ def load_gpu(arm,rag):
  print('MODEL READY:',service.loaded,'TENSORS:',len(weights),'ALL PARAMETERS FROZEN:',all(not p.requires_grad for p in model.parameters()),flush=True)
  return service
 
-def create_app(arm='step19_7',start_gpu=True,game=None):
- state={'status':'모델 준비 중','label':'로컬 GPU · Qwen3-4B · 가치 중심 LoRA / 그림자 기본 모델'}
+def create_app(arm='step19_7',start_gpu=True,game=None,v10_adapter=None):
+ if arm not in ('step19_7',V10_ARM) or (arm==V10_ARM)!=(v10_adapter is not None):
+  raise ValueError('V10 preview requires an explicit adapter; V07 does not accept one')
+ port=V10_PORT if arm==V10_ARM else PORT
+ hosts={f'127.0.0.1:{port}',f'localhost:{port}'}
+ origins={'http://'+host for host in hosts}
+ label='로컬 연구 · V10 Epoch 1 / 그림자 기본 모델' if arm==V10_ARM else '로컬 GPU · Qwen3-4B · 가치 중심 LoRA / 그림자 기본 모델'
+ state={'status':'모델 준비 중','label':label}
  token=secrets.token_urlsafe(32);lock=threading.Lock()
  @asynccontextmanager
  async def lifespan(app):
   if start_gpu:
    def load():
-    try:print('RAG CORPUS AUDIT:',verify_corpus(),flush=True);state['rag']=ExpandedGameRAG.load();state['v5']=load_gpu(arm,state['rag']);state['status']='준비 완료 · Hybrid RAG 연결'
+    try:print('RAG CORPUS AUDIT:',verify_corpus(),flush=True);state['rag']=ExpandedGameRAG.load();state['v5']=load_gpu(arm,state['rag'],v10_adapter);state['status']='준비 완료 · Hybrid RAG 연결'
     except Exception as exc:state.update(error=True,status='모델 로딩 실패: '+str(exc));traceback.print_exc()
    threading.Thread(target=load,daemon=True).start()
   yield
  app=FastAPI(lifespan=lifespan,docs_url=None,redoc_url=None,openapi_url=None)
  @app.middleware('http')
  async def gate(request,call_next):
-  if request.headers.get('host') not in HOSTS:return JSONResponse({'error':'loopback only'},status_code=403)
+  if request.headers.get('host') not in hosts:return JSONResponse({'error':'loopback only'},status_code=403)
   response=await call_next(request)
   if request.url.path in ('/','/index.html'):response.set_cookie('llm_local_session',token,httponly=True,samesite='strict',secure=False)
   response.headers['X-Content-Type-Options']='nosniff';response.headers['Cache-Control']='no-store'
   return response
  def auth(request,post=False):
   if not hmac.compare_digest(request.cookies.get('llm_local_session',''),token):raise HTTPException(401,'Open the local game first')
-  if post and request.headers.get('origin') not in ORIGINS:raise HTTPException(403,'Same-origin request required')
- game=game or SchoolGame()
+  if post and request.headers.get('origin') not in origins:raise HTTPException(403,'Same-origin request required')
+ game=game or (SchoolGame(PROJECT/'v10_preview_sessions') if arm==V10_ARM else SchoolGame())
  install(app,state,auth,lock,game=game)
  @app.get('/api/duel/financials/{sid}')
  def finance_report(sid:str,request:Request):
@@ -202,7 +213,9 @@ def create_app(arm='step19_7',start_gpu=True,game=None):
  return app
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--model',choices=['step19_7'],default='step19_7');p.add_argument('--rag-smoke',action='store_true');args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--model',choices=[V10_ARM,'step19_7'],default=V10_ARM);p.add_argument('--rag-smoke',action='store_true');p.add_argument('--v10-adapter',type=Path);args=p.parse_args()
+ if args.model==V10_ARM and args.v10_adapter is None:args.v10_adapter=Path.home()/'v10-epoch1-adapter'
+ if (args.model==V10_ARM)!=(args.v10_adapter is not None):p.error('--v10-adapter is required only for v10_epoch1')
  verify_package()
  print('PRIVATE DEVELOPMENT GAME ONLY — NOT PRODUCTION APPROVED',flush=True)
  if args.rag_smoke:
@@ -210,4 +223,4 @@ if __name__=='__main__':
   print('RAG CORPUS AUDIT:',verify_corpus(),flush=True)
   school_smoke(ExpandedGameRAG.load());sys.exit(0)
  import uvicorn
- uvicorn.run(create_app(args.model),host='127.0.0.1',port=PORT,access_log=False)
+ uvicorn.run(create_app(args.model,v10_adapter=args.v10_adapter),host='127.0.0.1',port=V10_PORT if args.model==V10_ARM else PORT,access_log=False)

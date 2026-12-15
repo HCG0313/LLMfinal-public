@@ -1,5 +1,7 @@
 # 교수님 제출 기준 최종 점검
 
+> 아래 내용은 V04 제출본의 당시 감사 기록입니다. 현재 main 기본 모델은 V10으로 변경됐으므로 [현재 V10 검증 범위와 실행 안내](reproduce.md)를 우선 확인하세요.
+
 작업일: 2026-12-15 KST. [공개 main](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal)을 로그인 없이 새 경로에 복제한 뒤 점검했습니다.
 
 | 우선 | 확인 항목 | 결과 |

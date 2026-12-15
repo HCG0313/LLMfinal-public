@@ -3,13 +3,12 @@
 from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import io
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from prepare_runtime import Asset, checked_copy, restore, run_from_workspace
+from prepare_runtime import Asset, assets, checked_copy, main, restore, run_evaluation
 
 
 def digest(data):
@@ -17,6 +16,13 @@ def digest(data):
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_v10_runtime_needs_no_v04_or_v5_files(self):
+        legacy = list(assets())
+        current = list(assets(include_legacy=False))
+        self.assertTrue(any(asset.source for asset in legacy))
+        self.assertTrue(current)
+        self.assertTrue(all(asset.url and asset.source is None for asset in current))
+
     def test_copy_publishes_verified_bytes_and_never_overwrites(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "subdir" / "asset"
@@ -45,61 +51,26 @@ class RuntimeTests(unittest.TestCase):
                 self.assertTrue(restore(target, None, False, True))
                 download.assert_not_called()
 
-    def test_launch_and_evaluation_use_isolated_home_and_runtime(self):
-        with TemporaryDirectory() as directory:
+    def test_historical_evaluation_uses_isolated_home_and_runtime(self):
+        with TemporaryDirectory() as directory, patch("prepare_runtime.shutil.copytree"):
             home = Path(directory)
             runtime = home / "v07-game" / "game_runtime"
             output = home / "new-evaluation"
-            source = self.make_stage(home)
-            with patch("prepare_runtime.STAGE", source):
-                for action in ("launch", "evaluate"):
-                    with patch("prepare_runtime.subprocess.call", return_value=0) as run:
-                        self.assertEqual(run_from_workspace(action, home, output), 0)
-                        args = run.call_args
-                        self.assertEqual(args.kwargs["env"]["HOME"], str(home))
-                        self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
-                        self.assertEqual(args.kwargs["cwd"], runtime.parent)
-                        command = args.args[0]
-                        if action == "evaluate":
-                            self.assertEqual(command[-4:], ["--runtime", str(runtime), "--output", str(output)])
-                        else:
-                            self.assertEqual(command[-3:], [str(runtime / "SCHOOL_GAME.py"), "--model", "step19_7"])
+            with patch("prepare_runtime.subprocess.call", return_value=0) as run:
+                self.assertEqual(run_evaluation(home, output), 0)
+            args = run.call_args
+            self.assertEqual(args.kwargs["env"]["HOME"], str(home))
+            self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
+            self.assertEqual(args.kwargs["cwd"], runtime.parent)
+            self.assertEqual(args.args[0][-4:], ["--runtime", str(runtime), "--output", str(output)])
 
-    def make_stage(self, home):
-        source = home / "source-stage"
-        script = source / "game_runtime" / "SCHOOL_GAME.py"
-        script.parent.mkdir(parents=True)
-        script.write_bytes(b"# pinned")
-        (source / "MANIFEST.json").write_text(
-            json.dumps({"game_runtime/SCHOOL_GAME.py": digest(b"# pinned")}), encoding="utf-8")
-        return source
-
-    def test_reused_stage_with_old_manifest_is_not_launched_or_overwritten(self):
-        with TemporaryDirectory() as directory:
-            home = Path(directory)
-            source = self.make_stage(home)
-            staged = home / "v07-game"
-            staged.mkdir()
-            manifest = staged / "MANIFEST.json"
-            manifest.write_bytes(b"{}")
-            with patch("prepare_runtime.STAGE", source), patch("prepare_runtime.subprocess.call") as run:
-                with self.assertRaisesRegex(ValueError, "manifest differs"):
-                    run_from_workspace("launch", home)
-                run.assert_not_called()
-            self.assertEqual(manifest.read_bytes(), b"{}")
-
-    def test_reused_stage_with_changed_file_is_not_evaluated(self):
-        with TemporaryDirectory() as directory:
-            home = Path(directory)
-            source = self.make_stage(home)
-            with patch("prepare_runtime.STAGE", source), patch("prepare_runtime.subprocess.call") as run:
-                run.return_value = 0
-                run_from_workspace("launch", home)
-                (home / "v07-game/game_runtime/SCHOOL_GAME.py").write_bytes(b"# changed")
-                run.reset_mock()
-                with self.assertRaisesRegex(ValueError, "file missing or changed"):
-                    run_from_workspace("evaluate", home, home / "new-evaluation")
-                run.assert_not_called()
+    def test_default_actions_route_to_v10(self):
+        with TemporaryDirectory() as directory, patch("prepare_v10_preview.run_preview", return_value=0) as preview:
+            work = Path(directory).resolve()
+            for command, action in (("restore", "prepare"), ("check", "check"), ("launch", "launch")):
+                with self.subTest(command=command):
+                    self.assertEqual(main([command, "--workspace", str(work)]), 0)
+                    preview.assert_called_with(action, work, None, False)
 
 
 if __name__ == "__main__":

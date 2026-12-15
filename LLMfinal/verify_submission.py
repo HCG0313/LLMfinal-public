@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from runpy import run_path
 import shutil
 import subprocess
 import sys
@@ -74,6 +75,24 @@ def main():
         require(path.is_relative_to(PACKAGE) and path.is_file(), name)
         require(digest(path) == expected, name)
     print(f"Package SHA-256: {len(manifest)} files verified")
+
+    candidate = next(PACKAGE.glob("Step19_*/game_runtime/v10_preview.py"))
+    research_zip = ROOT / "research/2026-12-14/B12/B12_public_evidence.zip"
+    run_path(str(candidate))["read_archive_adapter"](research_zip)
+    members = {
+        "V10_TRAIN_ROWS.json": "e79479d198669ecb1c909f08e7c508adea8ae5ddab76396670208a8cff78a678",
+        "RUN_V10_TRAINING.py": "53797597ad9bb95281d6727765966c80aadfee1b92b24aca7f5d1f2fcacf2cb9",
+    }
+    with zipfile.ZipFile(research_zip) as z:
+        for filename, expected in members.items():
+            paths = [n for n in z.namelist() if n.endswith("/" + filename)]
+            require(len(paths) == 1, filename)
+            content = z.read(paths[0])
+            require(hashlib.sha256(content).hexdigest() == expected, filename)
+            if filename.endswith(".json"):
+                rows = json.loads(content)
+                require(len(rows) == len({row["id"] for row in rows}) == 252, "252 V10 training rows")
+    print("Default V10 Epoch 1 adapter, training code and 252 training rows verified")
 
     pins = json.loads(next(PACKAGE.glob("Step19_*/MODEL_PINS.json")).read_bytes())
     config = pins["step19_7"]

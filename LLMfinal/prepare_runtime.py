@@ -1,4 +1,4 @@
-"""Restore pinned V07 assets without changing the submitted files."""
+"""Run the V10 game; retain the pinned V04 evaluation for historical comparison."""
 
 import argparse
 from dataclasses import dataclass
@@ -32,7 +32,7 @@ def public_asset(path, expected, repo, revision, filename):
     return Asset(path, expected, url=url)
 
 
-def assets():
+def assets(include_legacy=True):
     pins = json.loads((STAGE / "MODEL_PINS.json").read_bytes())
     llm = Path("LLM")
     for name, expected in pins["source_pins"].items():
@@ -40,11 +40,12 @@ def assets():
         path = llm / "step15-probe.iX9mF8xW" / name
         if kind == "base":
             yield public_asset(path, expected, "Qwen/Qwen3-4B", BASE_REVISION, filename)
-        else:
+        elif include_legacy:
             yield Asset(path, expected, ROOT / "training" / "legacy-v5" / filename)
-    archive = pins["step19_7"]["archive"]
-    yield Asset(llm / "outputs" / archive, pins["step19_7"]["archive_sha256"],
-                ROOT / "training" / archive)
+    if include_legacy:
+        archive = pins["step19_7"]["archive"]
+        yield Asset(llm / "outputs" / archive, pins["step19_7"]["archive_sha256"],
+                    ROOT / "training" / archive)
     search_pins = STAGE / "game_runtime" / "rag_runtime" / "SEARCH_PINS.json"
     search = json.loads(search_pins.read_bytes())
     for key in ("e5_model", "ce_model"):
@@ -73,9 +74,9 @@ def checked_copy(source, dest, expected):
             temp.unlink(missing_ok=True)
 
 
-def restore(workspace, source_home, allow_download, check_only):
+def restore(workspace, source_home, allow_download, check_only, *, include_legacy=True):
     errors = []
-    for asset in assets():
+    for asset in assets(include_legacy):
         dest = workspace / asset.path
         try:
             if dest.exists() or dest.is_symlink():
@@ -134,40 +135,25 @@ def gpu_preflight():
     return True
 
 
-def verify_staged_game(stage):
-    reference = (STAGE / "MANIFEST.json").read_bytes()
-    staged_manifest = stage / "MANIFEST.json"
-    if not staged_manifest.is_file() or staged_manifest.read_bytes() != reference:
-        raise ValueError("staged game manifest differs; choose a new --workspace without overwriting the old one")
-    for relative, expected in json.loads(reference).items():
-        target = stage / relative
-        if not target.is_file() or digest(target) != expected:
-            raise ValueError(f"staged game file missing or changed: {relative}; choose a new --workspace")
-
-
-def run_from_workspace(action, workspace, output=None):
+def run_evaluation(workspace, output):
     stage = workspace / "v07-game"
     if not stage.exists():
         shutil.copytree(STAGE, stage, ignore=shutil.ignore_patterns("__pycache__"))
-    verify_staged_game(stage)
     runtime = stage / "game_runtime"
-    if action == "evaluate":
-        evaluation = next((ROOT / "package").glob("*/run_comparison.py"))
-        args = [str(evaluation), "--runtime", str(runtime), "--output", str(output)]
-    else:
-        args = [str(runtime / "SCHOOL_GAME.py"), "--model", "step19_7"]
+    evaluation = next((ROOT / "package").glob("*/run_comparison.py"))
+    args = [str(evaluation), "--runtime", str(runtime), "--output", str(output)]
     env = dict(os.environ, HOME=str(workspace), USERPROFILE=str(workspace))
     return subprocess.call([sys.executable, "-X", "utf8", "-B", *args], cwd=stage, env=env)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("preflight", "check", "restore", "launch", "smoke", "evaluate"))
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--source-home", type=Path)
     parser.add_argument("--download-public", action="store_true")
     parser.add_argument("--output", type=Path, help="new output directory for evaluate")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.action != "restore" and (args.source_home or args.download_public):
         parser.error("download and source options only apply to restore")
     if (args.action == "evaluate") != bool(args.output):
@@ -185,19 +171,22 @@ def main():
     output = args.output.resolve() if args.output else None
     if output and (output.exists() or output.is_relative_to(ROOT.parent)):
         parser.error("choose a new evaluation output directory outside the Git checkout")
-    if args.action in ("launch", "evaluate") and not gpu_preflight():
+    if args.action in ("restore", "check", "launch"):
+        from prepare_v10_preview import run_preview
+
+        action = "prepare" if args.action == "restore" else args.action
+        try:
+            return run_preview(action, workspace, args.source_home.resolve() if args.source_home else None,
+                               args.download_public)
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"V10 runtime: {exc}\n")
+    if (workspace / "v10-preview-game").exists() or (workspace / "v10-epoch1-adapter").exists():
+        parser.error("historical V04 evaluation must use a separate workspace")
+    if not gpu_preflight():
         return 1
-    if not restore(workspace, args.source_home, args.download_public, args.action != "restore"):
+    if not restore(workspace, None, False, True):
         return 1
-    try:
-        if args.action in ("launch", "evaluate"):
-            return run_from_workspace(args.action, workspace, output)
-        if args.action == "check" and (workspace / "v07-game").exists():
-            verify_staged_game(workspace / "v07-game")
-    except (OSError, ValueError) as exc:
-        print(f"Runtime workspace verification failed: {exc}", file=sys.stderr)
-        return 1
-    return 0
+    return run_evaluation(workspace, output)
 
 
 if __name__ == "__main__":

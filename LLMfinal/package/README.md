@@ -1,6 +1,6 @@
 # 채점용 실행 패키지와 평가
 
-이 폴더는 **V07 게임 + V04 LIGHT**의 재현 자료입니다. 학교 서버 전용 경로를 직접 따라 하기보다 [공개 복원·실행 안내](../docs/reproduce.md)를 기준으로 실행합니다. [V10은 별도 게임 브랜치](https://github.com/HCG0313/LLMfinal-public/tree/game/v10-epoch1/LLMfinal)입니다.
+현재 기본 모델은 **V10 Epoch 1 / 그림자 Qwen3-4B Base**입니다. `Step19_게임_실행`은 기존 게임 엔진의 경로이며 모델 버전 표시가 아닙니다. [공개 복원·실행](../docs/reproduce.md) · [현재 모델과 학습 입력](../training/v10-epoch1/) · [V04 보존본](https://github.com/HCG0313/LLMfinal-public/tree/archive/v04-submission/LLMfinal).
 
 | 위치 | 내용 |
 | --- | --- |
