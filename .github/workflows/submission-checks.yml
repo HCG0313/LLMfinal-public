@@ -40,6 +40,38 @@ jobs:
       - name: Verify public B12 archive
         working-directory: LLMfinal
         run: python -X utf8 -B research/2026-12-14/B12/verify_public_b12.py
+      - name: Build and verify updated 22-slide presentation
+        working-directory: LLMfinal/presentation
+        run: |
+          python -m pip install python-pptx==1.0.2 Pillow==12.3.0
+          python -X utf8 -B build_v10_presentation.py --source final-presentation.pptx --output "${{ runner.temp }}/LLMfinal_V10_presentation_20261215.pptx"
+          python - <<'PY'
+          from pathlib import Path
+          from pptx import Presentation
+          import os, hashlib, zipfile
+          p = Path(os.environ["RUNNER_TEMP"]) / "LLMfinal_V10_presentation_20261215.pptx"
+          deck = Presentation(p)
+          assert len(deck.slides) == 22
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+          for slide in list(deck.slides)[8:20]:
+              assert sum(bool(getattr(s, "text", "").strip()) for s in slide.shapes) > 2
+              assert "https://github.com/HCG0313/LLMfinal-public" in slide.notes_slide.notes_text_frame.text
+          for slide in deck.slides:
+              for s in slide.shapes:
+                  assert s.left >= 0 and s.top >= 0 and s.left+s.width <= deck.slide_width+3 and s.top+s.height <= deck.slide_height+3
+          digest = hashlib.sha256(p.read_bytes()).hexdigest()
+          p.with_suffix(".pptx.sha256").write_text(digest+"  "+p.name+"\n", encoding="utf-8")
+          print("PRESENTATION_VERIFIED: 22 slides, 12 editable updated slides, valid ZIP and shape bounds; SHA-256", digest)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: v10-presentation-20261215
+          path: |
+            ${{ runner.temp }}/LLMfinal_V10_presentation_20261215.pptx
+            ${{ runner.temp }}/LLMfinal_V10_presentation_20261215.pptx.sha256
+          if-no-files-found: error
+          retention-days: 30
 
   cpu:
     name: CPU game and restore (${{ matrix.os }})

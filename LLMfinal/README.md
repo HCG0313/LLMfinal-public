@@ -19,7 +19,7 @@
 | 실행 데이터 | [사건 카탈로그](package/Step19_게임_실행/game_runtime/shareholder_v5/case_catalog.json) · [가상 재무제표](package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 자료](package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) | 게임에서 사용하는 실제 파일 |
 | 학습 코드·데이터·가중치 | [V10 학습 자료 안내](training/v10-epoch1/) · [공개 연구 ZIP](research/2026-12-14/B12/B12_public_evidence.zip) | 252문답·원본 학습 코드·체크포인트 포함. 소유자 백업에서 원본 선행 파일 82개 복원, 공개 원본 의존성은 남음 |
 | 평가 자료 | [V04 비교 평가](package/모델_평가/) · [B12 후속 실험](research/2026-12-14/B12/) · [B13 비교](../B13-RESEARCH-20261215.md) | 비교 조건·저장 응답·채점 자료 또는 공개 연구 요약 |
-| 발표 | [기말 발표 PPTX 22장](presentation/final-presentation.pptx) · [발표 안내](presentation/) | 학번을 제외한 기존 공개 사본. V10 후속 업데이트 미반영 |
+| 발표 | [기존 발표 PPTX 22장](presentation/final-presentation.pptx) · [V10 최신본 생성·다운로드 안내](presentation/) | 기존본 보존, 최신 22장 별도 생성. CPU·Chromium과 GPU 결과 구분 |
 | 검증 | [제출 검증 스크립트](verify_submission.py) · [실행 및 재현 절차](docs/reproduce.md) | 파일 확인, CPU 테스트, 새 GPU 실행을 분리 |
 | 출처·문제 해결 | [제3자 고지](docs/THIRD_PARTY_NOTICES.txt) · [개발 이력](docs/development-log.md) | 자체 산출물과 외부 구성요소, 확인된 오류와 남은 문제 구분 |
 

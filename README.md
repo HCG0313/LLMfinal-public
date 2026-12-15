@@ -98,7 +98,7 @@ GPU 한 작업에서 두 응답을 차례로 생성합니다. 기술 검사는 �
 | 코드·실행 데이터 | [실행 패키지](LLMfinal/package/) |
 | 학습 문답·가중치·코드 | [현재 V10 학습 안내](LLMfinal/training/v10-epoch1/) |
 | 데이터 목록·평가 | [데이터와 사용처](LLMfinal/docs/data-inventory.md) · [기존 V04 비교 평가](LLMfinal/package/모델_평가/) |
-| 발표 | [기말 발표 PPTX 22장](LLMfinal/presentation/final-presentation.pptx) (발표 당시 공개 사본, V10 후속 업데이트 미반영) |
+| 발표 | [기존 발표 22장](LLMfinal/presentation/final-presentation.pptx) · [V10 업데이트 생성·다운로드 안내](LLMfinal/presentation/) |
 | 연구 이력 | [B12 및 버전별 연구](LLMfinal/research/) · [B13 V12 비교](B13-RESEARCH-20261215.md) |
 
 <a href="LLMfinal/presentation/final-presentation.pptx"><img src="LLMfinal/presentation/presentation-cover.png" width="560" alt="기말 발표 표지: 투자 판단 비교를 위한 LLM 기반 멘토링 시스템"></a>
