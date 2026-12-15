@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from prepare_runtime import Asset, checked_copy, restore, run_from_workspace
+from prepare_runtime import Asset, checked_copy, main, restore, run_evaluation
 
 
 def digest(data):
@@ -44,23 +44,26 @@ class RuntimeTests(unittest.TestCase):
                 self.assertTrue(restore(target, None, False, True))
                 download.assert_not_called()
 
-    def test_launch_and_evaluation_use_isolated_home_and_runtime(self):
+    def test_historical_evaluation_uses_isolated_home_and_runtime(self):
         with TemporaryDirectory() as directory, patch("prepare_runtime.shutil.copytree"):
             home = Path(directory)
             runtime = home / "v07-game" / "game_runtime"
             output = home / "new-evaluation"
-            for action in ("launch", "evaluate"):
-                with patch("prepare_runtime.subprocess.call", return_value=0) as run:
-                    self.assertEqual(run_from_workspace(action, home, output), 0)
-                    args = run.call_args
-                    self.assertEqual(args.kwargs["env"]["HOME"], str(home))
-                    self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
-                    self.assertEqual(args.kwargs["cwd"], runtime.parent)
-                    command = args.args[0]
-                    if action == "evaluate":
-                        self.assertEqual(command[-4:], ["--runtime", str(runtime), "--output", str(output)])
-                    else:
-                        self.assertEqual(command[-3:], [str(runtime / "SCHOOL_GAME.py"), "--model", "step19_7"])
+            with patch("prepare_runtime.subprocess.call", return_value=0) as run:
+                self.assertEqual(run_evaluation(home, output), 0)
+            args = run.call_args
+            self.assertEqual(args.kwargs["env"]["HOME"], str(home))
+            self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
+            self.assertEqual(args.kwargs["cwd"], runtime.parent)
+            self.assertEqual(args.args[0][-4:], ["--runtime", str(runtime), "--output", str(output)])
+
+    def test_default_actions_route_to_v10(self):
+        with TemporaryDirectory() as directory, patch("prepare_v10_preview.run_preview", return_value=0) as preview:
+            work = Path(directory).resolve()
+            for command, action in (("restore", "prepare"), ("check", "check"), ("launch", "launch")):
+                with self.subTest(command=command):
+                    self.assertEqual(main([command, "--workspace", str(work)]), 0)
+                    preview.assert_called_with(action, work, None, False)
 
 
 if __name__ == "__main__":

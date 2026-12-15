@@ -1,6 +1,6 @@
 # LLMfinal
 
-> 이 브랜치는 **V10 Epoch 1 게임 연결 연구용**입니다. [교수님 채점용 main/LLMfinal](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal)은 변경하지 않았습니다. [학교 GPU 검증 순서](LLMfinal/research/v10-game-preview/README.md)
+> 이 브랜치에서는 **게임을 실행하면 V10 Epoch 1이 기본으로 로드**됩니다. 그림자 멘토는 Qwen3-4B Base입니다. [게임 설치·실행 및 학교 GPU 검증](LLMfinal/research/v10-game-preview/README.md) · [변경하지 않은 교수님 채점용 main/LLMfinal](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal)
 
 ## 두 명의 멘토
 
@@ -10,7 +10,7 @@
 
 [채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [날짜별 오류 해결](#날짜별-오류-해결)
 
-**채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** 최신 연구에서 선택한 **V10 Epoch 1**은 별도 API로 검증한 후보이며 기본 게임에 배포하지 않았습니다. [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
+**채점용 main은 V07 + V04 LIGHT 그대로입니다.** 이 브랜치만 V10을 기본으로 사용합니다. 로컬 테스트는 GPU 추론과 구분되며, 두 실제 답변에서 가상 계좌 반영까지의 GPU 통합 확인은 아직 남아 있습니다. [B13과 V12 비교 근거](https://github.com/HCG0313/LLMfinal-public/blob/main/B13-RESEARCH-20261215.md)
 
 ## 수업 제출 자료
 
@@ -57,7 +57,7 @@ python -X utf8 -B verify_submission.py
 | 실행 목적 | 필요 환경 | 확인할 수 있는 것 |
 | --- | --- | --- |
 | [CPU 게임·API 테스트](LLMfinal/docs/reproduce.md#2-cpu에서-게임과-api-재현) | Python 3.12, CPU용 PyTorch | 실제 앱의 웹 파일·재무 API 확인, 테스트 답변으로 시연 3개 사건의 거래·결과 집계 확인 |
-| [실제 V07 게임 실행](LLMfinal/docs/reproduce.md#3-실제-v07-게임-실행) | Python 3.12, NVIDIA CUDA, 공개 모델 약 11 GB | 모델을 복원하고 실제 두 멘토 답변과 가상 거래 실행 |
+| [V10 기본 게임 실행](LLMfinal/research/v10-game-preview/README.md) | Python 3.12, NVIDIA CUDA/BF16, 공개 모델 약 11 GB | V10과 그림자 기본 모델을 복원해 두 멘토와 가상 거래를 검증 |
 | [B12 저장 결과 확인](LLMfinal/research/2026-12-14/B12/#로컬에서-확인하기) | Python 3.11 이상 | 후속 실험의 공개 데이터·체크포인트·API 기록 확인 |
 
 ## 게임 실행 구조

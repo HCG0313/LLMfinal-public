@@ -2,10 +2,11 @@ from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from prepare_v10_preview import ROOT, extract_adapter, prepare_stage, validate_adapter
+from prepare_v10_preview import ROOT, extract_adapter, prepare_stage, run_preview, validate_adapter
 from v10_preview import PINS, V10_ARM, V10_NAME, V10_PORT
 
 
@@ -31,6 +32,19 @@ class V10PreviewTests(unittest.TestCase):
         (stage / "game_runtime" / "v10_preview.py").write_bytes(b"stale")
         with self.assertRaisesRegex(ValueError, "source files differ"):
             prepare_stage(self.work)
+
+    def test_default_launch_refuses_missing_adapter_even_with_cuda(self):
+        with (patch("prepare_v10_preview.gpu_preflight", return_value=True),
+              patch("prepare_v10_preview.launch") as launch):
+            with self.assertRaisesRegex(ValueError, "Missing or unsafe V10 file"):
+                run_preview("launch", self.work)
+        launch.assert_not_called()
+
+    def test_check_does_not_recreate_a_missing_runtime(self):
+        extract_adapter(self.archive, self.work / "v10-epoch1-adapter")
+        with self.assertRaisesRegex(ValueError, "runtime is missing"):
+            run_preview("check", self.work)
+        self.assertFalse((self.work / "v10-preview-game").exists())
 
     def test_research_app_requires_explicit_arm_and_isolated_origin(self):
         from SCHOOL_GAME import SchoolGame, create_app

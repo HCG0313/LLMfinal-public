@@ -1,4 +1,4 @@
-"""Restore pinned V07 assets without changing the submitted files."""
+"""Run the V10 game; retain the pinned V04 evaluation for historical comparison."""
 
 import argparse
 from dataclasses import dataclass
@@ -134,28 +134,25 @@ def gpu_preflight():
     return True
 
 
-def run_from_workspace(action, workspace, output=None):
+def run_evaluation(workspace, output):
     stage = workspace / "v07-game"
     if not stage.exists():
         shutil.copytree(STAGE, stage, ignore=shutil.ignore_patterns("__pycache__"))
     runtime = stage / "game_runtime"
-    if action == "evaluate":
-        evaluation = next((ROOT / "package").glob("*/run_comparison.py"))
-        args = [str(evaluation), "--runtime", str(runtime), "--output", str(output)]
-    else:
-        args = [str(runtime / "SCHOOL_GAME.py"), "--model", "step19_7"]
+    evaluation = next((ROOT / "package").glob("*/run_comparison.py"))
+    args = [str(evaluation), "--runtime", str(runtime), "--output", str(output)]
     env = dict(os.environ, HOME=str(workspace), USERPROFILE=str(workspace))
     return subprocess.call([sys.executable, "-X", "utf8", "-B", *args], cwd=stage, env=env)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("preflight", "check", "restore", "launch", "smoke", "evaluate"))
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--source-home", type=Path)
     parser.add_argument("--download-public", action="store_true")
     parser.add_argument("--output", type=Path, help="new output directory for evaluate")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.action != "restore" and (args.source_home or args.download_public):
         parser.error("download and source options only apply to restore")
     if (args.action == "evaluate") != bool(args.output):
@@ -173,11 +170,22 @@ def main():
     output = args.output.resolve() if args.output else None
     if output and (output.exists() or output.is_relative_to(ROOT.parent)):
         parser.error("choose a new evaluation output directory outside the Git checkout")
-    if args.action in ("launch", "evaluate") and not gpu_preflight():
+    if args.action in ("restore", "check", "launch"):
+        from prepare_v10_preview import run_preview
+
+        action = "prepare" if args.action == "restore" else args.action
+        try:
+            return run_preview(action, workspace, args.source_home.resolve() if args.source_home else None,
+                               args.download_public)
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"V10 runtime: {exc}\n")
+    if (workspace / "v10-preview-game").exists() or (workspace / "v10-epoch1-adapter").exists():
+        parser.error("historical V04 evaluation must use a separate workspace")
+    if not gpu_preflight():
         return 1
-    if not restore(workspace, args.source_home, args.download_public, args.action != "restore"):
+    if not restore(workspace, None, False, True):
         return 1
-    return run_from_workspace(args.action, workspace, output) if args.action in ("launch", "evaluate") else 0
+    return run_evaluation(workspace, output)
 
 
 if __name__ == "__main__":
