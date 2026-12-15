@@ -1,6 +1,8 @@
 """Accounting oracles and API contracts; model inference is verified separately."""
 import copy,json,sys,threading,time,unittest,uuid
 import itertools
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT/'shareholder_v5'))
 from investment_game import Game,GameError,D
@@ -292,6 +294,110 @@ class ApiTests(unittest.TestCase):
   self.assertEqual(s['phase'],'complete');self.assertEqual(s['profile']['label'],'공격적 선택 우세');self.assertEqual(s['profile']['buy_count'],2)
 
 class ProgressApiTests(unittest.TestCase):
+ def isolated_api(self,service):
+  directory=self.enterContext(TemporaryDirectory())
+  game=Game(directory);lock=threading.Lock();state={'v5':service}
+  app=FastAPI();install(app,state,lambda *args:None,lock,game)
+  return self.enterContext(TestClient(app)),game,lock,state
+ def begin_session(self,client):
+  sid=client.post('/api/duel/new',json={}).json()['id']
+  return client.post('/api/duel/begin',json={'session_id':sid}).json()
+ def mentor_request(self,s,rid=None,question=''):
+  return {'session_id':s['id'],'event_id':s['event']['id'],'request_id':rid or uuid.uuid4().hex,'question':question}
+ def finish_worker(self,lock):
+  self.assertTrue(lock.acquire(timeout=5),'worker did not release GPU lock')
+  lock.release()
+ def test_busy_other_session_preserves_ready_opinion_and_ack(self):
+  started=threading.Event();release=threading.Event()
+  class Service:
+   def __init__(self):self.calls=0
+   def analyze(self,*args,**kw):
+    self.calls+=1
+    if self.calls==2:started.set();release.wait(5)
+    return opposed_fixture()
+  service=Service();client,game,lock,state=self.isolated_api(service)
+  a=self.begin_session(client);b=self.begin_session(client)
+  client.post('/api/duel/mentors',json=self.mentor_request(a)).raise_for_status();self.finish_worker(lock)
+  for role in ('buffett','shadow'):
+   client.post('/api/duel/ack',json={'session_id':a['id'],'event_id':a['event']['id'],'role':role}).raise_for_status()
+  before=game.path(a['id']).read_bytes()
+  try:
+   client.post('/api/duel/mentors',json=self.mentor_request(b)).raise_for_status();self.assertTrue(started.wait(3))
+   response=client.post('/api/duel/mentors',json=self.mentor_request(a,question='다른 질문'))
+   self.assertEqual(response.status_code,409);self.assertEqual(game.path(a['id']).read_bytes(),before)
+   self.assertEqual(service.calls,2)
+  finally:release.set();self.finish_worker(lock)
+  self.assertEqual(game.load(b['id'])['mentor_job']['status'],'ready')
+ def test_same_request_replays_but_conflicting_running_request_fails(self):
+  started=threading.Event();release=threading.Event()
+  class Service:
+   calls=0
+   def analyze(self,*args,**kw):
+    self.calls+=1;started.set();release.wait(5);return opposed_fixture()
+  service=Service();client,game,lock,state=self.isolated_api(service);s=self.begin_session(client);req=self.mentor_request(s)
+  try:
+   client.post('/api/duel/mentors',json=req).raise_for_status();self.assertTrue(started.wait(3))
+   before=game.path(s['id']).read_bytes()
+   self.assertEqual(client.post('/api/duel/mentors',json=req).status_code,200)
+   self.assertEqual(client.post('/api/duel/mentors',json=req|{'question':'다른 질문'}).status_code,409)
+   self.assertEqual(client.post('/api/duel/mentors',json=self.mentor_request(s)).status_code,409)
+   self.assertEqual(game.path(s['id']).read_bytes(),before);self.assertEqual(service.calls,1)
+  finally:release.set();self.finish_worker(lock)
+ def test_thread_start_failure_releases_lock_and_allows_retry(self):
+  class Service:
+   def analyze(self,*args,**kw):return opposed_fixture()
+  client,game,lock,state=self.isolated_api(Service());s=self.begin_session(client)
+  with patch('investment_api.Thread') as thread:
+   thread.return_value.start.side_effect=RuntimeError('fixture start failure')
+   response=client.post('/api/duel/mentors',json=self.mentor_request(s))
+  self.assertEqual(response.status_code,200);job=response.json()['mentor_job']
+  self.assertEqual(job['status'],'error');self.assertIsNone(job['active_role']);self.finish_worker(lock)
+  client.post('/api/duel/mentors',json=self.mentor_request(s)).raise_for_status();self.finish_worker(lock)
+  self.assertEqual(game.load(s['id'])['mentor_job']['status'],'ready')
+ def test_stale_worker_cannot_replace_nonrunning_job_even_with_same_token(self):
+  for fail in (False,True):
+   with self.subTest(fail=fail):
+    started=threading.Event();release=threading.Event()
+    class Service:
+     def analyze(self,case,reason,response_format,on_progress):
+      started.set();release.wait(5);on_progress(opposed_fixture())
+      if fail:raise RuntimeError('late failure')
+      return opposed_fixture()
+    client,game,lock,state=self.isolated_api(Service());s=self.begin_session(client)
+    try:
+     client.post('/api/duel/mentors',json=self.mentor_request(s)).raise_for_status();self.assertTrue(started.wait(3))
+     def supersede(saved):
+      saved['mentor_job'].update(status='error',error='newer state',active_role=None);saved['revision']+=1
+     expected=game.mutate(s['id'],supersede)
+    finally:release.set();self.finish_worker(lock)
+    self.assertEqual(game.load(s['id']),expected)
+ def test_generation_failure_clears_active_role_and_releases_lock(self):
+  class Service:
+   def __init__(self):self.calls=0
+   def analyze(self,*args,**kw):
+    self.calls+=1
+    if self.calls==1:raise RuntimeError('fixture inference failure')
+    return opposed_fixture()
+  client,game,lock,state=self.isolated_api(Service());s=self.begin_session(client)
+  client.post('/api/duel/mentors',json=self.mentor_request(s)).raise_for_status();self.finish_worker(lock)
+  job=game.load(s['id'])['mentor_job'];self.assertEqual(job['status'],'error');self.assertIsNone(job['active_role']);self.assertGreaterEqual(job['elapsed_seconds'],0)
+  self.assertEqual(game.load(s['id'])['seen'],[])
+  client.post('/api/duel/mentors',json=self.mentor_request(s)).raise_for_status();self.finish_worker(lock)
+  self.assertEqual(game.load(s['id'])['mentor_job']['status'],'ready')
+ def test_queued_worker_uses_admitted_service_snapshot(self):
+  class Service:
+   calls=0
+   def analyze(self,*args,**kw):
+    self.calls+=1;return opposed_fixture()
+  original=Service();replacement=Service();client,game,lock,state=self.isolated_api(original);s=self.begin_session(client)
+  def swap_service(**kw):
+   state['v5']=replacement
+   return threading.Thread(**kw)
+  with patch('investment_api.Thread',side_effect=swap_service):
+   client.post('/api/duel/mentors',json=self.mentor_request(s)).raise_for_status()
+  self.finish_worker(lock)
+  self.assertEqual(original.calls,1);self.assertEqual(replacement.calls,0)
+  self.assertEqual(game.load(s['id'])['mentor_job']['status'],'ready')
  def test_partial_opinion_visible_but_trading_and_ack_blocked(self):
   started=threading.Event();release=threading.Event();game=Game(ROOT/'investment_test_data'/uuid.uuid4().hex)
   class ProgressiveFake:

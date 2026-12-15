@@ -1,5 +1,6 @@
 """Authenticated game routes and serialized real dual-mentor generation."""
-import threading,time,uuid
+import time,uuid
+from threading import Thread
 from typing import Literal
 from fastapi import Request
 from fastapi.responses import JSONResponse
@@ -34,6 +35,9 @@ class Choice(Session):
 class Advance(Session):
  revision:int=Field(ge=0)
 
+class JobConflict(GameError):
+ pass
+
 def install(app,state,auth,gpu_lock,game=None):
  game=game or Game()
  game.recover_interrupted_jobs()
@@ -48,41 +52,62 @@ def install(app,state,auth,gpu_lock,game=None):
    if previous:
     if previous!={'event_id':eid,'reason':reason}:raise GameError('같은 요청 번호에 다른 입력을 보낼 수 없습니다.')
     return s
-   if s['mentor_job']['status']=='running':return s
-   if not state.get('v5'):
-    s['mentor_job']={'status':'not_requested','error':'로컬 LLM을 준비 중입니다. 연결 후 다시 생성해 주세요.'};game.save(s);return s
-   if not gpu_lock.acquire(blocking=False):
-    s['mentor_job']={'status':'not_requested','error':'다른 의견을 생성 중입니다. 잠시 뒤 다시 생성해 주세요.'};game.save(s);return s
+   if s['mentor_job']['status']=='running':raise JobConflict('현재 사건의 의견을 생성 중입니다. 완료 후 다시 요청해 주세요.')
+   def unavailable(message):
+    # Preserve a completed opinion and its acknowledgements on rejected regeneration.
+    if s['mentor_job']['status']=='ready':raise JobConflict(message)
+    job={'status':'not_requested','error':message}
+    if s['mentor_job']!=job or s['seen']:
+     s['mentor_job']=job;s['seen']=[];s['revision']+=1;game.save(s)
+    return s
+   service=state.get('v5')
+   if not service:return unavailable('로컬 LLM을 준비 중입니다. 연결 후 다시 생성해 주세요.')
+   if not gpu_lock.acquire(blocking=False):return unavailable('다른 의견을 생성 중입니다. 잠시 뒤 다시 생성해 주세요.')
    try:
-    case=game.llm_case(s);token=uuid.uuid4().hex;s['mentor_requests'][rid]={'event_id':eid,'reason':reason};s['seen']=[];s['mentor_job']={'status':'running','token':token,'request_id':rid,'event_id':eid,'decision_day':s['day'],'reason':reason,'started_at':time.time(),'active_role':'buffett'};s['revision']+=1;game.save(s)
+    case=game.llm_case(s);token=uuid.uuid4().hex;decision_day=s['day'];event_index=s['event_index'];started=time.monotonic()
+    s['mentor_requests'][rid]={'event_id':eid,'reason':reason};s['seen']=[];s['mentor_job']={'status':'running','token':token,'request_id':rid,'event_id':eid,'decision_day':decision_day,'reason':reason,'started_at':time.time(),'active_role':'buffett'};s['revision']+=1;game.save(s)
    except BaseException:gpu_lock.release();raise
+  def current(saved):
+   job=saved['mentor_job']
+   return (job.get('token')==token and job.get('status')=='running'
+           and job.get('request_id')==rid and job.get('event_id')==eid
+           and job.get('decision_day')==decision_day and saved['day']==decision_day
+           and saved['event_index']==event_index and saved['phase']=='debate'
+           and game.event(saved)['id']==eid)
+  def failed(saved,message):
+   if current(saved):
+    saved['mentor_job'].update(status='error',error=message,active_role=None,elapsed_seconds=round(time.monotonic()-started,2))
+    saved['seen']=[];saved['revision']+=1
   def run():
    try:
     def progress(update):
      def apply_progress(saved):
-      if saved['mentor_job'].get('token')==token and saved['mentor_job']['status']=='running':
+      if current(saved):
        saved['mentor_job'].update(result=update,active_role=update.get('active_role'));saved['revision']+=1
      game.mutate(sid,apply_progress)
-    result=state['v5'].analyze(case,reason,response_format='problem_opinion',on_progress=progress)
+    result=service.analyze(case,reason,response_format='problem_opinion',on_progress=progress)
     result['response_format']='problem_opinion'
     result['opposition']=opposition_status(result)
     complete=result['actual_llm_generations']>=2 and result['opposition']['passed']
     def apply(s):
-     if s['mentor_job'].get('token')==token:
+     if current(s):
       failures=[role+': '+', '.join(m.get('validation',{}).get('issues',[])) for role,m in result.get('mentors',{}).items() if m and not m.get('validation',{}).get('technical_checks_passed')]
       failures+=list(result.get('runtime_errors',{}).values())
-      s['mentor_job'].update(status='ready' if complete else 'error',result=result,active_role=None,elapsed_seconds=round(time.time()-s['mentor_job']['started_at'],2),error=None if complete else '의견 생성 검사에 실패했습니다. '+('; '.join(failures) or '두 멘토의 의견 생성이 완료되지 않았습니다.')+' 다시 생성해 주세요.');s['revision']+=1
+      s['mentor_job'].update(status='ready' if complete else 'error',result=result,active_role=None,elapsed_seconds=round(time.monotonic()-started,2),error=None if complete else '의견 생성 검사에 실패했습니다. '+('; '.join(failures) or '두 멘토의 의견 생성이 완료되지 않았습니다.')+' 다시 생성해 주세요.');s['revision']+=1
     game.mutate(sid,apply)
    except Exception as exc:
-    def fail(s):
-     if s['mentor_job'].get('token')==token:s['mentor_job'].update(status='error',error=str(exc));s['revision']+=1
-    game.mutate(sid,fail)
+    game.mutate(sid,lambda saved:failed(saved,str(exc)))
    finally:gpu_lock.release()
-  threading.Thread(target=run,daemon=True,name='investment-mentors').start()
+  try:
+   Thread(target=run,daemon=True,name='investment-mentors').start()
+  except Exception:
+   try:
+    return game.mutate(sid,lambda saved:failed(saved,'멘토 작업을 시작하지 못했습니다. 다시 생성해 주세요.'))
+   finally:gpu_lock.release()
   return s
  def answer(action):
   try:return action()
-  except GameError as exc:return JSONResponse({'error':str(exc)},status_code=409 if '같은 요청' in str(exc) or '최신' in str(exc) else 400)
+  except GameError as exc:return JSONResponse({'error':str(exc)},status_code=409 if isinstance(exc,JobConflict) or '같은 요청' in str(exc) or '최신' in str(exc) else 400)
  @app.get('/api/model')
  def model():
   return {'status':'ready' if state.get('v5') else ('error' if state.get('error') else 'loading'),'model':state.get('label','Qwen3-4B · 가치 중심 LoRA / 그림자 기본 모델'),'active_role_models':getattr(state.get('v5'),'loaded',{}),'experimental':True,'mode':'integrated_investment','detail':state.get('status','')}
