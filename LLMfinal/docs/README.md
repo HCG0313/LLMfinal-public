@@ -8,3 +8,5 @@
 - [Hybrid RAG 검색과 근거 전달](architecture.md#현재-게임의-hybrid-rag-검색) · [금융 계산](architecture.md#금융-계산과-모델-입력의-분리) · [모델 평가](architecture.md#모델-평가-구조): 실제 코드와 연구 기록에 기반한 흐름도.
 - [12월 15일 재현 기록](reproduction-audit-20261215.md): 기존 V04 실행본의 공개 복제 및 CPU 검증. V10의 새 GPU 검증으로 해석하지 않습니다.
 - [V04 제출본의 보존 감사](submission-check-20261215.md) · [공개 Issues](https://github.com/HCG0313/LLMfinal-public/issues) · [제3자 자료 고지](THIRD_PARTY_NOTICES.txt).
+
+12월 10일의 세부 체크리스트는 [정리 전 커밋](https://github.com/HCG0313/LLMfinal-public/tree/a9b3643c72fd1c1da50c878c46d5ad09f8693f1a/LLMfinal/docs/review-20261210)에 보존합니다. 현재 상태는 실행 안내와 개발 이력으로 확인하세요.

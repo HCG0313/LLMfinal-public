@@ -1,13 +1,15 @@
-# 채점용 실행 패키지와 평가
+# 게임 코드와 실행 데이터
 
-현재 기본 모델은 **V10 Epoch 1 / 그림자 Qwen3-4B Base**입니다. `Step19_게임_실행`은 기존 게임 엔진의 경로이며 모델 버전 표시가 아닙니다. [공개 복원·실행](../docs/reproduce.md) · [현재 모델과 학습 입력](../training/v10-epoch1/) · [V04 보존본](https://github.com/HCG0313/LLMfinal-public/tree/archive/v04-submission/LLMfinal).
+현재 제출 게임은 **가치 중심 V10 Epoch 1 / 그림자 Qwen3-4B Base**를 사용합니다. `Step19_게임_실행`은 기존 게임 엔진 경로이며 멘토 모델의 버전명이 아닙니다.
 
-| 위치 | 내용 |
+| 역할 | 파일 |
 | --- | --- |
-| [게임 실행 파일](Step19_게임_실행/) | 웹·API, 사건과 재무 데이터, 시장 입력, 검색 근거 및 모델 핀 |
-| [모델 비교 평가](모델_평가/) | 동일 입력에서 얻은 저장 답변, 채점 자료와 비교 코드 |
-| [데이터 단계 안내](Step15_데이터/) · [모델 계보](Step16_18_19_모델/) · [금융 계산](Step17_금융_계산/) | 현재 실제 파일로 연결되는 안내 문서 (원본 Gate2 기록은 별도 보존) |
-| [파일 결합 대장](파일_결합_대장.md) | 현재 제출 자료와 과거 결합 기록의 구분 |
-| [SHA256.json](SHA256.json) | 제출 게임·평가 파일의 검증 목록 |
+| 게임 실행과 모델 로드 | [SCHOOL_GAME.py](Step19_게임_실행/game_runtime/SCHOOL_GAME.py) · [V10 가중치 검사](Step19_게임_실행/game_runtime/v10_preview.py) |
+| 웹 화면과 사용자 선택 | [웹 UI](Step19_게임_실행/game_runtime/web/) · [API](Step19_게임_실행/game_runtime/investment_api.py) · [가상 계좌](Step19_게임_실행/game_runtime/investment_game.py) |
+| 재무 계산과 참고 근거 검색 | [금융 계산](Step19_게임_실행/game_runtime/finance_runtime/) · [검색](Step19_게임_실행/game_runtime/rag_runtime/) · [입력 데이터 목록](../docs/data-inventory.md) |
+| 기존 V04 비교의 코드와 결과 | [비교 보고서](모델_평가/MODEL_EVALUATION.md) · [저장 응답](모델_평가/actual_comparison.json) · [재채점 코드](모델_평가/score_comparison.py) |
+| 파일 무결성 | [제출 패키지 해시](SHA256.json) · [게임 실행 매니페스트](Step19_게임_실행/MANIFEST.json) |
 
-실행 패키지의 [원본 기록](Step19_게임_실행/ORIGINAL_MANIFEST.json)과 [현재 실행 매니페스트](Step19_게임_실행/MANIFEST.json)는 구분합니다. 저장 답변의 재채점은 `python -X utf8 -B verify_submission.py`로 확인하며 실제 멘토 답변을 새로 생성하는 단계와는 별개입니다.
+[현재 실행과 재현](../docs/reproduce.md) · [학습 데이터와 가중치](../training/v10-epoch1/) · [시스템 구조](../docs/architecture.md)
+
+기존 결합 대장과 단계별 안내는 [정리 전 커밋](https://github.com/HCG0313/LLMfinal-public/tree/a9b3643c72fd1c1da50c878c46d5ad09f8693f1a/LLMfinal/package)에 보존합니다. 실제 실행·평가 파일과 원본 매니페스트는 유지했습니다.

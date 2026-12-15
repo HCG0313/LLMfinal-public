@@ -1,8 +1,8 @@
 """Read-only syntax and local-link checks for the tracked submission.
 
 The link checker supports inline Markdown links/images and quoted HTML href/src
-in current entry-point documents. It is not a full Markdown renderer and does
-not fetch external URLs. Historical audit snapshots are not link-checked.
+in tracked Markdown documents. It is not a full Markdown renderer and does
+not fetch external URLs.
 """
 import json
 import posixpath
@@ -21,12 +21,14 @@ DOCS = (
     "LLMfinal/docs/architecture.md",
     "LLMfinal/docs/data-inventory.md",
     "LLMfinal/docs/development-log.md",
+    "LLMfinal/package/README.md",
     "LLMfinal/presentation/README.md",
     "LLMfinal/training/README.md",
     "LLMfinal/training/v10-epoch1/README.md",
     "LLMfinal/research/README.md",
     "LLMfinal/research/v10-game-preview/README.md",
     "LLMfinal/research/2026-12-14/B12/README.md",
+    "LLMfinal/research/2026-12-15/B13.md",
 )
 FENCE = re.compile(r"^\s{0,3}(" + chr(96) + r"{3,}|~{3,})")
 INLINE = re.compile(r"\]\(([^)\n]+)\)|(?:href|src)=[\"']([^\"']+)[\"']")
@@ -115,10 +117,11 @@ def main():
                 counts["JSON"] += 1
         except (OSError, UnicodeError, ValueError, SyntaxError) as exc:
             errors.append(f"{name}: {exc}")
-    links, link_errors = check_links(ROOT, files, DOCS)
+    docs = sorted(set(DOCS) | {name for name in files if name.lower().endswith(".md")})
+    links, link_errors = check_links(ROOT, files, docs)
     errors.extend(link_errors)
     print(f"Parsed {counts['Python']} Python files and {counts['JSON']} JSON files.")
-    print(f"Checked {links} local links in {len(DOCS)} current documents.")
+    print(f"Checked {links} local links in {len(docs)} tracked Markdown documents.")
     if errors:
         for error in errors:
             print(f"FAIL: {error}")

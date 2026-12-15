@@ -87,7 +87,7 @@
 - **R · 결과:** 기존 6문항의 의미 점수는 Base 16/18, V04 10/18로 오히려 하락했습니다. 별도의 B12 판단 라벨은 V04 8/16 → V10 E1 15/16, 대조쌍은 2/8 → 7/8이었습니다. B13에서는 V12의 신규 합성 상황 판단이 V10과 같은 5/16이고 수치 일치는 2/7 → 1/7이어서 현재 기본 모델로 채택하지 않았습니다.
 - **한계:** 초기 비교는 내부 단일 평가자·6문항이며 후속 판단 라벨과 같은 지표가 아닙니다. V10/V11 전체 의미 채점과 독립 검수는 완료되지 않았습니다. [#2](https://github.com/HCG0313/LLMfinal-public/issues/2), [#11](https://github.com/HCG0313/LLMfinal-public/issues/11)은 열려 있습니다.
 
-**근거:** [평가 보고서](../package/모델_평가/MODEL_EVALUATION.md) · [루브릭](../package/모델_평가/RUBRIC.md) · [실제 답변](../package/모델_평가/actual_comparison.json) · [비교 실행 코드](../package/모델_평가/run_comparison.py) · [B12 연구 보고](../research/2026-12-14/B12/B12_FINAL_RESULTS_20261214.md) · [B13 비교](../../B13-RESEARCH-20261215.md).
+**근거:** [평가 보고서](../package/모델_평가/MODEL_EVALUATION.md) · [루브릭](../package/모델_평가/RUBRIC.md) · [실제 답변](../package/모델_평가/actual_comparison.json) · [비교 실행 코드](../package/모델_평가/run_comparison.py) · [B12 연구 보고](../research/2026-12-14/B12/B12_FINAL_RESULTS_20261214.md) · [B13 비교](../research/2026-12-15/B13.md).
 
 ### 2. 금융 수치 오류
 
