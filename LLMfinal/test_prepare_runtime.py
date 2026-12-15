@@ -3,6 +3,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import io
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -45,22 +46,60 @@ class RuntimeTests(unittest.TestCase):
                 download.assert_not_called()
 
     def test_launch_and_evaluation_use_isolated_home_and_runtime(self):
-        with TemporaryDirectory() as directory, patch("prepare_runtime.shutil.copytree"):
+        with TemporaryDirectory() as directory:
             home = Path(directory)
             runtime = home / "v07-game" / "game_runtime"
             output = home / "new-evaluation"
-            for action in ("launch", "evaluate"):
-                with patch("prepare_runtime.subprocess.call", return_value=0) as run:
-                    self.assertEqual(run_from_workspace(action, home, output), 0)
-                    args = run.call_args
-                    self.assertEqual(args.kwargs["env"]["HOME"], str(home))
-                    self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
-                    self.assertEqual(args.kwargs["cwd"], runtime.parent)
-                    command = args.args[0]
-                    if action == "evaluate":
-                        self.assertEqual(command[-4:], ["--runtime", str(runtime), "--output", str(output)])
-                    else:
-                        self.assertEqual(command[-3:], [str(runtime / "SCHOOL_GAME.py"), "--model", "step19_7"])
+            source = self.make_stage(home)
+            with patch("prepare_runtime.STAGE", source):
+                for action in ("launch", "evaluate"):
+                    with patch("prepare_runtime.subprocess.call", return_value=0) as run:
+                        self.assertEqual(run_from_workspace(action, home, output), 0)
+                        args = run.call_args
+                        self.assertEqual(args.kwargs["env"]["HOME"], str(home))
+                        self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
+                        self.assertEqual(args.kwargs["cwd"], runtime.parent)
+                        command = args.args[0]
+                        if action == "evaluate":
+                            self.assertEqual(command[-4:], ["--runtime", str(runtime), "--output", str(output)])
+                        else:
+                            self.assertEqual(command[-3:], [str(runtime / "SCHOOL_GAME.py"), "--model", "step19_7"])
+
+    def make_stage(self, home):
+        source = home / "source-stage"
+        script = source / "game_runtime" / "SCHOOL_GAME.py"
+        script.parent.mkdir(parents=True)
+        script.write_bytes(b"# pinned")
+        (source / "MANIFEST.json").write_text(
+            json.dumps({"game_runtime/SCHOOL_GAME.py": digest(b"# pinned")}), encoding="utf-8")
+        return source
+
+    def test_reused_stage_with_old_manifest_is_not_launched_or_overwritten(self):
+        with TemporaryDirectory() as directory:
+            home = Path(directory)
+            source = self.make_stage(home)
+            staged = home / "v07-game"
+            staged.mkdir()
+            manifest = staged / "MANIFEST.json"
+            manifest.write_bytes(b"{}")
+            with patch("prepare_runtime.STAGE", source), patch("prepare_runtime.subprocess.call") as run:
+                with self.assertRaisesRegex(ValueError, "manifest differs"):
+                    run_from_workspace("launch", home)
+                run.assert_not_called()
+            self.assertEqual(manifest.read_bytes(), b"{}")
+
+    def test_reused_stage_with_changed_file_is_not_evaluated(self):
+        with TemporaryDirectory() as directory:
+            home = Path(directory)
+            source = self.make_stage(home)
+            with patch("prepare_runtime.STAGE", source), patch("prepare_runtime.subprocess.call") as run:
+                run.return_value = 0
+                run_from_workspace("launch", home)
+                (home / "v07-game/game_runtime/SCHOOL_GAME.py").write_bytes(b"# changed")
+                run.reset_mock()
+                with self.assertRaisesRegex(ValueError, "file missing or changed"):
+                    run_from_workspace("evaluate", home, home / "new-evaluation")
+                run.assert_not_called()
 
 
 if __name__ == "__main__":

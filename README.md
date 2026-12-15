@@ -6,7 +6,7 @@
 
 **홍찬기 · LLM 기말 프로젝트** | 학습 데이터 구성, 멘토 추가학습과 비교 평가, 게임 API 연동 및 실행 검증을 담당했습니다.
 
-[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [날짜별 오류 해결](#날짜별-오류-해결)
+[채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [최종 제출 점검](LLMfinal/docs/submission-check-20261215.md) · [날짜별 오류 해결](#날짜별-오류-해결)
 
 **채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** V10 Epoch 1은 별도 게임 연결 실험, V12 Epoch 1은 B13에서 새로 학습한 비교 후보입니다. 두 모델 모두 채점용 게임에 배포하지 않았습니다. [B13 후속 연구 결과](B13-RESEARCH-20261215.md) · [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
 
@@ -40,7 +40,7 @@
 | 2026-12-14 | [#11 V10 금융 계산 오류](https://github.com/HCG0313/LLMfinal-public/issues/11) | 판단 라벨은 개선됐지만 모델 자체 수치 일치는 2/7이어서 이슈를 열어 두었습니다. |
 | 2026-12-15 | [#12 제출 링크 접근 문제](https://github.com/HCG0313/LLMfinal-public/issues/12) | 공개 제출 사본을 마련하고 로그인 없이 채점 폴더와 PPT를 열 수 있음을 확인했습니다. |
 
-[날짜순 이슈 목록 12건](LLMfinal/docs/development-log.md) · [해결 8건](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue+is%3Aclosed) · [추가 검증 4건](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue+is%3Aopen)
+[날짜순 이슈 목록](LLMfinal/docs/development-log.md) · [해결 기록](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue+is%3Aclosed) · [추가 검증](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue+is%3Aopen)
 
 ## 실행 및 재현
 

@@ -134,10 +134,22 @@ def gpu_preflight():
     return True
 
 
+def verify_staged_game(stage):
+    reference = (STAGE / "MANIFEST.json").read_bytes()
+    staged_manifest = stage / "MANIFEST.json"
+    if not staged_manifest.is_file() or staged_manifest.read_bytes() != reference:
+        raise ValueError("staged game manifest differs; choose a new --workspace without overwriting the old one")
+    for relative, expected in json.loads(reference).items():
+        target = stage / relative
+        if not target.is_file() or digest(target) != expected:
+            raise ValueError(f"staged game file missing or changed: {relative}; choose a new --workspace")
+
+
 def run_from_workspace(action, workspace, output=None):
     stage = workspace / "v07-game"
     if not stage.exists():
         shutil.copytree(STAGE, stage, ignore=shutil.ignore_patterns("__pycache__"))
+    verify_staged_game(stage)
     runtime = stage / "game_runtime"
     if action == "evaluate":
         evaluation = next((ROOT / "package").glob("*/run_comparison.py"))
@@ -177,7 +189,15 @@ def main():
         return 1
     if not restore(workspace, args.source_home, args.download_public, args.action != "restore"):
         return 1
-    return run_from_workspace(args.action, workspace, output) if args.action in ("launch", "evaluate") else 0
+    try:
+        if args.action in ("launch", "evaluate"):
+            return run_from_workspace(args.action, workspace, output)
+        if args.action == "check" and (workspace / "v07-game").exists():
+            verify_staged_game(workspace / "v07-game")
+    except (OSError, ValueError) as exc:
+        print(f"Runtime workspace verification failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
