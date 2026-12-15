@@ -20,6 +20,7 @@
 | [B12 검색 평가](LLMfinal/docs/development-log.md#3-검색-정확도와-근거-범위) | 양성 65건 Hit@1 **49.23% → 95.38%** | 별도 어휘 검색 vs E5+BGE 실험. 격리 API의 실제 검색 성공은 2/4 사건 |
 | [B9 응답 구조 개선](LLMfinal/research/2026-12-12/STEP_B9_4_3_SCHOOL_COMPACT_MENTOR/SUMMARY.json) | 평균 입력 토큰 76.63% 감소, JSON 15/20 → 20/20 | 입력·출력 계약 및 생성 설정을 함께 변경한 예비 실험 |
 | [현재 게임 CPU·Chromium](https://github.com/HCG0313/LLMfinal-public/actions/runs/49540969850) | Windows 203/203, Linux 203/203 (합계 406회); ABA/BAB 세 사건 완료 2/2, 가상 체결 6/6 | 실제 UI·HTTP·거래 검사. 테스트 생성기 및 합성 인코더 사용, GPU 별도 |
+| [이전 V10 제출 커밋의 실제 GPU 기록](LLMfinal/research/v10-game-preview/#10-이전-v10-커밋의-학교-gpu-기록) | SH17에서 가치 중심 V10과 그림자 Base 응답 2개, 실행 오류 없음 | 이전 커밋의 사용자 제공 로그. 최신 코드의 새 실행 및 실제 응답 이후 가상 계좌 검증은 아님 |
 | [기존 V04 비교](LLMfinal/package/모델_평가/) | 동일 조건 6문항: Base 16/18, V04 10/18 | 추가학습 품질 개선을 확인하지 못한 실험 |
 | [과거 V07/V04 재현](LLMfinal/docs/reproduction-audit-20261215.md) · [GPU 시연](LLMfinal/docs/v07-verification-20261210.json) | CPU 게임·API 16/16, 별도 SH17 실제 GPU·브라우저 가상 거래 기록 | 현재 V10 통합 결과가 아님. B12 격리 API의 8/8 기술 검사도 의미 검증과 별개 |
 

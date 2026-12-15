@@ -21,6 +21,7 @@ DOCS = (
     "LLMfinal/docs/architecture.md",
     "LLMfinal/docs/data-inventory.md",
     "LLMfinal/docs/development-log.md",
+    "LLMfinal/presentation/README.md",
     "LLMfinal/training/README.md",
     "LLMfinal/training/v10-epoch1/README.md",
     "LLMfinal/research/README.md",

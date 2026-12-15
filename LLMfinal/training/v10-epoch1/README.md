@@ -327,4 +327,18 @@ python -X utf8 -B training/v10-epoch1/audit_v10_training.py --public --b12 resea
 
 위 표 B1~B5의 기존 절에 명시된 명령을 순서대로 사용합니다. 복원된 workspace/LLM에 학교 원본 `step15-probe.iX9mF8xW`의 모델 파일을 별도 복사하고, 원본 학습 환경의 Python과 `--llm-root` 경로를 지정합니다. 원본 스크립트는 복원본 `outputs/V10_RETRAIN_RUN/RUN_V10_TRAINING.py`를 사용해도 고정 해시가 같아야 합니다. 새 학습 작업 폴더는 입력 workspace/LLM 외부에 지정합니다. 사전검사가 막히면 실행하지 않습니다. 원본 코드와 기존 매니페스트를 수정해서 통과시키지 않습니다.
 
-현재 확인된 사항은 원본 입력 91개, 저장된 토큰 252개, 독립 BPE 252개, 학습 순서 504개, 원본 가중치 및 기록의 일관성입니다. 다른 보존 위치까지 합쳐 모델 핀 5/12가 확인됐고, 별도 tokenizer_config 사본은 불일치합니다. 원본 템플릿 실행, 학교 GPU 사전검사, 실제 신규 GPU 학습, 신규 결과의 체크포인트 비교와 의미 검수는 미완료입니다. 원본 전체의 공개 독립 재학습이 가능하다고 표시하지 않습니다.
+위의 모델 핀 5/12 및 별도 Drive 설정 사본의 불일치는 당시 결과입니다. 아래 공개 리비전으로 다시 확인한 결과와 구분합니다.
+
+## 학교 서버 없이 검증한 토크나이저
+
+[고정 Qwen3-4B 리비전](https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c)에서 받은 작은 파일 7개와 공개 legacy V5 2개를 원본 모델 핀과 각각 대조했습니다. **12개 중 9개가 바이트 일치**하며, Qwen 대형 가중치 샤드 3개의 직접 해시 검증은 이 PC 작업에서 하지 않았습니다. 공개 리비전의 `tokenizer_config.json`은 이전 Drive 사본과 달리 원래 해시와 내장 채팅 템플릿을 갖습니다.
+
+Transformers 4.53.3으로 실제 채팅 템플릿을 렌더링하고, **252/252 문답의 토큰 ID·마스크·정답 레이블**을 새로 계산해 저장본과 일치함을 확인했습니다. CPU에서 수행했으며 기반 가중치 로드·새 학습·새 CUDA 추론은 하지 않았습니다.
+
+고정 리비전의 `config.json`, `merges.txt`, `tokenizer.json`, `tokenizer_config.json`, `vocab.json`을 같은 폴더에 받고, NumPy·safetensors·Jinja2 및 Transformers 4.53.3을 설치한 CPU 환경의 `LLMfinal`에서 아래를 실행합니다. 도구가 파일 5개의 해시를 직접 검사하며 네트워크에서 코드를 불러오지 않습니다.
+
+```bash
+python -X utf8 -B training/v10-epoch1/audit_v10_training.py --public --b12 research/2026-12-14/B12/B12_public_evidence.zip --public-tokenizer-dir ../qwen-tokenizer
+```
+
+이 검사는 학습 입력의 재현입니다. 원본 전체의 독립 GPU 재학습과 체크포인트·성능 비교는 미완료입니다.

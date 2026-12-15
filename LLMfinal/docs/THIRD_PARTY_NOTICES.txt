@@ -13,6 +13,8 @@ LLMfinal 제출본의 프로젝트 산출물과 외부 구성요소 (V07 엔진 
    대용량 공개 모델의 원본 가중치는 Git에 복제하지 않고 정해진 리비전에서 복원한다.
    Python 라이브러리는 requirements-smoke.txt와 requirements-gpu.txt에 기재했다.
    외부 모델 및 라이브러리에는 원 배포처의 라이선스와 이용 조건이 각각 적용된다.
+   배포처 모델 카드의 표기: Qwen3-4B Apache-2.0, multilingual-e5-small MIT,
+   bge-reranker-v2-m3 Apache-2.0. 이 표기는 시장 입력이나 인용 자료의 재배포 허가와 별개다.
 
 3. 연구·교육 자료
    버크셔 해서웨이 주주서한, Investor.gov 등의 출처와 프로젝트 해설·합성 문답을 구분한다.

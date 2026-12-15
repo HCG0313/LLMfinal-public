@@ -41,7 +41,7 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def audit(archive, source=None, tokenize=False, *, public=False):
+def audit(archive, source=None, tokenize=False, *, public=False, tokenizer_dir=None):
     import numpy as np
     from safetensors.numpy import load
     archive_sha = digest(archive)
@@ -149,10 +149,21 @@ def audit(archive, source=None, tokenize=False, *, public=False):
             for name, expected in pins['base_model_pins'].items():
                 require(digest(source/name) == expected, 'model source pin: '+name)
             result['model_source_pins_verified'] = len(pins['base_model_pins'])
-        if tokenize:
+        if tokenize or tokenizer_dir is not None:
             import transformers
-            require(source is not None and transformers.__version__ == cfg['packages']['transformers'], 'exact source and Transformers version required')
-            tok = transformers.AutoTokenizer.from_pretrained(str(source/'base'), local_files_only=True, trust_remote_code=False)
+            require(transformers.__version__ == cfg['packages']['transformers'], 'exact Transformers version required')
+            if public:
+                stage = Path(__file__).resolve().parents[2] / 'package' / 'Step19_게임_실행'
+                model_pins = json.loads((stage / 'MODEL_PINS.json').read_bytes())['source_pins']
+                filenames = ('config.json', 'merges.txt', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json')
+                for name in filenames:
+                    require(digest(tokenizer_dir / name) == model_pins['base/' + name], 'tokenizer file: ' + name)
+                result['public_tokenizer_only_pins_verified'] = len(filenames)
+                result['scope'] = 'public training evidence and local tokenizer replay; no model weights loaded or GPU execution'
+            else:
+                require(source is not None, 'exact source required')
+                tokenizer_dir = source / 'base'
+            tok = transformers.AutoTokenizer.from_pretrained(str(tokenizer_dir), local_files_only=True, trust_remote_code=False)
             require(sha(tok.chat_template.encode()) == 'a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8' and tok.eos_token_id == 151645 and tok.pad_token_id == 151643, 'tokenizer contract')
             fmap = {r['id']:r for r in features}
             def enc(text):
@@ -164,6 +175,7 @@ def audit(archive, source=None, tokenize=False, *, public=False):
                 ids = a+b
                 require(ids == enc(prompt+answer) and fmap[row['id']] == {'id':row['id'],'input_ids':ids,'attention_mask':[1]*len(ids),'labels':[-100]*len(a)+b}, 'retokenize: '+row['id'])
             result['tokenizer_reexecuted'] = True
+            result['retokenized_rows'] = len(rows)
         return result
 
 
@@ -173,13 +185,18 @@ def main():
     parser.add_argument('--public', action='store_true', help='audit selected public B12 evidence; no private original archive required')
     parser.add_argument('--source', type=Path, help='original step15-probe directory containing base and v5')
     parser.add_argument('--tokenize', action='store_true', help='repeat tokenizer only after all model source hashes match')
+    parser.add_argument('--public-tokenizer-dir', type=Path,
+                        help='with --public, verify the five pinned tokenizer files and replay the chat template on CPU')
     args = parser.parse_args()
     if args.tokenize and not args.source:
         parser.error('--tokenize requires --source')
     if args.public and (args.source or args.tokenize):
         parser.error('--public cannot be combined with --source or --tokenize')
+    if args.public_tokenizer_dir and not args.public:
+        parser.error('--public-tokenizer-dir requires --public')
     try:
-        print(json.dumps(audit(args.b12, args.source, args.tokenize, public=args.public), indent=2, allow_nan=False))
+        print(json.dumps(audit(args.b12, args.source, args.tokenize, public=args.public,
+                               tokenizer_dir=args.public_tokenizer_dir), indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, StopIteration, ImportError, zipfile.BadZipFile) as exc:
         parser.exit(1, f'FAIL: {exc}\n')
 

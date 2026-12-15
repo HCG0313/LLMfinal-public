@@ -193,6 +193,21 @@ flowchart TD
 
 [재무 스냅샷](../package/Step19_게임_실행/game_runtime/game_statements.py) · [계산 엔진](../package/Step19_게임_실행/game_runtime/finance_runtime/) · [멘토 생성 및 수치 진단 연동](../package/Step19_게임_실행/game_runtime/independent_mentors.py) · [금융 근거 테스트](../package/Step19_게임_실행/game_runtime/test_finance_grounding.py).
 
+## V10 학습과 현재 실행
+
+```mermaid
+flowchart LR
+    data["검증된 V10 학습 문답 252개"] --> tok["채팅 템플릿과 답변 토큰 마스크"]
+    parent["V09 선행 어댑터"] --> fit["QLoRA 지도 미세조정"]
+    tok --> fit
+    fit --> e1["V10 Epoch 1 · 게임 기본값"]
+    fit --> e2["V10 Epoch 2 · 비교 보존"]
+    e1 --> game["가치 중심 멘토 추론"]
+    base["Qwen3-4B · 어댑터 비활성화"] --> shadow["그림자 멘토 독립 추론"]
+```
+
+그림은 보존된 학습 및 현재 실행 관계를 나타냅니다. [CPU 토크나이저 재현](../training/v10-epoch1/#학교-서버-없이-검증한-토크나이저)은 입력 일치를 확인한 것이며, 새 가중치 학습이 아닙니다. V12는 별도 연구 후보입니다.
+
 ## 모델 평가 구조
 
 ### 기존 V04 동일 조건 비교

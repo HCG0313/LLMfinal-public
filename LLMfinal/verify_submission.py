@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent
 PACKAGE = ROOT / "package"
@@ -116,6 +117,11 @@ def main():
     require(digest(ppt) == "ecb2bb12fd5183fa3201a4e4571e7fd9c1433c2b3feca67b0dead9c0869033f4", "presentation hash")
     with zipfile.ZipFile(ppt) as z:
         require(z.testzip() is None and "ppt/presentation.xml" in z.namelist(), "PPTX")
+        deck = ElementTree.fromstring(z.read("ppt/presentation.xml"))
+        slides = deck.findall(".//{http://schemas.openxmlformats.org/presentationml/2006/main}sldId")
+        require(len(slides) == 22, "presentation slide count")
+        require(z.read("ppt/media/image1.png") == (ppt.parent / "presentation-cover.png").read_bytes(),
+                "presentation cover must match the public preview")
     print("Final presentation verified")
 
     evaluation = next(PACKAGE.glob("*/score_comparison.py")).parent
