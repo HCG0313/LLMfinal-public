@@ -7,6 +7,7 @@ import sys
 from types import SimpleNamespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 import unittest
 from unittest.mock import patch
 
@@ -52,6 +53,38 @@ class RuntimeTests(unittest.TestCase):
                 self.assertTrue(restore(target, source.parent, False, False))
                 self.assertTrue(restore(target, None, False, True))
                 download.assert_not_called()
+
+    def test_public_restore_replaces_only_a_bad_cache_candidate_not_the_source(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            cached = root / "cache" / "asset"
+            cached.parent.mkdir()
+            cached.write_bytes(b"incomplete")
+            target = root / "target"
+            asset = Asset(Path("asset"), digest(b"pinned"), url="https://public.invalid/asset")
+            with (patch("prepare_runtime.assets", return_value=[asset]),
+                  patch("prepare_runtime.urlopen", return_value=io.BytesIO(b"pinned")) as fetch,
+                  redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO())):
+                self.assertTrue(restore(target, cached.parent, True, False))
+                fetch.assert_called_once_with(asset.url, timeout=120)
+                self.assertEqual(cached.read_bytes(), b"incomplete")
+                self.assertEqual((target / "asset").read_bytes(), b"pinned")
+                (target / "asset").write_bytes(b"changed")
+                self.assertFalse(restore(target, cached.parent, True, False))
+                self.assertEqual((target / "asset").read_bytes(), b"changed")
+                self.assertEqual(fetch.call_count, 1)
+
+    def test_public_restore_retries_transient_errors_but_never_publishes_wrong_bytes(self):
+        with TemporaryDirectory() as directory:
+            target = Path(directory)
+            asset = Asset(Path("asset"), digest(b"pinned"), url="https://public.invalid/asset")
+            temporary_error = HTTPError(asset.url, 503, "unavailable", {}, None)
+            with (patch("prepare_runtime.assets", return_value=[asset]),
+                  patch("prepare_runtime.urlopen", side_effect=[temporary_error, io.BytesIO(b"wrong")]) as fetch,
+                  patch("prepare_runtime.sleep"), redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO())):
+                self.assertFalse(restore(target, None, True, False))
+                self.assertEqual(fetch.call_count, 2)
+                self.assertEqual(list(target.iterdir()), [])
 
     def test_historical_evaluation_uses_isolated_home_and_runtime(self):
         with TemporaryDirectory() as directory:

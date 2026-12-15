@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import dataclass
+from http.client import IncompleteRead
 import importlib
 import json
 import os
@@ -10,6 +11,8 @@ import shutil
 import subprocess
 import sys
 from tempfile import NamedTemporaryFile, TemporaryDirectory
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -25,6 +28,10 @@ class Asset:
     sha256: str
     source: Path | None = None
     url: str | None = None
+
+
+class AssetHashMismatch(ValueError):
+    pass
 
 
 def public_asset(path, expected, repo, revision, filename):
@@ -64,7 +71,7 @@ def checked_copy(source, dest, expected):
             with tmp:
                 shutil.copyfileobj(source, tmp, length=1024 * 1024)
             if digest(temp) != expected:
-                raise ValueError("download or source SHA-256 differs")
+                raise AssetHashMismatch("download or source SHA-256 differs")
             # Windows rename does not replace a destination; on POSIX a hard link provides the same guard.
             if os.name == "nt":
                 temp.rename(dest)
@@ -72,6 +79,21 @@ def checked_copy(source, dest, expected):
                 os.link(temp, dest)
         finally:
             temp.unlink(missing_ok=True)
+
+
+def download_public(asset, dest):
+    print(f"Downloading {asset.path} from the pinned public revision", flush=True)
+    for attempt in range(3):
+        try:
+            with urlopen(asset.url, timeout=120) as handle:
+                checked_copy(handle, dest, asset.sha256)
+            return
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+            if (attempt == 2 or isinstance(exc, HTTPError)
+                    and exc.code not in {408, 429, 500, 502, 503, 504}):
+                raise
+            print(f"Retry {attempt + 1}/2 for {asset.path}: {exc}", file=sys.stderr, flush=True)
+            sleep(2 ** attempt)
 
 
 def restore(workspace, source_home, allow_download, check_only, *, include_legacy=True):
@@ -85,19 +107,25 @@ def restore(workspace, source_home, allow_download, check_only, *, include_legac
             elif check_only:
                 raise FileNotFoundError("missing")
             else:
-                source = asset.source
-                if source_home and not source and (source_home / asset.path).is_file():
-                    source = source_home / asset.path
-                if source:
-                    with source.open("rb") as handle:
+                cached = source_home / asset.path if source_home else None
+                if asset.source:
+                    with asset.source.open("rb") as handle:
                         checked_copy(handle, dest, asset.sha256)
+                elif cached and cached.is_file():
+                    try:
+                        with cached.open("rb") as handle:
+                            checked_copy(handle, dest, asset.sha256)
+                    except AssetHashMismatch:
+                        if not allow_download:
+                            raise
+                        print(f"Skip mismatched cache {asset.path}; using public download", file=sys.stderr, flush=True)
+                        download_public(asset, dest)
                 elif allow_download:
-                    with urlopen(asset.url, timeout=120) as handle:
-                        checked_copy(handle, dest, asset.sha256)
+                    download_public(asset, dest)
                 else:
                     raise FileNotFoundError("missing; use --source-home or --download-public")
             print(f"OK {asset.path}", flush=True)
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, IncompleteRead) as exc:
             errors.append(asset.path)
             print(f"FAIL {asset.path}: {exc}", file=sys.stderr, flush=True)
     return not errors
@@ -122,14 +150,22 @@ def gpu_preflight(*, require_bf16=False):
             raise RuntimeError(f"CUDA unavailable in torch {torch.__version__}; check the GPU, driver and CUDA wheel")
         if require_bf16 and not torch.cuda.is_bf16_supported():
             raise RuntimeError("CUDA BF16 support is required for V10; use a compatible GPU and PyTorch build")
-        for name in ("fastapi", "uvicorn", "transformers", "peft", "accelerate", "sentencepiece", "numpy"):
+        for name in ("fastapi", "uvicorn", "transformers", "peft", "accelerate",
+                     "sentencepiece", "numpy", "jinja2", "safetensors"):
             importlib.import_module(name)
         import bitsandbytes as bnb
 
-        sample = torch.arange(4096, device="cuda", dtype=torch.float16)
+        dtype = torch.bfloat16 if require_bf16 else torch.float16
+        sample = torch.arange(4096, device="cuda", dtype=dtype)
         packed, state = bnb.functional.quantize_4bit(sample, quant_type="nf4")
         if not torch.isfinite(bnb.functional.dequantize_4bit(packed, state)).all().item():
             raise RuntimeError("NF4 CUDA check returned a non-finite value")
+        if require_bf16:
+            layer = bnb.nn.Linear4bit(64, 64, compute_dtype=dtype, quant_type="nf4", compress_statistics=True)
+            with torch.inference_mode():
+                result = layer.to("cuda")(torch.ones((1, 64), device="cuda", dtype=dtype))
+            if result.shape != (1, 64) or not torch.isfinite(result).all().item():
+                raise RuntimeError("BF16 NF4 linear check did not produce a finite output")
     except (ImportError, RuntimeError, OSError, AttributeError, ValueError) as exc:
         print(f"GPU preflight failed: {exc}", file=sys.stderr)
         return False

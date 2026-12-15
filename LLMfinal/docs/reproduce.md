@@ -66,10 +66,11 @@ python -X utf8 -B -m unittest -v test_v10_preview test_public_game test_prepare_
 ```powershell
 python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 python -m pip install -r requirements-gpu.txt
+python -m pip check
 python -X utf8 -B prepare_runtime.py preflight
 ```
 
-`preflight`는 NVIDIA CUDA, BF16 지원 및 NF4 연산을 확인합니다. V10 실행 시에도 같은 사전 검사를 적용합니다. 실제 모델을 로드하는 검사는 아니므로 통과만으로 전체 V10 실행을 보장하지는 않습니다. BF16 지원 여부를 별도로 확인하려면 아래 명령을 사용하세요.
+`preflight`는 NVIDIA CUDA, BF16 지원 및 NF4 양자화·BF16 4비트 선형층의 실제 연산을 확인합니다. V10 실행 시에도 같은 검사를 적용합니다. 작은 텐서 검사이므로 전체 모델이나 사용 가능한 VRAM 용량, 실제 멘토 답변까지 보장하지 않습니다. BF16 지원 여부만 별도로 확인하려면 아래 명령을 사용하세요.
 
 ```bash
 python -c "import torch; print(torch.cuda.is_available() and torch.cuda.is_bf16_supported())"
@@ -85,7 +86,7 @@ python -X utf8 -B prepare_runtime.py check --workspace ../../llmfinal-main-v10-r
 python -X utf8 -B prepare_runtime.py launch --workspace ../../llmfinal-main-v10-runtime
 ```
 
-`restore`는 [공개 B12 ZIP](../research/2026-12-14/B12/)에서 V10 Epoch 1 체크포인트를 골라 해시를 확인합니다. Qwen3-4B·E5·BGE는 고정 리비전과 SHA-256으로 복원하며 개인 Drive는 필요하지 않습니다. 학교 서버가 이미 가진 모델을 쓰려면 `--source-home`을 지정합니다. 검증에 실패하면 기존 파일을 덮어쓰거나 V04로 자동 전환하지 않습니다.
+`restore`는 [공개 B12 ZIP](../research/2026-12-14/B12/)에서 V10 Epoch 1 체크포인트를 골라 해시를 확인합니다. Qwen3-4B·E5·BGE는 고정 리비전과 SHA-256으로 복원하며, 교수님은 학교 계정·개인 Drive·기존 캐시 없이 위 명령을 그대로 실행할 수 있습니다. 이 단계는 GPU 없이도 실행할 수 있습니다. 기존 캐시를 쓰려면 `--source-home`을 옵션으로 지정합니다. `--download-public`을 함께 주면 캐시 해시가 틀린 파일은 원본을 건드리지 않고 공개 리비전에서 다시 받습니다. 실행 폴더에 이미 있는 파일이 틀리면 덮어쓰지 않으므로 새 실행 폴더를 지정하세요. V04로 자동 전환하지 않습니다.
 
 3. `MODEL READY`에서 V10과 그림자 기본 모델을 확인한 뒤 [로컬 시연](http://127.0.0.1:8768/?demo=1)을 엽니다. 사건 시작 → 두 답변 생성·확인 → A/B 선택 → 가상 계좌 변화 순서로 검증합니다. 원격 서버는 SSH로 로컬 포트 `8768`을 전달합니다. [학교 GPU 첫 사건 검증 절차](../research/v10-game-preview/README.md)와 [과거 V04의 GPU 시연 기록](v07-verification-20261210.json)은 별개입니다.
 
