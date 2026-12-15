@@ -33,6 +33,8 @@
 
 ## 실행 및 재현
 
+[GitHub Actions 자동 검증 상태](https://github.com/HCG0313/LLMfinal-public/actions/workflows/submission-checks.yml) · [검사 범위](LLMfinal/docs/reproduce.md#github-actions-자동-검증) (CPU·파일 검사, GPU 별도)
+
 Git과 Python 3.11 이상으로 저장소를 복제하고, 먼저 GPU 없이 제출 파일을 확인합니다.
 
 ```bash
