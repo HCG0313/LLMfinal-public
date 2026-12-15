@@ -1,5 +1,7 @@
 # LLMfinal
 
+> 이 브랜치는 **V10 Epoch 1 게임 연결 연구용**입니다. [교수님 채점용 main/LLMfinal](https://github.com/HCG0313/LLMfinal-public/tree/main/LLMfinal)은 변경하지 않았습니다. [학교 GPU 검증 순서](LLMfinal/research/v10-game-preview/README.md)
+
 ## 두 명의 멘토
 
 **AI가 대신 결정하지 않고, 사용자가 두 판단 근거를 비교해 직접 선택하는 투자 학습 게임입니다.** 같은 가상 사건을 가치 중심 멘토와 위험 분석 멘토에게 묻고, 내 선택이 가상 계좌에 반영된 결과를 돌아봅니다.
