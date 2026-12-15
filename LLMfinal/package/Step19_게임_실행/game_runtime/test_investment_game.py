@@ -71,6 +71,62 @@ class InvestmentTests(unittest.TestCase):
   self.assertEqual(first,second);self.assertEqual(self.g.load(s['id']),first)
   with self.assertRaises(GameError):self.g.mutate(s['id'],lambda s:self.g.choose(s,eid,'B','test',rid))
   self.assertEqual(self.g.load(s['id']),first)
+ def test_sale_fee_cannot_create_negative_cash(self):
+  g,s=self.fixture();s['cash']='0.00';s['initial_equity']='1.00';s['positions']['LUMI']={'qty':1,'basis':'1.00'}
+  g.tape[s['day']]['bars']['LUMI']['close']='0.25'
+  event=g.event(s);self.assertFalse(event['choices']['B']['available'])
+  before=copy.deepcopy(s)
+  with self.assertRaisesRegex(GameError,'수수료'):g.choose(s,event['id'],'B','',uuid.uuid4().hex)
+  self.assertEqual(s,before)
+  # The execution guard also rejects an inconsistent availability flag.
+  event['choices']['B']['available']=True
+  with patch.object(g,'event',return_value=event):
+   with self.assertRaisesRegex(GameError,'수수료'):g.choose(s,event['id'],'B','',uuid.uuid4().hex)
+  self.assertEqual(s,before)
+ def test_final_share_sale_with_fee_covered_by_cash(self):
+  g,s=self.fixture();s['cash']='1.00';s['initial_equity']='2.00';s['positions']['LUMI']={'qty':1,'basis':'1.00'}
+  g.tape[s['day']]['bars']['LUMI']['close']='0.25'
+  event=g.event(s);self.assertTrue(event['choices']['B']['available'])
+  g.choose(s,event['id'],'B','',uuid.uuid4().hex)
+  self.assertEqual(s['positions']['LUMI'],{'qty':0,'basis':'0.00'})
+  self.assertEqual(s['cash'],'0.25');self.assertEqual(s['realized_pnl'],'-1.75');self.assertEqual(s['fees'],'1.00')
+  self.assertEqual(g.account(s)['total_pnl'],'-1.75')
+ def test_malformed_account_rejected_without_change(self):
+  for change in (lambda s:s.update(cash='NaN'),lambda s:s.update(fees='Infinity'),
+                 lambda s:s.update(cash='-1.00'),lambda s:s.update(initial_equity='9999.00'),
+                 lambda s:s['positions']['LUMI'].update(qty=True),
+                 lambda s:s['positions']['MORW'].update(basis='1.00'),
+                 lambda s:s['positions']['MORW'].update(qty=-1)):
+   g,s=self.fixture();eid=g.event(s)['id'];change(s);before=copy.deepcopy(s)
+   with self.assertRaises(GameError):g.choose(s,eid,'A','',uuid.uuid4().hex)
+   self.assertEqual(s,before)
+ def test_invalid_order_contract_rejected(self):
+  for change in (dict(quantity=0),dict(quantity=True),dict(quantity=-1),dict(quantity=1.5),
+                 dict(price='NaN'),dict(price='0'),dict(price='11'),dict(side='sell'),dict(symbol='MORW')):
+   with self.subTest(change=change):
+    g,s=self.fixture();event=g.event(s);event['choices']['A'].update(change);before=copy.deepcopy(s)
+    with patch.object(g,'event',return_value=event):
+     with self.assertRaises(GameError):g.choose(s,event['id'],'A','',uuid.uuid4().hex)
+    self.assertEqual(s,before)
+ def test_late_trade_failure_rolls_back_memory_and_save(self):
+  g,s=self.fixture();g.save(s);before=copy.deepcopy(s);saved=g.path(s['id']).read_bytes();eid=g.event(s)['id'];sample=g.sample
+  calls=[]
+  def fail_second(candidate):
+   calls.append(candidate['day'])
+   if len(calls)%2==0:raise RuntimeError('fixture valuation failure')
+   sample(candidate)
+  with patch.object(g,'sample',side_effect=fail_second):
+   with self.assertRaisesRegex(RuntimeError,'valuation failure'):g.choose(s,eid,'A','',uuid.uuid4().hex)
+   self.assertEqual(s,before)
+   with self.assertRaisesRegex(RuntimeError,'valuation failure'):
+    g.mutate(s['id'],lambda x:g.choose(x,eid,'A','',uuid.uuid4().hex))
+  self.assertEqual(g.path(s['id']).read_bytes(),saved)
+  self.assertEqual(g.load(s['id']),before)
+ def test_next_day_invalid_price_does_not_commit_trade(self):
+  g,s=self.fixture();eid=g.event(s)['id'];before=copy.deepcopy(s)
+  g.tape[s['day']+1]['bars']['LUMI']['close']='0'
+  with self.assertRaises(GameError):g.choose(s,eid,'A','',uuid.uuid4().hex)
+  self.assertEqual(s,before)
  def test_full_campaign_contains_all_64_cases(self):
   plan=self.g.plan('full','SH56');self.assertEqual(len(plan),70);self.assertEqual(len({r['case_id'] for r in plan if r['kind']=='shareholder'}),64)
   self.assertEqual(len({r['day'] for r in plan}),70)
