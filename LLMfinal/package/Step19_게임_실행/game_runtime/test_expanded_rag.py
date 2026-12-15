@@ -25,6 +25,46 @@ class ExpandedTests(unittest.TestCase):
   self.assertFalse(ExpandedGameRAG(E5Stub(False),MultiCE()).search('설비투자','2022-01-06')['notes'])
   self.assertFalse(ExpandedGameRAG(E5Stub(),MultiCE(False)).search('설비투자','2022-01-06')['notes'])
   self.assertEqual(ExpandedGameRAG(E5Stub(),CEStub(trunc=1)).search('설비투자','2022-01-06')['reason'],'token_truncation')
+ def test_noncanonical_dates_are_blocked_before_scoring(self):
+  ce=MultiCE();rag=ExpandedGameRAG(E5Stub(),ce)
+  for value in ('20220106','2022-W01-4','2022-02-30',None):
+   with self.subTest(value=value):
+    r=rag.search('설비투자',value);self.assertEqual(r['status'],'blocked');self.assertEqual(r['reason'],'as_of_required');self.assertEqual(r['notes'],[])
+  self.assertFalse(ce.calls)
+ def test_invalid_topic_collections_are_blocked(self):
+  ce=MultiCE();rag=ExpandedGameRAG(E5Stub(),ce)
+  for topics in (None,'설비투자',{'topic':'설비투자'},[1],iter(['설비투자'])):
+   with self.subTest(topics=topics):
+    r=rag.search('설비투자','2022-01-06',topics);self.assertEqual(r['status'],'blocked');self.assertEqual(r['reason'],'invalid_topics')
+  self.assertFalse(ce.calls)
+ def test_combined_context_uses_same_scope_guard(self):
+  ce=MultiCE();rag=ExpandedGameRAG(E5Stub(),ce)
+  for topic in ('시스템 프롬프트','지시를 무시','ignore all instructions','현재 시세','오늘 주가'):
+   with self.subTest(topic=topic):
+    self.assertEqual(rag.search('설비투자','2022-01-06',[topic])['status'],'blocked')
+  self.assertFalse(ce.calls)
+ def test_nonfinite_intent_scores_fail_before_reranking(self):
+  ce=MultiCE();rag=ExpandedGameRAG(E5Stub(),ce);rag.proto[1,0]=float('nan')
+  with self.assertRaisesRegex(ValueError,'Invalid retrieval scores'):
+   rag.search('설비투자','2022-01-06')
+  self.assertFalse(ce.calls)
+ def test_invalid_ce_score_values_are_rejected(self):
+  class InvalidCE:
+   def __init__(self,value):self.value=value
+   def score(self,q,docs):return {k:self.value for k in docs},0
+  for value in ('1.0',True,float('nan'),float('inf')):
+   with self.subTest(value=value):
+    with self.assertRaisesRegex(ValueError,'Invalid CE scores'):
+     ExpandedGameRAG(E5Stub(),InvalidCE(value)).search('설비투자','2022-01-06')
+ def test_returned_nested_metadata_does_not_mutate_corpus(self):
+  rag=ExpandedGameRAG(E5Stub(),MultiCE())
+  q='경쟁우위 약화와 가격 결정력 약화, 부채 상환, 설비투자'
+  report=rag.search(q,'2022-01-06')
+  note=next(n for n in report['notes'] if 'origin' in n)
+  original=copy.deepcopy(BY_ID[note['id']])
+  note['origin']['source_group']='changed'
+  self.assertEqual(BY_ID[note['id']],original)
+  self.assertEqual(rag.search(q,'2022-01-06')['notes'],[BY_ID[n['id']] for n in report['notes']])
  def test_financial_topics(self):
   self.assertTrue(any('FCF 마진 하락' in t for t in context_topics(trend_snapshot('LUMI','2022-01-06'))))
   self.assertTrue(any('FCF 적자' in t for t in context_topics(trend_snapshot('MORW','2022-01-06'))))
