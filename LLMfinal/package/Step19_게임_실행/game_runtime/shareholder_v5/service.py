@@ -5,7 +5,7 @@ import torch
 from safetensors.torch import load_file
 from peft.tuners.lora.layer import LoraLayer
 from protocol import ROOT,CARDS,build_messages,parse_answer,read
-from generation_quality import repeat_fraction
+from generation_quality import repeat_fraction,require_adapter_mode,restore_and_verify_adapters
 CATALOG={c['id']:c for c in read(ROOT/'case_catalog.json')}
 RULES={
 'BF40':['CEO','대표','경영진','사장','임원','횡령','감사','회계','공시','사임','해임','논란','스캔들','상장폐지','상폐'],
@@ -81,8 +81,8 @@ class MentorService:
   context_limit=getattr(self.model.config,'max_position_embeddings',None)
   if len(ids)>input_limit or (isinstance(context_limit,int) and len(ids)+max_new_tokens>context_limit):raise ValueError(f'입력 한도 초과: {len(ids)} 토큰 (입력 상한 {input_limit}, 생성 {max_new_tokens}). 근거를 임의로 잘라내지 않습니다.')
   model=self.model;is_base=adapter=='base';model.set_adapter(self.ns['SELECTED_ADAPTER_FINAL'] if is_base else adapter)
-  if not is_base:assert model.active_adapters==[adapter], 'Wrong role adapter enabled'
   layers=[m for m in model.modules() if isinstance(m,LoraLayer)]
+  if not is_base:require_adapter_mode(model,layers,adapter)
   if not is_base:
    for layer in layers:
     if adapter in layer.scaling:layer.set_scale(adapter,self.scales[adapter])
@@ -120,7 +120,7 @@ class MentorService:
    from investment_opinions import OpposingPrefixProcessor
    processors.append(OpposingPrefixProcessor(self.ns['tokenizer'],len(ids),opposing_choice,opposing_available,natural=natural_choices))
   with context,torch.inference_mode(),torch.autocast('cuda',dtype=torch.float16,cache_enabled=False):
-   if is_base:assert all(layer.disable_adapters for layer in layers),'Base mode still has an enabled adapter'
+   require_adapter_mode(model,layers,adapter)
    output=model.generate(input_ids=batch,attention_mask=torch.ones_like(batch),generation_config=generation,use_model_defaults=False,do_sample=False,num_beams=1,logits_processor=processors,stopping_criteria=stopping)
   torch.cuda.synchronize();generated=output[0,len(ids):].detach().cpu().tolist();eos=generation.eos_token_id;eos=[eos] if isinstance(eos,int) else eos
   stopped=bool(generated and generated[-1] in eos)
@@ -148,8 +148,5 @@ class MentorService:
        if candidate_view:buffett_view=candidate_view;used_actual=True
      except Exception as exc:errors[role]=str(exc);results[role]=None
    finally:
-    self.model.set_adapter(self.ns['SELECTED_ADAPTER_FINAL'])
-    for p in self.model.parameters():p.requires_grad_(False)
-    for name in self.loaded.values():
-     if name!='base':assert self.ns['state_equal'](self.ns['ALL_ADAPTER_STATES_FINAL'][name],self.ns['get_adapter_state7'](name))
+    restore_and_verify_adapters(self)
   return dict(analysis_id=uuid.uuid4().hex,model_id=self.model_id,model_revision=self.ns['MODEL_REVISION7'],case_id=case['id'],case={k:case[k] for k in ['id','title','company','facts','unknowns']},source_match_specific=case.get('evidence_match_specific',True),mentors=results,runtime_errors=errors,actual_llm_generations=sum(v is not None for v in results.values()),shadow_uses_generated_buffett_view=used_actual,shadow_input_buffett_view=buffett_view,shadow_evidence_independent_of_buffett_claims=True,unreviewed_research_only=True,prewritten_answer_substitution=False)

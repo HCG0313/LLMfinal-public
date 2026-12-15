@@ -74,3 +74,6 @@ jobs:
       - name: Financial calculation and point-in-time regression
         working-directory: LLMfinal/package/Step19_게임_실행/game_runtime
         run: python -X utf8 -B -m unittest -v test_game_finance test_game_statements test_game_trends test_game_valuation test_finance_grounding
+      - name: Independent mentor and generation regression
+        working-directory: LLMfinal/package/Step19_게임_실행/game_runtime
+        run: python -X utf8 -B -m unittest -v test_independent_mentors test_generation_quality test_compact_context
