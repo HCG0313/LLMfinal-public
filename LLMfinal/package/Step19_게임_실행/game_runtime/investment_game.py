@@ -1,7 +1,7 @@
 """Persistent virtual investment game. Prices and accounting never depend on LLM text."""
 import copy,hashlib,json,re,threading,uuid
 from datetime import datetime,timezone
-from decimal import Decimal,ROUND_HALF_UP
+from decimal import Decimal,ROUND_HALF_UP,DecimalException
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
@@ -17,6 +17,18 @@ def money(value):return D(str(value)).quantize(D('.01'),rounding=ROUND_HALF_UP)
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8'))
 def now():return datetime.now(timezone.utc).isoformat()
 class GameError(ValueError):pass
+
+TRADE_FEE=D(1)
+
+def checked_amount(value,label,*,cents=False,nonnegative=False,positive=False):
+ try:
+  if isinstance(value,bool):raise ValueError('boolean')
+  amount=D(str(value))
+  if not amount.is_finite() or (nonnegative and amount<0) or (positive and amount<=0) or (cents and amount!=money(amount)):
+   raise ValueError('invalid amount')
+ except (ValueError,TypeError,DecimalException) as exc:
+  raise GameError('잘못된 가상 계좌 수치: '+label) from exc
+ return amount
 
 class Game:
  def __init__(self,directory=None):
@@ -87,6 +99,19 @@ class Game:
   market=sum((D(p['value']) for p in rows),D(0));equity=money(cash+market)
   for p in rows:p['weight']=float(D(p['value'])/equity*100) if equity else 0
   return dict(cash=str(cash),equity=str(equity),market_value=str(market),realized_pnl=s['realized_pnl'],unrealized_pnl=str(sum((D(p['unrealized_pnl']) for p in rows),D(0))),total_pnl=str(equity-D(s['initial_equity'])),fees=s['fees'],cash_weight=float(cash/equity*100) if equity else 0,positions=rows)
+ def verify_trade_account(self,s):
+  """Validate the actual ledger, never the no-trade counterfactual."""
+  for key in ('cash','initial_equity','realized_pnl','fees'):
+   checked_amount(s[key],key,cents=True,nonnegative=key!='realized_pnl',positive=key=='initial_equity')
+  if set(s['positions'])!=set(self.feed['assets']):raise GameError('가상 계좌 종목 목록 불일치')
+  for symbol,p in s['positions'].items():
+   qty=p['qty'];basis=checked_amount(p['basis'],symbol+' basis',cents=True,nonnegative=True)
+   if type(qty) is not int or qty<0 or (qty==0 and basis!=0):raise GameError('가상 계좌 보유 수량 또는 원가 오류')
+   checked_amount(self.tape[s['day']]['bars'][symbol]['close'],symbol+' price',positive=True)
+  a=self.account(s)
+  if D(a['equity'])!=D(a['cash'])+D(a['market_value']) or D(a['total_pnl'])!=D(a['realized_pnl'])+D(a['unrealized_pnl']):
+   raise GameError('가상 계좌 회계 등식 불일치')
+  return a
  def event(self,s):
   spec=s['plan'][s['event_index']]
   if spec['kind']=='original':
@@ -95,9 +120,11 @@ class Game:
    c=self.catalog[spec['case_id']];symbols={'CEO':'LUMI','공시':'MORW','실적':'LUMI','자본배분':'MORW','사업사건':'LUMI','시장':'WIDE','포트폴리오':'WIDE','판단습관':'LUMI'};symbol=symbols[c['category']]
    e=dict(id=c['id'],title=c['title'],question=c['title']+' — 매수와 매도 중 무엇을 택할까요?',symbol=symbol,body=' '.join(c['facts']),facts=c['facts'],sources=c['buffett_evidence'],scenario_notice='가상 주주 사건입니다. 미국 기준 기업의 실제 공시나 당일 주가 변동의 원인이 아닙니다.',story={'happened':' '.join(c['facts']),'impact':'이 사건을 검토해 가상 계좌의 보유 수량을 조정합니다. 이후 공개되는 시장 가격이 손익에 반영됩니다.','unknown':' · '.join(c['unknowns']),'decision':'두 멘토가 짚은 문제와 각자의 의견을 듣고 A/B 중 선택하세요.'},buffett={'choice':'A','thesis':'','evidence':'','risk':'','revision':''},shadow={'choice':'B','thesis':'','evidence':'','risk':'','revision':''},shareholder_case_id=c['id'],category=c['category'])
   if s.get('season_mode')=='demo':e['title'],e['question']=DEMO_TITLES[spec['case_id']]
-  e['day']=spec['day'];symbol=e['symbol'];price=D(self.tape[s['day']]['bars'][symbol]['close']);cash=D(s['cash']);held=s['positions'][symbol]['qty'];affordable=max(0,int((cash-1)/price))
+  e['day']=spec['day'];symbol=e['symbol'];price=checked_amount(self.tape[s['day']]['bars'][symbol]['close'],symbol+' price',positive=True);cash=checked_amount(s['cash'],'cash',cents=True,nonnegative=True);held=s['positions'][symbol]['qty'];affordable=max(0,int((cash-TRADE_FEE)/price))
+  if type(held) is not int or held<0:raise GameError('가상 계좌 보유 수량 오류')
   buy=min(affordable,max(1,int(cash*D('.10')/price))) if affordable else 0;sell=(max(1,held//2) if held else 0)
-  e['choices']={'A':dict(title=f'{self.feed["assets"][symbol]["name"]} {buy}주 매수',side='buy',symbol=symbol,quantity=buy,price=str(price),available=buy>0,unavailable_reason='주문 가능 현금 부족' if not buy else ''),'B':dict(title=f'{self.feed["assets"][symbol]["name"]} {sell}주 매도',side='sell',symbol=symbol,quantity=sell,price=str(price),available=sell>0,unavailable_reason='매도할 보유 주식 없음' if not sell else '')}
+  can_sell=sell>0 and cash+money(price*sell)>=TRADE_FEE
+  e['choices']={'A':dict(title=f'{self.feed["assets"][symbol]["name"]} {buy}주 매수',side='buy',symbol=symbol,quantity=buy,price=str(price),available=buy>0,unavailable_reason='주문 가능 현금 부족' if not buy else ''),'B':dict(title=f'{self.feed["assets"][symbol]["name"]} {sell}주 매도',side='sell',symbol=symbol,quantity=sell,price=str(price),available=can_sell,unavailable_reason='매도할 보유 주식 없음' if not sell else '매도 대금 및 현금으로 수수료를 충당할 수 없습니다.' if not can_sell else '')}
   return e
  def begin(self,s,mode='short',first='SH01'):
   if s['phase']!='lobby':return
@@ -122,8 +149,13 @@ class Game:
   changes=[dict(symbol=symbol,name=self.feed['assets'][symbol]['name'],initial_qty=starting_positions[symbol]['qty'],final_qty=p['qty'],quantity_change=p['qty']-starting_positions[symbol]['qty']) for symbol,p in s['positions'].items() if p['qty'] or starting_positions[symbol]['qty']]
   return dict(initial_equity=str(initial),final_equity=a['equity'],total_pnl=a['total_pnl'],total_return_pct=round(float((final-initial)/initial*100),2) if initial else None,initial_cash=str(money(starting_cash)),final_cash=a['cash'],cash_change=str(money(D(a['cash'])-D(starting_cash))),no_trade_equity=without['equity'],choice_effect=str(money(final-D(without['equity']))),market_only_change=str(money(D(without['equity'])-initial)),realized_pnl=a['realized_pnl'],unrealized_pnl=a['unrealized_pnl'],fees=a['fees'],buy_count=buys,sell_count=sells,label=label,feedback=feedback,positions_changes=changes,interpretation='매수·매도 횟수에 따른 이번 게임의 선택 경향입니다. 손익은 성향 분류에 사용하지 않습니다.')
  def choose(self,s,event_id,choice,reason,rid):
+  # Stage the whole transaction; leave the caller's state untouched on any failure.
+  candidate=copy.deepcopy(s)
+  self._choose(candidate,event_id,choice,reason,rid)
+  if candidate!=s:s.clear();s.update(candidate)
+ def _choose(self,s,event_id,choice,reason,rid):
   if choice not in ['A','B']:raise GameError('A 또는 B 중 선택해 주세요.')
-  if not re.fullmatch(r'[A-Za-z0-9_-]{8,80}',rid):raise GameError('잘못된 요청 번호입니다.')
+  if not isinstance(rid,str) or not re.fullmatch(r'[A-Za-z0-9_-]{8,80}',rid):raise GameError('잘못된 요청 번호입니다.')
   for old in s['decisions']:
    if old['request_id']==rid:
     if (event_id,choice,reason)!=(old['event_id'],old['choice'],old['reason']):raise GameError('같은 요청 번호에 다른 선택을 보낼 수 없습니다.')
@@ -137,15 +169,20 @@ class Game:
   if choice not in e['choices']:raise GameError('없는 선택입니다.')
   c=e['choices'][choice]
   if not c['available']:raise GameError(c['unavailable_reason'])
-  before=self.account(s);positions=copy.deepcopy(s['positions']);old_cash=s['cash'];p=s['positions'][c['symbol']];qty=c['quantity'];gross=money(D(c['price'])*qty);fee=D(1)
+  before=self.verify_trade_account(s)
+  qty=c['quantity'];symbol=c['symbol'];price=checked_amount(c['price'],'order price',positive=True)
+  if type(qty) is not int or qty<=0 or symbol!=e['symbol'] or c['side']!=('buy' if choice=='A' else 'sell') or price!=D(self.tape[s['day']]['bars'][symbol]['close']):
+   raise GameError('가상 거래 주문 정보 불일치')
+  positions=copy.deepcopy(s['positions']);old_cash=s['cash'];p=s['positions'][symbol];gross=money(price*qty);fee=TRADE_FEE
   if c['side']=='buy':
    if gross+fee>D(s['cash']):raise GameError('주문 가능 현금이 부족합니다.')
    p['qty']+=qty;p['basis']=str(money(D(p['basis'])+gross+fee));s['cash']=str(money(D(s['cash'])-gross-fee))
   elif c['side']=='sell':
    if qty>p['qty']:raise GameError('보유 수량보다 많이 팔 수 없습니다.')
+   if D(s['cash'])+gross<fee:raise GameError('매도 대금 및 현금으로 수수료를 충당할 수 없습니다.')
    removed=money(p['basis']) if qty==p['qty'] else money(D(p['basis'])*qty/p['qty']);p['qty']-=qty;p['basis']=str(money(D(p['basis'])-removed));s['cash']=str(money(D(s['cash'])+gross-fee));s['realized_pnl']=str(money(D(s['realized_pnl'])+gross-fee-removed))
   s['fees']=str(money(D(s['fees'])+fee));record=dict(id=uuid.uuid4().hex,request_id=rid,event_id=event_id,day=s['day'],choice=choice,title=c['title'],reason=reason,side=c['side'],symbol=c['symbol'],quantity=qty,price=c['price'],fee=str(fee),equity_before=before['equity'],mentor_acknowledgements=list(s['seen']),mentor_analysis_id=s['mentor_job']['result']['analysis_id'],created_at=now(),_before_positions=positions,_before_cash=old_cash)
-  self.sample(s);s['day']=min(self.end_day(s),s['day']+1);self.sample(s);record['equity_after']=self.account(s)['equity'];record['valuation_day']=s['day'];s['decisions'].append(record);s['phase']='complete' if s['day']==self.end_day(s) else 'outcome';s['revision']+=1
+  self.verify_trade_account(s);self.sample(s);s['day']=min(self.end_day(s),s['day']+1);self.verify_trade_account(s);self.sample(s);record['equity_after']=self.account(s)['equity'];record['valuation_day']=s['day'];s['decisions'].append(record);s['phase']='complete' if s['day']==self.end_day(s) else 'outcome';s['revision']+=1
  def advance(self,s,revision):
   if revision!=s['revision'] or s['phase'] not in ['outcome','running']:raise GameError('최신 선택 결과에서 진행해 주세요.')
   upcoming=s['event_index']+1
