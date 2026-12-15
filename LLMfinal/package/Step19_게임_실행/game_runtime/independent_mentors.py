@@ -4,7 +4,7 @@ from difflib import SequenceMatcher
 from decimal import Decimal
 from finance_grounding import prompt_instruction,prompt_extra,diagnose
 from rag_connection import digest
-from generation_quality import inspect_output
+from generation_quality import inspect_output,restore_and_verify_adapters
 from compact_context import compact_reports
 
 def question_topic(question):
@@ -76,10 +76,12 @@ def display_sections(raw,role):
  return blocks if all(b['text'] for b in blocks) else []
 
 def validate(g,messages=None):
- text=g.get('answer','').strip();issues=[]
+ if not isinstance(g,dict) or not isinstance(g.get('answer'),str):
+  return {'technical_checks_passed':False,'issues':['INVALID_GENERATION_OUTPUT'],'generation_quality':{},'semantic_correctness_verified':False}
+ text=g['answer'].strip();issues=[]
  if len(text)<20:issues.append('EMPTY_OR_TOO_SHORT')
- if not g.get('actual_local_llm_generation'):issues.append('NO_ACTUAL_GENERATION')
- if g.get('generation_limit_reached') or not (g.get('stopped_by_eos') or g.get('stopped_at_brief_boundary')):issues.append('INCOMPLETE_GENERATION')
+ if g.get('actual_local_llm_generation') is not True:issues.append('NO_ACTUAL_GENERATION')
+ if g.get('generation_limit_reached') is not False or not (g.get('stopped_by_eos') is True or (g.get('brief_answer') is True and g.get('stopped_at_brief_boundary') is True)):issues.append('INCOMPLETE_GENERATION')
  if g.get('brief_answer') and re.search(r'\d',text):issues.append('BRIEF_UNCHECKED_NUMBER')
  if g.get('brief_answer') and re.search(r'(?:매수|투자)\s*가치가?\s*(?:있습니다|없습니다)|(?:내재가치|적정가)(?:를|보다)\s*(?:초과|상회|하회)|(?:저평가|고평가)(?:입니다|되었|됐|되어)',text):issues.append('UNSUPPORTED_VALUATION')
  if g.get('debate_choice_assigned_by_game') or g.get('opposing_prefix_constrained'):issues.append('FORCED_CHOICE')
@@ -95,13 +97,23 @@ def answer_overlap(first,second):
  a,b=lines(first),lines(second)
  return any(SequenceMatcher(None,x,y,autojunk=False).ratio()>=.86 for x in a for y in b)
 
+def role_validation(g,adapter,messages=None):
+ v=validate(g,messages)
+ if isinstance(g,dict) and (g.get('independent_generation') is not True or g.get('adapters_disabled_during_generation') is not (adapter=='base')):
+  v=dict(v,technical_checks_passed=False,issues=v['issues']+['ROLE_ADAPTER_CONTRACT'])
+ return v
+
+
 def independent_status(result):
  mentors=(result or {}).get('mentors',{});issues=[]
  for role in ('buffett','shadow'):
   m=mentors.get(role) or {};g=m.get('generation') or {}
-  if not m.get('validation',{}).get('technical_checks_passed') or not m.get('raw_answer') or not validate(dict(g,answer=m.get('raw_answer','')))['technical_checks_passed']:issues.append(role+'_INVALID')
+  if (m.get('validation',{}).get('technical_checks_passed') is not True or not m.get('raw_answer')
+      or m.get('role')!=role or not isinstance(m.get('adapter'),str)
+      or not role_validation(dict(g,answer=m.get('raw_answer','')),m.get('adapter'))['technical_checks_passed']):issues.append(role+'_INVALID')
   if m.get('assigned_choice') is not None:issues.append(role+'_FORCED_CHOICE')
- if (result or {}).get('shadow_uses_generated_buffett_view'):issues.append('DEPENDENT_INPUT')
+ if (result or {}).get('shadow_uses_generated_buffett_view') is not False:issues.append('DEPENDENT_INPUT')
+ if (result or {}).get('runtime_errors'):issues.append('GENERATION_ERROR')
  return {'passed':not issues,'choices':{'buffett':None,'shadow':None},'issues':issues,'contract':'independent_completion_v3','semantic_correctness_verified':False}
 
 def analyze_independent(service,case,reason='',on_progress=None):
@@ -136,8 +148,9 @@ def analyze_independent(service,case,reason='',on_progress=None):
       opts={'brief_answer':True} if brief else {}
       limit=(128 if i==0 else 150) if brief else (256 if i==0 else 320)
       g=service.generate(messages,service.loaded[role],max_new_tokens=limit,independent=True,**opts)
-      result['actual_llm_generations']+=int(bool(g.get('actual_local_llm_generation')))
-      v=validate(g,messages);attempts.append({'raw_answer':g['answer'],'validation':v,'generation':{k:x for k,x in g.items() if k!='answer'}})
+      if not isinstance(g,dict) or not isinstance(g.get('answer'),str):raise ValueError('Invalid generation output')
+      result['actual_llm_generations']+=int(g.get('actual_local_llm_generation') is True)
+      v=role_validation(g,service.loaded[role],messages);attempts.append({'raw_answer':g['answer'],'validation':v,'generation':{k:x for k,x in g.items() if k!='answer'}})
       attempts[-1]['prompt_audit']={'user_message_sha256':digest(messages[1]),'full_messages_sha256':digest(messages),'selected_notes_sha256':(case.get('rag_delivery_audit') or {}).get('selected_notes_sha256'),'model_use_verified':False,'messages':copy.deepcopy(messages),'content_chars':sum(len(m['content']) for m in messages)}
       if case.get('finance_reference'):
        attempts[-1]['finance_diagnostic']=diagnose(g['answer'],case['finance_reference'])
@@ -156,9 +169,6 @@ def analyze_independent(service,case,reason='',on_progress=None):
     else:result['mentors'][role]=None
     publish(None)
   finally:
-   service.model.set_adapter(service.ns['SELECTED_ADAPTER_FINAL'])
-   for p in service.model.parameters():p.requires_grad_(False)
-   for name in service.loaded.values():
-    if name!='base':assert service.ns['state_equal'](service.ns['ALL_ADAPTER_STATES_FINAL'][name],service.ns['get_adapter_state7'](name))
+   restore_and_verify_adapters(service)
  result['opposition']=independent_status(result)
  return result

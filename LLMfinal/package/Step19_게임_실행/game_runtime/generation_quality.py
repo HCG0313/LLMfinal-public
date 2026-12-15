@@ -21,12 +21,35 @@ def repeat_fraction(sequence,n):
 def normalize(text):
     return re.sub(r'\s+','',text).strip('.!?。！？').casefold()
 
+def require_adapter_mode(model,layers,adapter):
+    """Check actual PEFT state, including under Python -O."""
+    if not layers:raise RuntimeError('No LoRA layers available for mode verification')
+    if adapter=='base':
+        if not all(layer.disable_adapters for layer in layers):
+            raise RuntimeError('Base mode still has an enabled adapter')
+    elif model.active_adapters!=[adapter] or any(layer.disable_adapters for layer in layers):
+        raise RuntimeError('Wrong role adapter enabled')
+
+
+def restore_and_verify_adapters(service):
+    """Restore the selected adapter and reject changes to saved adapter tensors."""
+    ns=service.ns
+    service.model.set_adapter(ns['SELECTED_ADAPTER_FINAL'])
+    for parameter in service.model.parameters():parameter.requires_grad_(False)
+    for name in set(service.loaded.values())-{'base'}:
+        if not ns['state_equal'](ns['ALL_ADAPTER_STATES_FINAL'][name],ns['get_adapter_state7'](name)):
+            raise RuntimeError('Adapter weights changed during inference: '+name)
+
+
 def inspect_output(text,g,messages=None):
     compact=normalize(text)
     char_repeat=repeat_fraction(compact,24)
     token_repeat=g.get('repeat12_fraction')
-    if not isinstance(token_repeat,(int,float)) or isinstance(token_repeat,bool) or not math.isfinite(token_repeat) or not 0<=token_repeat<=1:
-        token_repeat=None
+    invalid_repeat=token_repeat is not None and (type(token_repeat) not in (int,float) or not 0<=token_repeat<=1)
+    if invalid_repeat:token_repeat=None
+    token_count=g.get('generated_tokens',0)
+    invalid_count=type(token_count) is not int or token_count<0
+    if invalid_count:token_count=0
     phrases=list(KNOWN_INSTRUCTIONS)
     if messages:
         # Only imperative instructions, not financial facts or source summaries.
@@ -34,6 +57,7 @@ def inspect_output(text,g,messages=None):
         phrases += [s.strip() for s in re.split(r'[.!?。！？\n]+',system) if re.search(r'(?:하세요|마세요|십시오|밝히세요|쓰세요|구분하세요|설명하세요)$',s.strip())]
     matches=sorted({normalize(s) for s in phrases if len(normalize(s))>=18 and normalize(s) in compact})
     issues=[]
-    if (len(compact)>=100 and char_repeat>=CHAR_REPEAT_LIMIT) or (token_repeat is not None and g.get('generated_tokens',0)>=64 and token_repeat>=TOKEN_REPEAT_LIMIT):issues.append('REPEATED_SPAN')
+    if invalid_repeat or invalid_count:issues.append('INVALID_GENERATION_METADATA')
+    if (len(compact)>=100 and char_repeat>=CHAR_REPEAT_LIMIT) or (token_repeat is not None and token_count>=64 and token_repeat>=TOKEN_REPEAT_LIMIT):issues.append('REPEATED_SPAN')
     if matches:issues.append('INSTRUCTION_COPY')
     return {'issues':issues,'generated_token_repeat12_fraction':token_repeat,'normalized_char_repeat24_fraction':char_repeat,'instruction_match_count':len(matches),'instruction_match_sha256':[hashlib.sha256(s.encode()).hexdigest() for s in matches],'thresholds':{'token_repeat12':TOKEN_REPEAT_LIMIT,'char_repeat24':CHAR_REPEAT_LIMIT},'heuristic_only':True,'semantic_correctness_verified':False}

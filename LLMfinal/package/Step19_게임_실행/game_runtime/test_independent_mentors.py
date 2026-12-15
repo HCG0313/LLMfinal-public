@@ -19,7 +19,7 @@ class Fake:
   if self.fail and a=='latest':raise ValueError('fixture failure')
   t='저라면 보유하겠습니다. 추가 자료를 확인하겠습니다.'
   if self.repeat:t='가격과 기업가치를 반드시 구분하여 판단해야 합니다. '*3
-  return dict(answer=t,actual_local_llm_generation=True,stopped_by_eos=True,generation_limit_reached=False,debate_choice_assigned_by_game=None,opposing_prefix_constrained=False)
+  return dict(answer=t,actual_local_llm_generation=True,stopped_by_eos=True,generation_limit_reached=False,debate_choice_assigned_by_game=None,opposing_prefix_constrained=False,independent_generation=True,adapters_disabled_during_generation=a=='base')
 class Tests(unittest.TestCase):
  def test_same_conclusion(self):
   f=Fake();r=analyze_independent(f,C)
@@ -37,6 +37,33 @@ class Tests(unittest.TestCase):
    game=Game(d);s=game.create('demo');game.begin(s,'demo');e=game.event(s);s['mentor_job']={'status':'ready','result':analyze_independent(Fake(),C)}
    for role in ('buffett','shadow'):game.ack(s,e['id'],role)
    game.choose(s,e['id'],'A','','fixture-request-123');self.assertEqual(s['phase'],'outcome')
+ def test_role_metadata_mismatch_rejected(self):
+  class WrongRole(Fake):
+   def generate(self,m,a,**kw):
+    result=super().generate(m,a,**kw)
+    if a=='base':result['adapters_disabled_during_generation']=False
+    return result
+  f=WrongRole();r=analyze_independent(f,C)
+  self.assertEqual(len(f.calls),3);self.assertFalse(r['opposition']['passed'])
+  self.assertIn('ROLE_ADAPTER_CONTRACT',r['mentors']['shadow']['validation']['issues'])
+  r=analyze_independent(Fake(),C);r['mentors']['shadow']['generation']['independent_generation']=False
+  self.assertFalse(independent_status(r)['passed'])
+ def test_malformed_output_preserves_other_role(self):
+  class BadOutput(Fake):
+   def generate(self,m,a,**kw):
+    result=super().generate(m,a,**kw)
+    return None if a=='latest' else result
+  f=BadOutput();r=analyze_independent(f,C)
+  self.assertIsNone(r['mentors']['buffett']);self.assertIsNotNone(r['mentors']['shadow'])
+  self.assertFalse(r['opposition']['passed']);self.assertIn('buffett',r['runtime_errors'])
+ def test_changed_adapter_fails_inference_completion(self):
+  f=Fake();f.ns=dict(f.ns,get_adapter_state7=lambda name:{'changed':1})
+  with self.assertRaisesRegex(RuntimeError,'Adapter weights changed'):
+   analyze_independent(f,C)
+  self.assertEqual(len(f.calls),2)
+ def test_runtime_error_cannot_be_marked_ready(self):
+  r=analyze_independent(Fake(),C);r['runtime_errors']['shadow']='fixture failure'
+  self.assertFalse(independent_status(r)['passed'])
  def test_checkpoint_hash_and_lineage(self):
   h=lambda b:hashlib.sha256(b).hexdigest()
   cfg=json.dumps({'r':8,'lora_alpha':16,'target_modules':['q_proj','v_proj']}).encode();w=b'fixture only';parent='a'*64
