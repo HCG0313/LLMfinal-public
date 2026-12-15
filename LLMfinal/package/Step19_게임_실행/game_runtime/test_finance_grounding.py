@@ -5,7 +5,7 @@ from unittest.mock import patch
 from game_finance import FIN,snapshot
 from game_trends import trend_snapshot
 from game_statements import statement_snapshot
-from game_valuation import valuation_snapshot
+from game_valuation import valuation_snapshot,conditional_value
 from game_market import snapshot_market
 from finance_grounding import reference,diagnose,prompt_extra
 from independent_mentors import analyze_independent,messages_for
@@ -48,6 +48,65 @@ class FinanceGroundingTests(unittest.TestCase):
         for action in [lambda x:x['financial_trends'].update(symbol='MORW'),lambda x:x['financial_statements']['periods'][-1].update(published='2099-01-01'),lambda x:x['financial_trends']['annual'][-1]['amounts'].update(fcf='999'),lambda x:x['valuation_analysis'].update(actual_intrinsic_value='10'),lambda x:x['financial_trends']['annual'][-1]['amounts'].update(net_debt='999')]:
             q=copy.deepcopy(c);action(q)
             with self.assertRaises(ValueError):reference(q)
+    def test_canonical_date_required_across_finance_reports(self):
+        for day in ('20220301','2022-W09-2','2022-02-30',None):
+            for fn in (snapshot,statement_snapshot,trend_snapshot):
+                with self.subTest(day=day,fn=fn.__name__):
+                    with self.assertRaisesRegex(ValueError,'YYYY-MM-DD'):fn('LUMI',day)
+            with self.assertRaisesRegex(ValueError,'YYYY-MM-DD'):
+                conditional_value('LUMI',day,80,10,'.1','0','0')
+            c=reports('LUMI','2022-03-01')
+            c['market_analysis']['as_of']=day
+            with self.assertRaisesRegex(ValueError,'YYYY-MM-DD'):reference(c)
+            with self.assertRaisesRegex(ValueError,'YYYY-MM-DD'):
+                valuation_snapshot(c['market_analysis'],c['financial_statements'],c['financial_trends'])
+
+    def test_missing_duplicate_calculator_formula_rejected(self):
+        for change in (lambda x:x.pop(),lambda x:x.append(copy.deepcopy(x[0]))):
+            c=reports('LUMI','2022-03-01');change(c['financial_calculations']['calculations'])
+            with self.assertRaisesRegex(ValueError,'formula inventory'):reference(c)
+
+    def test_result_identity_and_request_hash_rejected(self):
+        for change in (lambda x:x['result'].update(status='error'),
+                       lambda x:x['result'].update(formula_id='K99'),
+                       lambda x:x['result'].update(request_id='other'),
+                       lambda x:x['request']['context'].update(entity='MORW')):
+            c=reports('LUMI','2022-03-01');change(c['financial_calculations']['calculations'][0])
+            with self.assertRaisesRegex(ValueError,'calculator contract'):reference(c)
+
+    def test_nonfinite_financial_values_rejected(self):
+        for value in ('NaN','Infinity',True):
+            for location in ('calculator','trend','statement'):
+                c=reports('LUMI','2022-03-01')
+                if location=='calculator':c['financial_calculations']['calculations'][0]['result']['results'][0]['value']=value
+                elif location=='trend':c['financial_trends']['annual'][-1]['amounts']['fcf']=value
+                else:c['financial_statements']['groups']['income']['rows'][0]['values'][-1]=value
+                with self.subTest(location=location,value=value):
+                    with self.assertRaises(ValueError):reference(c)
+
+    def test_consistent_but_wrong_calculator_and_trend_rejected(self):
+        c=reports('LUMI','2022-03-01')
+        calc=next(x for x in c['financial_calculations']['calculations'] if x['formula_id']=='K03')
+        calc['result']['results'][0]['value']='0.9'
+        a=c['financial_trends']['annual'][-1]
+        a['guarded_engine_raw']['K03']='0.9';a['ratios']['gross_margin']='90.00'
+        with self.assertRaisesRegex(ValueError,'Calculator/statement mismatch'):reference(c)
+
+    def test_disclosure_history_and_missing_status_rejected(self):
+        c=reports('LUMI','2022-03-01')
+        c['financial_statements']['periods'][0]['published']='2099-01-01'
+        c['financial_trends']['annual'][0]['published']='2099-01-01'
+        with self.assertRaisesRegex(ValueError,'period mismatch'):reference(c)
+        c=reports('LUMI','2022-03-01')
+        for key in ('financial_calculations','financial_trends','financial_statements'):c[key]['status']='not_disclosed'
+        with self.assertRaisesRegex(ValueError,'undisclosed data mismatch'):reference(c)
+
+    def test_diagnostic_rejects_nonfinite_reference_value(self):
+        r=reference(reports('LUMI','2022-03-01'))
+        r['metrics']['fcf']['value']='NaN'
+        with self.assertRaisesRegex(ValueError,'Nonfinite'):
+            diagnose('FCF 68백만 가상 달러',r)
+
     def test_future_mutation(self):
         d='2022-02-17';before=reference(reports('LUMI',d));row=FIN['LUMI'][-1];old=row['cfo'];row['cfo']=999999
         try:self.assertEqual(before,reference(reports('LUMI',d)))

@@ -1,13 +1,12 @@
 """Point-in-time statements identical to the original game display; no valuation inference."""
 import hashlib,json
-from datetime import date
 from pathlib import Path
-from game_finance import FIN
+from game_finance import FIN, require_financial_date
 ROOT=Path(__file__).resolve().parent
 LAYOUT=json.loads((ROOT/'statement_layout.json').read_text())
 
 def statement_snapshot(symbol,as_of):
-    date.fromisoformat(as_of)
+    require_financial_date(as_of)
     visible=sorted((r for r in FIN.get(symbol,[]) if r['published']<=as_of),key=lambda r:r['year'])
     report={'schema':'game_statements_v1','symbol':symbol,'as_of':as_of,'synthetic':True,'money_unit':'million fictional USD','ratio_unit':'percent','status':'ok' if visible else 'not_applicable' if symbol=='WIDE' else 'not_disclosed','periods':[{'year':r['year'],'published':r['published']} for r in visible],'groups':{},'limitations':['가상 연간 자료이며 실제 기준 종목 공시가 아님','공개된 연도만 사용','유지보수 설비투자·발행주식수·미래 현금흐름 및 할인율 미제공','ROE와 기타 핵심 지표는 화면 원본 제공값이며 별도 검증값 아님']}
     for group,(label,items) in LAYOUT.items():
