@@ -69,7 +69,7 @@ python -m pip install -r requirements-gpu.txt
 python -X utf8 -B prepare_runtime.py preflight
 ```
 
-`preflight`는 NVIDIA CUDA와 NF4 연산을 작은 FP16 텐서로 확인합니다. **V10 로더는 별도로 CUDA BF16 지원을 요구**하므로, `preflight` 통과만으로 V10 실행 가능성을 보장하지 않습니다. 아래 명령에서 `True`가 나오는지도 확인하세요. 두 명령 모두 실제 모델을 로드하지 않습니다.
+`preflight`는 NVIDIA CUDA, BF16 지원 및 NF4 연산을 확인합니다. V10 실행 시에도 같은 사전 검사를 적용합니다. 실제 모델을 로드하는 검사는 아니므로 통과만으로 전체 V10 실행을 보장하지는 않습니다. BF16 지원 여부를 별도로 확인하려면 아래 명령을 사용하세요.
 
 ```bash
 python -c "import torch; print(torch.cuda.is_available() and torch.cuda.is_bf16_supported())"
@@ -106,6 +106,8 @@ python -X utf8 -B training/RUN_TRAIN.py training/inputs/STEP19_7_V5_GAME_CONTEXT
 ```bash
 python -X utf8 -B prepare_runtime.py evaluate --workspace ../../llmfinal-runtime --output ../../llmfinal-new-eval
 ```
+
+기존 V04 평가 작업 복사본도 현재 제출 패키지의 실행 매니페스트와 등록된 파일 해시가 일치해야 재사용됩니다. 불일치 시 덮어쓰지 않고 중단하며 별도 새 작업 폴더를 요구합니다. V04 평가는 기존 CUDA/NF4 요구사항을 유지하고 V10용 BF16 사전 검사와 구분합니다.
 
 `research/`는 후속 연구 자료를 선별해 담은 곳으로, 모든 과거 후보 실험을 독립 재실행하는 패키지는 아닙니다.
 

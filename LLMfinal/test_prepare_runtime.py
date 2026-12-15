@@ -3,12 +3,14 @@
 from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import io
+import sys
+from types import SimpleNamespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from prepare_runtime import Asset, assets, checked_copy, main, restore, run_evaluation
+from prepare_runtime import Asset, assets, checked_copy, gpu_preflight, main, restore, run_evaluation
 
 
 def digest(data):
@@ -52,7 +54,7 @@ class RuntimeTests(unittest.TestCase):
                 download.assert_not_called()
 
     def test_historical_evaluation_uses_isolated_home_and_runtime(self):
-        with TemporaryDirectory() as directory, patch("prepare_runtime.shutil.copytree"):
+        with TemporaryDirectory() as directory:
             home = Path(directory)
             runtime = home / "v07-game" / "game_runtime"
             output = home / "new-evaluation"
@@ -63,6 +65,51 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(args.kwargs["env"]["USERPROFILE"], str(home))
             self.assertEqual(args.kwargs["cwd"], runtime.parent)
             self.assertEqual(args.args[0][-4:], ["--runtime", str(runtime), "--output", str(output)])
+            self.assertTrue((runtime / "SCHOOL_GAME.py").is_file())
+
+    def test_historical_evaluation_rejects_changed_runtime(self):
+        with TemporaryDirectory() as directory:
+            home = Path(directory)
+            output = home / "new-evaluation"
+            with patch("prepare_runtime.subprocess.call", return_value=0) as run:
+                self.assertEqual(run_evaluation(home, output), 0)
+                target = home / "v07-game" / "game_runtime" / "SCHOOL_GAME.py"
+                target.write_bytes(b"stale")
+                run.reset_mock()
+                with self.assertRaisesRegex(ValueError, "source files differ"):
+                    run_evaluation(home, output)
+                run.assert_not_called()
+                self.assertEqual(target.read_bytes(), b"stale")
+                self.assertFalse(output.exists())
+
+    def test_historical_evaluation_rejects_changed_manifest(self):
+        with TemporaryDirectory() as directory:
+            home = Path(directory)
+            output = home / "new-evaluation"
+            with patch("prepare_runtime.subprocess.call", return_value=0) as run:
+                self.assertEqual(run_evaluation(home, output), 0)
+                manifest = home / "v07-game" / "MANIFEST.json"
+                manifest.write_bytes(b"{}")
+                run.reset_mock()
+                with self.assertRaisesRegex(ValueError, "different revision"):
+                    run_evaluation(home, output)
+                run.assert_not_called()
+                self.assertEqual(manifest.read_bytes(), b"{}")
+
+    def test_v10_preflight_rejects_cuda_without_bf16(self):
+        fake = SimpleNamespace(cuda=SimpleNamespace(
+            is_available=lambda: True, is_bf16_supported=lambda: False))
+        with (patch.dict(sys.modules, {"torch": fake}),
+              patch("prepare_runtime.importlib.import_module") as imports,
+              redirect_stderr(io.StringIO()) as err):
+            self.assertFalse(gpu_preflight(require_bf16=True))
+            self.assertIn("BF16", err.getvalue())
+            imports.assert_not_called()
+
+    def test_default_preflight_requires_bf16(self):
+        with patch("prepare_runtime.gpu_preflight", return_value=True) as preflight:
+            self.assertEqual(main(["preflight"]), 0)
+            preflight.assert_called_once_with(require_bf16=True)
 
     def test_default_actions_route_to_v10(self):
         with TemporaryDirectory() as directory, patch("prepare_v10_preview.run_preview", return_value=0) as preview:

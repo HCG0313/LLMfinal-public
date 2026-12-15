@@ -1,14 +1,12 @@
 """Prepare or launch a separate V10 research game without touching V07."""
 
 import argparse
-import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
-from prepare_runtime import ROOT, STAGE, digest, gpu_preflight, restore
+from prepare_runtime import ROOT, STAGE, gpu_preflight, prepare_verified_stage, restore
 
 
 sys.path.insert(0, str(STAGE / "game_runtime"))
@@ -16,19 +14,7 @@ from v10_preview import V10_ARM, V10_PORT, extract_adapter, validate_adapter
 
 
 def prepare_stage(workspace, *, check_only=False):
-    stage = workspace / "v10-preview-game"
-    manifest_path = STAGE / "MANIFEST.json"
-    manifest = json.loads(manifest_path.read_bytes())
-    if not stage.exists():
-        if check_only:
-            raise ValueError("V10 runtime is missing; run restore first")
-        shutil.copytree(STAGE, stage, ignore=shutil.ignore_patterns("__pycache__"))
-    if digest(stage / "MANIFEST.json") != digest(manifest_path):
-        raise ValueError("Preview workspace is from a different revision; use a new one")
-    if any(not (stage / path).is_file() or digest(stage / path) != expected
-           for path, expected in manifest.items()):
-        raise ValueError("Preview source files differ; use a new workspace")
-    return stage
+    return prepare_verified_stage(workspace, "v10-preview-game", label="V10", check_only=check_only)
 
 
 def launch(workspace, stage, adapter):
@@ -56,7 +42,7 @@ def run_preview(action, workspace, source_home=None, allow_download=False):
         prepare_stage(workspace)
         print("V10_PREPARE_OK: checkpoint and runtime pinned; GPU inference not run")
         return 0
-    if action == "launch" and not gpu_preflight():
+    if action == "launch" and not gpu_preflight(require_bf16=True):
         return 1
     validate_adapter(adapter)
     stage = prepare_stage(workspace, check_only=True)

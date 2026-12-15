@@ -40,6 +40,14 @@ class V10PreviewTests(unittest.TestCase):
                 run_preview("launch", self.work)
         launch.assert_not_called()
 
+    def test_launch_requires_bf16_preflight(self):
+        with (patch("prepare_v10_preview.gpu_preflight", return_value=False) as preflight,
+              patch("prepare_v10_preview.launch") as launch):
+            self.assertEqual(run_preview("launch", self.work), 1)
+            preflight.assert_called_once_with(require_bf16=True)
+            launch.assert_not_called()
+            self.assertFalse((self.work / "v10-preview-game").exists())
+
     def test_check_does_not_recreate_a_missing_runtime(self):
         extract_adapter(self.archive, self.work / "v10-epoch1-adapter")
         with self.assertRaisesRegex(ValueError, "runtime is missing"):
