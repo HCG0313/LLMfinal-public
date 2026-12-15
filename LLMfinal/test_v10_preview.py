@@ -1,5 +1,6 @@
 from pathlib import Path
 import runpy
+from types import SimpleNamespace
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -65,6 +66,68 @@ class V10PreviewTests(unittest.TestCase):
             self.assertIn("V10 Epoch 1", client.get("/api/model").json()["model"])
             self.assertEqual(client.get("/api/model").json()["status"], "loading")
             self.assertEqual(client.get("/api/model", headers={"Host": "127.0.0.1:8767"}).status_code, 403)
+
+    def test_invalid_model_request_is_rejected_before_loading(self):
+        from SCHOOL_GAME import load_gpu
+
+        for arm, adapter in (("unknown", None), (V10_ARM, None), ("step19_7", self.work)):
+            with self.subTest(arm=arm, adapter=adapter):
+                with self.assertRaisesRegex(ValueError, "explicit adapter"):
+                    load_gpu(arm, None, adapter)
+
+    def test_tokenizer_contract_rejects_invalid_ids_and_template(self):
+        from SCHOOL_GAME import verify_tokenizer
+
+        tokenizer = SimpleNamespace(eos_token_id=0, pad_token_id=151643, chat_template="invalid")
+        with self.assertRaisesRegex(RuntimeError, "special token IDs"):
+            verify_tokenizer(tokenizer)
+        tokenizer.eos_token_id = 151645
+        for template in (None, "invalid"):
+            tokenizer.chat_template = template
+            with self.assertRaisesRegex(RuntimeError, "template hash"):
+                verify_tokenizer(tokenizer)
+
+    def test_loaded_adapter_contract_rejects_wrong_tensors_and_layers(self):
+        from SCHOOL_GAME import verify_loaded_adapter
+
+        weights = {str(i): i for i in range(144)}
+        layers = [object()] * 72
+        equal = lambda a, b: a == b
+        verify_loaded_adapter(weights, dict(weights), layers, equal)
+        with self.assertRaisesRegex(RuntimeError, "Saved adapter differs"):
+            verify_loaded_adapter({}, {}, layers, equal)
+        with self.assertRaisesRegex(RuntimeError, "Saved adapter differs"):
+            verify_loaded_adapter(weights, dict(weights, extra=0), layers, equal)
+        with self.assertRaisesRegex(RuntimeError, "LoRA layers"):
+            verify_loaded_adapter(weights, weights, layers[:-1], equal)
+
+    def test_model_initialization_failure_does_not_publish_partial_service(self):
+        from SCHOOL_GAME import initialize_model_state
+
+        state = {"v5": object(), "rag": object(), "status": "old"}
+        with (patch("SCHOOL_GAME.verify_corpus", return_value={}),
+              patch("SCHOOL_GAME.ExpandedGameRAG.load", return_value=object()),
+              patch("SCHOOL_GAME.load_gpu", side_effect=RuntimeError("fixture failure")),
+              patch("SCHOOL_GAME.traceback.print_exc")):
+            initialize_model_state(state, V10_ARM, self.work)
+        self.assertTrue(state["error"])
+        self.assertIn("fixture failure", state["status"])
+        self.assertNotIn("v5", state)
+        self.assertNotIn("rag", state)
+
+    def test_model_initialization_publishes_only_complete_service(self):
+        from SCHOOL_GAME import initialize_model_state
+
+        state = {"error": True, "status": "old"}
+        rag, service = object(), object()
+        with (patch("SCHOOL_GAME.verify_corpus", return_value={}),
+              patch("SCHOOL_GAME.ExpandedGameRAG.load", return_value=rag),
+              patch("SCHOOL_GAME.load_gpu", return_value=service) as load):
+            initialize_model_state(state, V10_ARM, self.work)
+        load.assert_called_once_with(V10_ARM, rag, self.work)
+        self.assertIs(state["rag"], rag)
+        self.assertIs(state["v5"], service)
+        self.assertNotIn("error", state)
 
     def test_live_gate_rejects_fixture_or_v04(self):
         guard = runpy.run_path(str(ROOT / "research/v10-game-preview/verify_live.py"))
