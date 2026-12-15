@@ -10,6 +10,8 @@
 
 **채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** V10 Epoch 1은 별도 게임 연결 실험, V12 Epoch 1은 B13에서 새로 학습한 비교 후보입니다. 두 모델 모두 채점용 게임에 배포하지 않았습니다. [B13 후속 연구 결과](B13-RESEARCH-20261215.md) · [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
 
+**게임 업그레이드:** [V10 Epoch 1 기본 실행 브랜치](https://github.com/HCG0313/LLMfinal-public/tree/game/v10-epoch1)에서는 가치 중심 멘토가 V10으로 시작합니다. 채점용 폴더나 세이브와 분리되며, 학교 GPU에서의 새 통합 시연은 검증 전입니다.
+
 ## 수업 제출 자료
 
 채점 자료는 기본 브랜치 `main` 최상위의 **`LLMfinal/`**에 있습니다. 로그인 없이 열 수 있습니다.
