@@ -94,8 +94,28 @@ def load_continued_adapter(archive,adapter):
  print('STEP18-6 CHECKPOINT VERIFIED:',pin['archive_sha256'],flush=True)
  return adapter
 
+def validate_model_request(arm,v10_adapter):
+ if arm not in ('step19_7',V10_ARM) or (arm==V10_ARM)!=(v10_adapter is not None):
+  raise ValueError('V10 preview requires an explicit adapter; V07 does not accept one')
+
+def verify_tokenizer(tokenizer):
+ if (tokenizer.eos_token_id,tokenizer.pad_token_id)!=(151645,151643):
+  raise RuntimeError('Tokenizer special token IDs differ from the pinned model')
+ template=tokenizer.chat_template
+ if not isinstance(template,str) or hashlib.sha256(template.encode()).hexdigest()!='a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8':
+  raise RuntimeError('Tokenizer chat template hash mismatch')
+
+def verify_loaded_adapter(weights,saved,layers,equal):
+ if len(weights)!=144 or not equal(weights,saved):
+  raise RuntimeError('Saved adapter differs from loaded adapter')
+ if len(layers)!=72:
+  raise RuntimeError('Unexpected number of loaded LoRA layers')
+
 def load_gpu(arm,rag,v10_adapter=None):
+ validate_model_request(arm,v10_adapter)
  import torch
+ if not torch.cuda.is_available():raise RuntimeError('CUDA unavailable')
+ if arm==V10_ARM and not torch.cuda.is_bf16_supported():raise RuntimeError('V10 preview requires CUDA BF16 support')
  from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig, GenerationConfig
  from peft import PeftModel, get_peft_model_state_dict
  from peft.tuners.lora.layer import LoraLayer
@@ -108,17 +128,12 @@ def load_gpu(arm,rag,v10_adapter=None):
  print('MODEL SOURCE PINS VERIFIED:',len(pinned_sources),flush=True)
  base=source/'base'
  if arm==V10_ARM:
-  if v10_adapter is None:raise ValueError('An explicit pinned V10 adapter is required')
   adapter=validate_adapter(v10_adapter);name=V10_NAME;compute_dtype=torch.bfloat16
-  if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():raise RuntimeError('V10 preview requires CUDA BF16 support')
- elif arm=='step19_7' and v10_adapter is None:
+ else:
   adapter=load_latest_checkpoint(Path.home()/'LLM/outputs'/PINS['step19_7']['archive'],PROJECT/'step19_7_v04_adapter',PINS)
   name='buffett_v5_step19_7_v04_light';compute_dtype=torch.float16
- else:raise ValueError('Unsupported model or adapter combination')
- if not torch.cuda.is_available():raise RuntimeError('CUDA unavailable')
  tokenizer=AutoTokenizer.from_pretrained(str(base),local_files_only=True,trust_remote_code=False)
- assert tokenizer.eos_token_id==151645 and tokenizer.pad_token_id==151643
- assert hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()=='a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8'
+ verify_tokenizer(tokenizer)
  print('GPU:',torch.cuda.get_device_name(0),'LOADING',name,flush=True)
  model=AutoModelForCausalLM.from_pretrained(str(base),local_files_only=True,trust_remote_code=False,device_map={'':0},quantization_config=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=compute_dtype))
  model=PeftModel.from_pretrained(model,str(adapter),adapter_name=name,is_trainable=False)
@@ -127,8 +142,8 @@ def load_gpu(arm,rag,v10_adapter=None):
  def state(adapter_name):return {k:v.detach().cpu().clone() for k,v in get_peft_model_state_dict(model,adapter_name=adapter_name).items()}
  def equal(a,b):return a.keys()==b.keys() and all(a[k].shape==b[k].shape and torch.equal(a[k],b[k]) for k in a)
  weights=state(name);saved=load_file(str(adapter/'adapter_model.safetensors'))
- assert len(weights)==144 and equal(weights,saved),'Saved adapter differs from loaded adapter'
- layers=[l for l in model.modules() if isinstance(l,LoraLayer) and name in l.scaling];assert len(layers)==72
+ layers=[l for l in model.modules() if isinstance(l,LoraLayer) and name in l.scaling]
+ verify_loaded_adapter(weights,saved,layers,equal)
  for l in layers:l.set_scale(name,1.0)
  def encode(messages):
   prompt=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True,enable_thinking=False)
@@ -167,9 +182,22 @@ def load_gpu(arm,rag,v10_adapter=None):
  print('MODEL READY:',service.loaded,'TENSORS:',len(weights),'ALL PARAMETERS FROZEN:',all(not p.requires_grad for p in model.parameters()),flush=True)
  return service
 
+def initialize_model_state(state,arm,v10_adapter=None):
+ """Publish a ready service only after both retrieval and model loading succeed."""
+ state.pop('v5',None);state.pop('rag',None);state.pop('error',None)
+ state['status']='모델 준비 중'
+ try:
+  print('RAG CORPUS AUDIT:',verify_corpus(),flush=True)
+  rag=ExpandedGameRAG.load()
+  service=load_gpu(arm,rag,v10_adapter)
+  state.update(rag=rag,v5=service,status='준비 완료 · Hybrid RAG 연결')
+ except Exception as exc:
+  state.pop('v5',None);state.pop('rag',None)
+  state.update(error=True,status='모델 로딩 실패: '+str(exc))
+  traceback.print_exc()
+
 def create_app(arm='step19_7',start_gpu=True,game=None,v10_adapter=None):
- if arm not in ('step19_7',V10_ARM) or (arm==V10_ARM)!=(v10_adapter is not None):
-  raise ValueError('V10 preview requires an explicit adapter; V07 does not accept one')
+ validate_model_request(arm,v10_adapter)
  port=V10_PORT if arm==V10_ARM else PORT
  hosts={f'127.0.0.1:{port}',f'localhost:{port}'}
  origins={'http://'+host for host in hosts}
@@ -179,10 +207,7 @@ def create_app(arm='step19_7',start_gpu=True,game=None,v10_adapter=None):
  @asynccontextmanager
  async def lifespan(app):
   if start_gpu:
-   def load():
-    try:print('RAG CORPUS AUDIT:',verify_corpus(),flush=True);state['rag']=ExpandedGameRAG.load();state['v5']=load_gpu(arm,state['rag'],v10_adapter);state['status']='준비 완료 · Hybrid RAG 연결'
-    except Exception as exc:state.update(error=True,status='모델 로딩 실패: '+str(exc));traceback.print_exc()
-   threading.Thread(target=load,daemon=True).start()
+   threading.Thread(target=initialize_model_state,args=(state,arm,v10_adapter),daemon=True).start()
   yield
  app=FastAPI(lifespan=lifespan,docs_url=None,redoc_url=None,openapi_url=None)
  @app.middleware('http')
