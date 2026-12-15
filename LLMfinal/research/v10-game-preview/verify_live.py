@@ -158,25 +158,141 @@ def check_evidence(result, event, finance):
             "semantic_accuracy_verified": False}
 
 
+def amount(value, *, cents=False, nonnegative=False, positive=False):
+    require(isinstance(value, (str, int, float)) and not isinstance(value, bool), "Invalid monetary type")
+    try:
+        result = Decimal(str(value))
+        require(result.is_finite() and (not nonnegative or result >= 0) and
+                (not positive or result > 0), "Invalid monetary value")
+        require(not cents or result == money(result), "Non-cent account value")
+    except ArithmeticError as exc:
+        raise RuntimeError("Invalid monetary value") from exc
+    return result
+
+
+def money(value):
+    return value.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+
+
+def check_account(state, starting_equity):
+    """Recompute all public account fields from quantities, bases and raw market closes."""
+    account = state["account"]
+    rows = account["positions"]
+    positions = {row["symbol"]: row for row in rows}
+    require(len(rows) == len(positions) and set(positions) == set(state["market"]),
+            "Position inventory mismatch")
+    values, bases, prices = {}, {}, {}
+    for symbol, row in positions.items():
+        qty = row["qty"]
+        require(type(qty) is int and qty >= 0, "Invalid position quantity")
+        basis = amount(row["basis"], cents=True, nonnegative=True)
+        require(qty != 0 or basis == 0, "Zero holding has a remaining cost basis")
+        price = amount(state["market"][symbol]["close"], positive=True)
+        value = money(price * qty)
+        require(amount(row["price"], cents=True) == money(price) and
+                amount(row["value"], cents=True) == value and
+                amount(row["unrealized_pnl"], cents=True) == value - basis,
+                "Position valuation mismatch: " + symbol)
+        require((row["average_cost"] is None if not qty else
+                 amount(row["average_cost"], cents=True) == money(basis / qty)),
+                "Average cost mismatch: " + symbol)
+        values[symbol], bases[symbol], prices[symbol] = value, basis, price
+    cash = amount(account["cash"], cents=True, nonnegative=True)
+    realized = amount(account["realized_pnl"], cents=True)
+    fees = amount(account["fees"], cents=True, nonnegative=True)
+    market = sum(values.values(), Decimal(0))
+    unrealized = market - sum(bases.values(), Decimal(0))
+    equity = cash + market
+    expected = {"market_value": market, "unrealized_pnl": unrealized, "equity": equity,
+                "total_pnl": equity - starting_equity}
+    require(all(amount(account[k], cents=True) == v for k, v in expected.items()) and
+            realized + unrealized == equity - starting_equity, "Account reconciliation failed")
+    require(fees == Decimal(len(state["decisions"])), "Cumulative fee mismatch")
+    require(state["history"][-1]["day"] == state["day"] and
+            state["history"][-1]["bars"] == state["market"], "Market snapshot mismatch")
+    require(state["equity_history"][-1]["day"] == state["day"] and
+            amount(state["equity_history"][-1]["equity"], cents=True) == equity,
+            "Equity history mismatch")
+    return positions, bases, prices
+
+
 def check_trade(before, after, choice):
     old, new = (obj["account"] for obj in (before, after))
+    require(choice in ("A", "B") and before["phase"] == "debate" and
+            after["phase"] in ("outcome", "complete") and
+            before["id"] == after["id"] and before["season_mode"] == after["season_mode"] and
+            before["event_index"] == after["event_index"] and
+            after["revision"] == before["revision"] + 1 and
+            after["day"] == min(before["day"] + 1, before["end_day"]),
+            "Trade state transition mismatch")
+    require(len(after["decisions"]) == len(before["decisions"]) + 1 and
+            after["decisions"][:-1] == before["decisions"], "Trade history was not appended exactly once")
     trade = after["decisions"][-1]
-    require(len(after["decisions"]) == len(before["decisions"]) + 1 and trade["choice"] == choice,
-            "Exactly one selected trade must be committed")
-    require(set(trade["mentor_acknowledgements"]) == {"buffett", "shadow"}, "Both acknowledgements required")
+    require(trade["choice"] == choice and trade["event_id"] == before["event"]["id"] and
+            trade["day"] == before["day"] and trade["valuation_day"] == after["day"] and
+            trade["mentor_analysis_id"] == before["mentor_job"]["result"]["analysis_id"],
+            "Trade identity mismatch")
+    require(set(before["seen"]) == {"buffett", "shadow"} and
+            sorted(trade["mentor_acknowledgements"]) == ["buffett", "shadow"],
+            "Both acknowledgements required")
     order = before["event"]["choices"][choice]
     symbol, quantity, side = (trade[k] for k in ("symbol", "quantity", "side"))
-    require((symbol, quantity, side) == (order["symbol"], order["quantity"], order["side"]),
+    require(order["available"] is True and type(quantity) is int and quantity > 0 and
+            side == ("buy" if choice == "A" else "sell") and
+            (symbol, quantity, side) == (order["symbol"], order["quantity"], order["side"]),
             "Trade differs from the selected scenario order")
+    starting_equity = Decimal("15000.00")
+    prior, old_basis, old_prices = check_account(before, starting_equity)
+    current, new_basis, new_prices = check_account(after, starting_equity)
+    require(prior.keys() == current.keys(), "Trade changed position inventory")
+    price = amount(trade["price"], positive=True)
+    fee = amount(trade["fee"], cents=True)
+    require(price == amount(order["price"], positive=True) == old_prices[symbol] and
+            fee == Decimal("1.00"), "Trade price or fee mismatch")
+    gross = money(price * quantity)
     sign = 1 if side == "buy" else -1
-    prior_qty, after_qty = [next(p["qty"] for p in x["positions"] if p["symbol"] == symbol) for x in (old, new)]
-    gross = (Decimal(trade["price"]) * quantity).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
-    cash_expected = Decimal(old["cash"]) - sign * gross - Decimal(trade["fee"])
-    require(Decimal(new["cash"]) == cash_expected and after_qty - prior_qty == sign * quantity,
-            "Cash and holdings do not reflect the trade")
-    return {"side": side, "choice": choice, "quantity": quantity,
+    prior_qty, after_qty = prior[symbol]["qty"], current[symbol]["qty"]
+    removed = Decimal(0)
+    if side == "sell":
+        require(quantity <= prior_qty, "Sale exceeds holdings")
+        removed = (old_basis[symbol] if quantity == prior_qty else
+                   money(old_basis[symbol] * quantity / prior_qty))
+    basis_expected = old_basis[symbol] + (gross + fee if side == "buy" else -removed)
+    realized_delta = gross - fee - removed if side == "sell" else Decimal(0)
+    cash_expected = amount(old["cash"]) - sign * gross - fee
+    require(amount(new["cash"]) == cash_expected and after_qty - prior_qty == sign * quantity and
+            new_basis[symbol] == basis_expected, "Cash, holdings or cost basis do not reflect the trade")
+    require(all(current[k]["qty"] == prior[k]["qty"] and new_basis[k] == old_basis[k]
+                for k in prior if k != symbol), "Untraded holding changed")
+    require(amount(new["realized_pnl"]) == amount(old["realized_pnl"]) + realized_delta and
+            amount(new["fees"]) == amount(old["fees"]) + fee, "Realized P&L or fee mismatch")
+    require(amount(trade["equity_before"]) == amount(old["equity"]) and
+            amount(trade["equity_after"]) == amount(new["equity"]), "Recorded equity mismatch")
+    # The counterfactual uses the same next-day closes with the pre-trade holdings.
+    without = amount(old["cash"]) + sum((money(new_prices[k] * prior[k]["qty"])
+                                      for k in prior), Decimal(0))
+    outcome = after["last_result"]
+    require(outcome["decision_day"] == before["day"] and outcome["valuation_day"] == after["day"] and
+            amount(outcome["no_trade_equity"]) == without and
+            amount(outcome["account_change"]) == amount(new["equity"]) - amount(old["equity"]) and
+            amount(outcome["choice_difference"]) == amount(new["equity"]) - without and
+            amount(outcome["realized_pnl"]) == amount(new["realized_pnl"]) and
+            amount(outcome["unrealized_pnl"]) == amount(new["unrealized_pnl"]),
+            "Trade outcome or no-trade counterfactual mismatch")
+    buys = sum(row["side"] == "buy" for row in after["decisions"])
+    sells = sum(row["side"] == "sell" for row in after["decisions"])
+    require(after["profile"]["buy_count"] == buys and after["profile"]["sell_count"] == sells,
+            "Choice profile count mismatch")
+    return {"side": side, "choice": choice, "symbol": symbol, "quantity": quantity,
+            "price": str(price), "gross": str(gross), "fee": str(fee),
             "cash_before": old["cash"], "cash_after": new["cash"],
-            "qty_before": prior_qty, "qty_after": after_qty}
+            "qty_before": prior_qty, "qty_after": after_qty,
+            "basis_before": str(old_basis[symbol]), "basis_after": str(new_basis[symbol]),
+            "realized_pnl_delta": str(realized_delta), "realized_pnl": new["realized_pnl"],
+            "unrealized_pnl": new["unrealized_pnl"], "equity_before": old["equity"],
+            "equity_after": new["equity"], "no_trade_equity": str(without),
+            "choice_difference": outcome["choice_difference"], "decision_day": before["day"],
+            "valuation_day": after["day"], "account_reconciled": True}
 
 
 def run(choices, wait_seconds):
