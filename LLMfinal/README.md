@@ -71,7 +71,7 @@ python -X utf8 -B verify_submission.py
 
 ## 검증 결과와 한계
 
-[실제 게임 시연 증거 및 두 멘토 원문](research/v10-game-preview/#4-기존-실제-시연-증거와-현재-검증-범위) · [현재 V10 시연에서 수집할 증거](research/v10-game-preview/#현재-v10의-새-시연에서-수집할-증거)
+[현재 CPU·Chromium 실행 증거](research/v10-game-preview/#9-최종-실행-증거와-검증-경계-step-15-8) · [과거 실제 GPU 시연 및 두 멘토 원문](research/v10-game-preview/#4-기존-실제-시연-증거와-현재-검증-범위) · [현재 V10 시연에서 수집할 증거](research/v10-game-preview/#현재-v10의-새-시연에서-수집할-증거)
 
 | 기록 | 결과 | 현재 제출본과의 관계 |
 | --- | --- | --- |
@@ -80,6 +80,7 @@ python -X utf8 -B verify_submission.py
 | [12월 15일 V04 공개 복제](docs/reproduction-audit-20261215.md) | CPU 게임·API 16/16, 앱 진입점 3/3, 복원 3/3 | V10 전환 전 점검. GPU 생성 없음 |
 | [B9-4-3 연구](research/2026-12-12/STEP_B9_4_3_SCHOOL_COMPACT_MENTOR/SUMMARY.json) | JSON 15/20 → 20/20, 구조 5/20 → 7/20 | 입력·생성 조건을 함께 변경 |
 | [B12 V10 연구](research/2026-12-14/B12/) | 판단 라벨 8/16 → 15/16, 대조쌍 2/8 → 7/8, 격리 API 기술 검사 8/8 | 실제 수치 2/7, 전체 의미 검수 및 현재 게임 GPU 통합 미완료 |
+| [현재 게임 통합 검사](https://github.com/HCG0313/LLMfinal-public/actions/runs/49540969850) | Windows 203/203, Linux 203/203 (합계 406회); Chromium 2/2 종료, 6/6 체결 | 현재 코드의 CPU·UI·API·계좌 검증, 실제 GPU 답변 미생성 |
 | [B13 V12 연구](../B13-RESEARCH-20261215.md) | 신규 합성 판단 V10·V12 각각 5/16, 수치 일치 2/7 → 1/7 | 비교 후보, 기본 게임 미적용 |
 
 [대표 문제 해결 6가지](docs/development-log.md#대표-문제-해결-사례) · [현재 버전과 검증 범위](docs/reproduce.md#모델-버전과-검증-범위) · [공개 이슈](https://github.com/HCG0313/LLMfinal-public/issues?q=is%3Aissue)

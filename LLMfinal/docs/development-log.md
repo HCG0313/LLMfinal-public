@@ -52,7 +52,19 @@
 | [#30](https://github.com/HCG0313/LLMfinal-public/pull/30) | API 작업 충돌 및 잠금 해제 | 154 / 154 |
 | [#31](https://github.com/HCG0313/LLMfinal-public/pull/31) | 가상 거래 회계 검증과 실패 시 상태 보존 | 160 / 160 |
 
-[PR #31 실제 Actions 로그](https://github.com/HCG0313/LLMfinal-public/actions/runs/49529880933)에서 CPU 320회 성공과 제출 파일 무결성 작업의 성공을 확인했습니다. [전체 회귀 검사 범위](reproduce.md#전체-cpu-회귀-검사-범위)와 이후 실행의 상태는 [Actions](https://github.com/HCG0313/LLMfinal-public/actions/workflows/submission-checks.yml)에서 확인할 수 있습니다. 현재 V10 실제 GPU 생성·의미 평가·재학습과 최신 브라우저 통합 검증은 별도입니다.
+[PR #31 실제 Actions 로그](https://github.com/HCG0313/LLMfinal-public/actions/runs/49529880933)에서 CPU 320회 성공과 제출 파일 무결성 작업의 성공을 확인했습니다. [전체 회귀 검사 범위](reproduce.md#전체-cpu-회귀-검사-범위)와 이후 실행의 상태는 [Actions](https://github.com/HCG0313/LLMfinal-public/actions/workflows/submission-checks.yml)에서 확인할 수 있습니다. 현재 V10 실제 GPU 생성·의미 평가·재학습은 별도입니다.
+
+### 2026-12-15 V10 공개 학습 감사 및 전체 게임 연결
+
+| 변경 | 확인된 실행 결과 |
+| --- | --- |
+| [#39](https://github.com/HCG0313/LLMfinal-public/pull/39) | 공개 ZIP 학습 감사, 11개 원본 핀, V09/V10 체크포인트 3개, Windows/Linux 192/192 |
+| [#40](https://github.com/HCG0313/LLMfinal-public/pull/40) | 멘토/금융/RAG 전달 계약, Windows/Linux 196/196 |
+| [#41](https://github.com/HCG0313/LLMfinal-public/pull/41) | 실제 Chromium SH17 진입 및 의견 확인·세션 복원, 오류 0 |
+| [#42](https://github.com/HCG0313/LLMfinal-public/pull/42) | Windows/Linux 200/200, 실제 Chromium 매수·매도 2/2 및 계좌 검증 |
+| [#43](https://github.com/HCG0313/LLMfinal-public/actions/runs/49540969850) | Windows 203/203, Linux 203/203 (합계 406회), 실제 Chromium ABA/BAB 2/2 완료 및 6/6 가상 체결 |
+
+[최종 실행 증거 및 검증 경계](../research/v10-game-preview/#9-최종-실행-증거와-검증-경계-step-15-8)에 실제 로그의 거래·최종 계좌 수치를 정리했습니다. Chromium 검사는 실제 게임 화면과 서버를 사용하지만 모델과 검색 인코더는 테스트용입니다. 실제 GPU 기반 V10 게임과 독립 재학습을 완료했다고 표시하지 않습니다.
 
 ## 대표 문제 해결 사례
 
