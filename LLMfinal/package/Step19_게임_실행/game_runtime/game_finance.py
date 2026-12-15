@@ -1,6 +1,7 @@
 """Use the previously validated financial engine only on disclosed synthetic statements."""
 import json,sys
 from decimal import Decimal as D
+from datetime import date as calendar_date
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'finance_runtime'))
@@ -9,7 +10,15 @@ from finance_core import TIME_ROLES
 FIN=json.loads((ROOT/'fictional_financials.json').read_text(encoding='utf-8'))
 LABELS={'K01':'계산 자본','K03':'매출총이익률','K04':'영업이익률','K07':'유동비율','K08':'연간 재고회전율','K10':'단순 FCF','K34':'이자보상배율'}
 
+def require_financial_date(value):
+ try:
+  if calendar_date.fromisoformat(value).isoformat()!=value:raise ValueError('Noncanonical date')
+ except (TypeError,ValueError) as exc:
+  raise ValueError('Financial date must be YYYY-MM-DD') from exc
+ return value
+
 def snapshot(symbol,date):
+ require_financial_date(date)
  rows=sorted((r for r in FIN.get(symbol,[]) if r['published']<=date),key=lambda r:r['year'])
  if not rows:return {'status':'not_applicable' if symbol=='WIDE' else 'not_disclosed','symbol':symbol,'as_of':date,'calculations':[]}
  r=rows[-1];y=r['year'];start=f'{y}-01-01';end=f'{y}-12-31'

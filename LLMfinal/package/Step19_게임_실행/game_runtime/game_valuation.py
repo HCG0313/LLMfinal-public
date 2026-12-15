@@ -1,8 +1,7 @@
 """Educational reverse DCF from current price; no inferred shares or forecasts."""
 from decimal import Decimal as D, localcontext, ROUND_HALF_UP
-from datetime import date
 import json
-from game_finance import handle_json, TIME_ROLES
+from game_finance import handle_json, TIME_ROLES, require_financial_date
 
 # Illustrative assumptions, NOT estimated cost of equity or company forecasts.
 SCENARIOS=(('보수 가정','0.12','0','0'),('중간 가정','0.10','0.03','0.02'),('낙관 가정','0.08','0.05','0.02'))
@@ -28,7 +27,7 @@ def factor(rate,growth,terminal_growth):
 
 def conditional_value(symbol,as_of,price,fcfe_per_share_year1,rate,growth,terminal_growth):
     """Explicit hypothetical FCFE input only, never infer it from CFO-CAPEX. No live API."""
-    date.fromisoformat(as_of)
+    require_financial_date(as_of)
     p,c=map(number,(price,fcfe_per_share_year1))
     if symbol not in ('LUMI','MORW') or p<=0 or c<=0:raise ValueError('Unsupported positive normalized common FCFE scenario')
     with localcontext() as ctx:
@@ -44,7 +43,7 @@ def conditional_value(symbol,as_of,price,fcfe_per_share_year1,rate,growth,termin
         return {'status':'hypothetical_only','value_per_share':shown(value),'conditional_margin_pct':shown(D(result['results'][0]['value'])*100),'request':request,'calculation':result,'actual_intrinsic_value':None,'actual_margin_pct':None}
 
 def valuation_snapshot(market,statements,trends):
-    symbol,as_of=market['symbol'],market['as_of'];date.fromisoformat(as_of)
+    symbol,as_of=market['symbol'],market['as_of'];require_financial_date(as_of)
     if any(x['symbol']!=symbol or x['as_of']!=as_of for x in (statements,trends)):raise ValueError('Valuation scope/date mismatch')
     p=number(market['ohlc']['close'])
     if p<=0 or market['price_unit']!='fictional_USD_per_share':raise ValueError('Invalid price basis')
