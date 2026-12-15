@@ -1,5 +1,8 @@
 from pathlib import Path
 import runpy
+import copy
+import hashlib
+import json
 from types import SimpleNamespace
 from tempfile import TemporaryDirectory
 import unittest
@@ -137,7 +140,86 @@ class V10PreviewTests(unittest.TestCase):
             guard["check_mentors"]({})
         with self.assertRaisesRegex(RuntimeError, "Wrong model"):
             guard["check_mentors"]({"actual_llm_generations": 2, "opposition": {"passed": True},
+                                    "shadow_uses_generated_buffett_view": False,
                                     "mentors": {"buffett": {"adapter": "v04"}}})
+
+    def integrated_evidence_fixture(self):
+        # Test only: real case/finance/RAG wiring, synthetic encoders and generation.
+        from SCHOOL_GAME import SchoolGame
+        from expanded_rag import ExpandedGameRAG
+        from test_game_rag import E5Stub
+        from test_expanded_rag import MultiCE
+        from test_independent_mentors import Fake
+        from independent_mentors import analyze_independent
+        from rag_connection import retrieve_for_case
+        game = SchoolGame(self.work)
+        session = game.create("demo")
+        game.begin(session, "demo")
+        event = game.event(session)
+        case, report = retrieve_for_case(ExpandedGameRAG(E5Stub(), MultiCE()), game.llm_case(session))
+        service = Fake()
+        service.model_id = "Qwen/Qwen3-4B"
+        service.loaded = {"buffett": V10_NAME, "shadow": "base"}
+        service.role_metadata = {"buffett": {"adapter_sha256": PINS["adapter_model.safetensors"]}, "shadow": {}}
+        service.ns = dict(service.ns, MODEL_REVISION7="1cfa9a7208912126459214e8b04321603b3df60c",
+                          SELECTED_ADAPTER_FINAL=V10_NAME, ALL_ADAPTER_STATES_FINAL={V10_NAME: {}})
+        original = service.generate
+        def generate(messages, adapter, **kwargs):
+            return dict(original(messages, adapter, **kwargs), brief_answer=False,
+                        prompt_sha256="a"*64, input_tokens=100, generated_tokens=20)
+        service.generate = generate
+        result = analyze_independent(service, case)
+        result.update(hybrid_rag=report, rag_context_provided=bool(report["notes"]),
+                      financial_calculations=case["financial_calculations"])
+        finance = copy.deepcopy(case["financial_calculations"])
+        for key in ("financial_statements", "financial_trends", "valuation_analysis"):
+            finance[key] = copy.deepcopy(case[key])
+        guard = runpy.run_path(str(ROOT / "research/v10-game-preview/verify_live.py"))
+        return guard, result, event, finance
+
+    def test_live_evidence_contract_on_real_case_with_stub_generation(self):
+        guard, result, event, finance = self.integrated_evidence_fixture()
+        checked = guard["check_mentors"](result)
+        self.assertEqual(set(checked), {"buffett", "shadow"})
+        self.assertEqual(checked["buffett"]["answer_sha256"],
+                         hashlib.sha256(result["mentors"]["buffett"]["raw_answer"].encode()).hexdigest())
+        evidence = guard["check_evidence"](result, event, finance)
+        self.assertEqual(evidence["rag_note_ids"], result["rag_delivery_audit"]["selected_note_ids"])
+        self.assertFalse(evidence["semantic_accuracy_verified"])
+
+    def test_live_gate_rejects_role_and_attempt_tampering(self):
+        guard, result, event, finance = self.integrated_evidence_fixture()
+        for change in (
+            lambda x: x["mentors"]["shadow"]["generation"].update(adapters_disabled_during_generation=False),
+            lambda x: x["mentors"]["buffett"].update(raw_answer="changed answer"),
+            lambda x: x.update(actual_llm_generations=3),
+            lambda x: x.update(model_revision="different"),
+            lambda x: x.update(prewritten_answer_substitution=True),
+        ):
+            altered = copy.deepcopy(result)
+            change(altered)
+            with self.assertRaises(RuntimeError):
+                guard["check_mentors"](altered)
+
+    def test_live_evidence_rejects_rag_and_prompt_tampering(self):
+        guard, result, event, finance = self.integrated_evidence_fixture()
+        for change in (
+            lambda x: x["rag_delivery_audit"].update(report_sha256="changed"),
+            lambda x: x["rag_delivery_audit"].update(selected_notes_sha256="changed"),
+            lambda x: x["mentors"]["shadow"]["generation_attempts"][0]["prompt_audit"].update(user_message_sha256="changed"),
+            lambda x: x["finance_reference"].update(as_of="2099-01-01"),
+            lambda x: x.update(case_id="SH99"),
+        ):
+            altered = copy.deepcopy(result)
+            change(altered)
+            with self.assertRaises(RuntimeError):
+                guard["check_evidence"](altered, event, finance)
+
+    def test_live_evidence_rejects_finance_snapshot_mismatch(self):
+        guard, result, event, finance = self.integrated_evidence_fixture()
+        finance["financial_trends"]["as_of"] = "2099-01-01"
+        with self.assertRaisesRegex(RuntimeError, "Finance API snapshot"):
+            guard["check_evidence"](result, event, finance)
 
     def test_live_ledger_check_accepts_an_engine_demo_trade(self):
         from investment_game import Game
