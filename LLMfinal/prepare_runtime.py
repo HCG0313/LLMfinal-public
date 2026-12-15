@@ -114,12 +114,14 @@ def smoke():
                                cwd=stage / "game_runtime")
 
 
-def gpu_preflight():
+def gpu_preflight(*, require_bf16=False):
     try:
         import torch
 
         if not torch.cuda.is_available():
             raise RuntimeError(f"CUDA unavailable in torch {torch.__version__}; check the GPU, driver and CUDA wheel")
+        if require_bf16 and not torch.cuda.is_bf16_supported():
+            raise RuntimeError("CUDA BF16 support is required for V10; use a compatible GPU and PyTorch build")
         for name in ("fastapi", "uvicorn", "transformers", "peft", "accelerate", "sentencepiece", "numpy"):
             importlib.import_module(name)
         import bitsandbytes as bnb
@@ -131,14 +133,37 @@ def gpu_preflight():
     except (ImportError, RuntimeError, OSError, AttributeError, ValueError) as exc:
         print(f"GPU preflight failed: {exc}", file=sys.stderr)
         return False
-    print(f"GPU preflight OK: {torch.cuda.get_device_name(0)}, torch {torch.__version__}, NF4", flush=True)
+    precision = ", BF16 supported" if require_bf16 else ""
+    print(f"GPU preflight OK: {torch.cuda.get_device_name(0)}, torch {torch.__version__}, NF4{precision}", flush=True)
     return True
 
 
-def run_evaluation(workspace, output):
-    stage = workspace / "v07-game"
+def prepare_verified_stage(workspace, directory, *, label, check_only=False):
+    """Copy a runtime once; reject stale or redirected manifest members before reuse."""
+    stage = workspace / directory
+    manifest_path = STAGE / "MANIFEST.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    if stage.is_symlink() or (stage.exists() and not stage.is_dir()):
+        raise ValueError(f"{label} runtime path is not a regular directory")
     if not stage.exists():
+        if check_only:
+            raise ValueError(f"{label} runtime is missing; run restore first")
         shutil.copytree(STAGE, stage, ignore=shutil.ignore_patterns("__pycache__"))
+    stage_root = stage.resolve()
+    stage_manifest = stage / "MANIFEST.json"
+    if (stage_manifest.is_symlink() or not stage_manifest.is_file()
+            or digest(stage_manifest) != digest(manifest_path)):
+        raise ValueError(f"{label} workspace is from a different revision; use a new one")
+    for name, expected in manifest.items():
+        member = stage / name
+        if (not member.resolve().is_relative_to(stage_root) or member.is_symlink()
+                or not member.is_file() or digest(member) != expected):
+            raise ValueError(f"{label} source files differ; use a new workspace: {name}")
+    return stage
+
+
+def run_evaluation(workspace, output):
+    stage = prepare_verified_stage(workspace, "v07-game", label="V04 evaluation")
     runtime = stage / "game_runtime"
     evaluation = next((ROOT / "package").glob("*/run_comparison.py"))
     args = [str(evaluation), "--runtime", str(runtime), "--output", str(output)]
@@ -159,7 +184,7 @@ def main(argv=None):
     if (args.action == "evaluate") != bool(args.output):
         parser.error("--output is required for evaluate and only applies to evaluate")
     if args.action == "preflight":
-        return 0 if gpu_preflight() else 1
+        return 0 if gpu_preflight(require_bf16=True) else 1
     if args.action == "smoke":
         print("CPU game/API smoke: simulated mentor answers; no LLM generation.", flush=True)
         return smoke()
@@ -186,7 +211,10 @@ def main(argv=None):
         return 1
     if not restore(workspace, None, False, True):
         return 1
-    return run_evaluation(workspace, output)
+    try:
+        return run_evaluation(workspace, output)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"V04 evaluation runtime: {exc}\n")
 
 
 if __name__ == "__main__":
