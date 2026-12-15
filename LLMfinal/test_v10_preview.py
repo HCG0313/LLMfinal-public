@@ -298,5 +298,75 @@ class V10PreviewTests(unittest.TestCase):
                 guard["check_trade"](before, modified, "A")
 
 
+    def completed_demo_fixture(self, choices):
+        from investment_game import Game
+        from test_investment_game import opposed_fixture
+
+        guard = runpy.run_path(str(ROOT / "research/v10-game-preview/verify_live.py"))
+        game = Game(self.work)
+        state = game.create("demo")
+        game.begin(state, "demo")
+        initial = copy.deepcopy(game.public(state))
+        transitions = []
+        for index, choice in enumerate(choices):
+            eid = game.event(state)["id"]
+            state["mentor_job"] = {"status": "ready", "result": opposed_fixture()}
+            for role in ("buffett", "shadow"):
+                game.ack(state, eid, role)
+            before = copy.deepcopy(game.public(state))
+            game.choose(state, eid, choice, "", "three-case-request-" + str(index))
+            after = copy.deepcopy(game.public(state))
+            guard["check_trade"](before, after, choice)
+            if index < 2:
+                game.advance(state, state["revision"])
+                following = copy.deepcopy(game.public(state))
+                guard["check_advance"](after, following, index + 1)
+                transitions.append((after, following, index + 1))
+        return guard, initial, after, transitions
+
+    def test_all_eight_demo_paths_reconcile_final_summary(self):
+        from itertools import product
+        for path in product("AB", repeat=3):
+            choices = "".join(path)
+            with self.subTest(choices=choices):
+                guard, initial, final, _ = self.completed_demo_fixture(choices)
+                report = guard["check_completion"](initial, final, choices)
+                self.assertTrue(report["summary_reconciled"])
+                self.assertEqual(report["fees"], "3.00")
+
+    def test_demo_advance_rejects_reset_or_valuation_tampering(self):
+        guard, _, _, transitions = self.completed_demo_fixture("ABA")
+        before, after, index = transitions[-1]
+        for change in (
+            lambda x: x.update(seen=["buffett"]),
+            lambda x: x["mentor_job"].update(status="ready"),
+            lambda x: x["account"].update(cash="1.00"),
+            lambda x: x["equity_history"][-2].update(equity="1.00"),
+            lambda x: x["history"][0].update(day=99),
+            lambda x: x["decisions"][0].update(reason="changed"),
+        ):
+            modified = copy.deepcopy(after)
+            change(modified)
+            with self.assertRaises(RuntimeError):
+                guard["check_advance"](before, modified, index)
+
+    def test_demo_completion_rejects_summary_or_decision_tampering(self):
+        guard, initial, final, _ = self.completed_demo_fixture("BAB")
+        for change in (
+            lambda x: x["summary"].update(no_trade_equity="1.00"),
+            lambda x: x["summary"].update(choice_effect="1.00"),
+            lambda x: x["summary"].update(market_only_change="1.00"),
+            lambda x: x["summary"].update(total_return_pct=99),
+            lambda x: x["summary"].update(buy_count=3),
+            lambda x: x["summary"]["positions_changes"][0].update(quantity_change=99),
+            lambda x: x["decisions"][1].update(event_id="SH17"),
+            lambda x: x["decisions"][2].update(request_id=x["decisions"][0]["request_id"]),
+        ):
+            modified = copy.deepcopy(final)
+            change(modified)
+            with self.assertRaises(RuntimeError):
+                guard["check_completion"](initial, modified, "BAB")
+
+
 if __name__ == "__main__":
     unittest.main()

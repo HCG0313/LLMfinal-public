@@ -66,10 +66,8 @@ class FixtureService(Fake):
         return result
 
 
-def exercise(page, service, choice):
+def exercise(page, service, choices):
     calls_before = len(service.calls)
-    service.shadow_started.clear()
-    service.release_shadow.clear()
     errors, asset_errors = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda response: asset_errors.append(response.url)
@@ -98,102 +96,156 @@ def exercise(page, service, choice):
         require(r.ok, "session read failed")
         return r.json()
 
-    state = snapshot()
-    initial = state["account"]
-    ids = {"session_id": sid, "event_id": "SH17"}
-    trade = dict(ids, choice=choice, request_id=uuid4().hex)
-    ack = lambda role: dialog.locator('[data-ack="' + role + '"]')
-    option = dialog.locator('input[name="choice"][value="' + choice + '"]')
-    commit = dialog.locator("#commit")
-    expect(ack("buffett")).to_be_disabled()
-    expect(ack("shadow")).to_be_disabled()
-    expect(option).to_be_disabled()
-    expect(commit).to_be_disabled()
-    require(post("choose", trade).status == 400, "trade accepted before generation")
+    starting = snapshot()
+    cases, advances, requests = [], [], []
+    for index, (eid, choice) in enumerate(zip(GUARD["CASES"], choices)):
+        service.shadow_started.clear()
+        service.release_shadow.clear()
+        state = snapshot()
+        require(state["event"]["id"] == eid and state["day"] == GUARD["CASE_DAYS"][index] and
+                state["seen"] == [] and state["mentor_job"]["status"] == "not_requested", "event not reset")
+        initial = state["account"]
+        ids = {"session_id": sid, "event_id": eid}
+        trade = dict(ids, choice=choice, request_id=uuid4().hex)
+        ack = lambda role: dialog.locator('[data-ack="' + role + '"]')
+        option = dialog.locator('input[name="choice"][value="' + choice + '"]')
+        commit = dialog.locator("#commit")
+        expect(ack("buffett")).to_be_disabled()
+        expect(ack("shadow")).to_be_disabled()
+        expect(option).to_be_disabled()
+        expect(commit).to_be_disabled()
+        require(post("choose", trade).status == 400, "trade accepted before generation")
 
-    dialog.locator("[data-generate]").click()
-    require(service.shadow_started.wait(15), "fixture did not reach shadow")
-    expect(dialog.locator("[data-generate]")).to_be_disabled()
-    expect(ack("buffett")).to_be_disabled()
-    expect(ack("shadow")).to_be_disabled()
-    expect(commit).to_be_disabled()
-    running = snapshot()
-    require(running["mentor_job"]["status"] == "running" and running["account"] == initial,
-            "running job or account state mismatch")
-    service.release_shadow.set()
-    expect(ack("buffett")).to_be_enabled(timeout=20000)
-    expect(ack("shadow")).to_be_enabled(timeout=20000)
-    ready = snapshot()
-    require(ready["mentor_job"]["status"] == "ready" and ready["account"] == initial,
-            "ready job or account state mismatch")
-    result = ready["mentor_job"]["result"]
-    finance = api.get(ORIGIN + "/api/duel/financials/" + sid)
-    require(finance.ok, "finance read failed")
-    GUARD["check_mentors"](result)
-    evidence = GUARD["check_evidence"](result, ready["event"], finance.json())
-    for role, selector in (("buffett", ".stage-left"), ("shadow", ".stage-right")):
-        expect(dialog.locator(selector + " .argument")).to_contain_text(result["mentors"][role]["raw_answer"])
-    expect(dialog.get_by_text("검색 참고 자료 및 재무 입력", exact=True)).to_have_count(2)
-    expect(option).to_be_disabled()
-    ack("buffett").click()
-    expect(ack("buffett")).to_have_text("의견 확인 완료")
-    expect(option).to_be_disabled()
-    require(snapshot()["seen"] == ["buffett"] and post("choose", trade).status == 400,
-            "one acknowledgement did not preserve trade gate")
-    ack("shadow").click()
-    expect(option).to_be_enabled()
-    expect(commit).to_be_disabled()
-    require(set(snapshot()["seen"]) == {"buffett", "shadow"}, "second acknowledgement missing")
+        dialog.locator("[data-generate]").click()
+        require(service.shadow_started.wait(15), "fixture did not reach shadow")
+        expect(dialog.locator("[data-generate]")).to_be_disabled()
+        expect(ack("buffett")).to_be_disabled()
+        expect(ack("shadow")).to_be_disabled()
+        expect(commit).to_be_disabled()
+        running = snapshot()
+        require(running["mentor_job"]["status"] == "running" and running["account"] == initial,
+                "running job or account state mismatch")
+        service.release_shadow.set()
+        expect(ack("buffett")).to_be_enabled(timeout=20000)
+        expect(ack("shadow")).to_be_enabled(timeout=20000)
+        ready = snapshot()
+        require(ready["mentor_job"]["status"] == "ready" and ready["account"] == initial,
+                "ready job or account state mismatch")
+        result = ready["mentor_job"]["result"]
+        finance = api.get(ORIGIN + "/api/duel/financials/" + sid)
+        require(finance.ok, "finance read failed")
+        mentors = GUARD["check_mentors"](result)
+        evidence = GUARD["check_evidence"](result, ready["event"], finance.json())
+        for role, selector in (("buffett", ".stage-left"), ("shadow", ".stage-right")):
+            expect(dialog.locator(selector + " .argument")).to_contain_text(result["mentors"][role]["raw_answer"])
+        expect(dialog.get_by_text("검색 참고 자료 및 재무 입력", exact=True)).to_have_count(2)
+        expect(option).to_be_disabled()
+        ack("buffett").click()
+        expect(ack("buffett")).to_have_text("의견 확인 완료")
+        expect(option).to_be_disabled()
+        require(snapshot()["seen"] == ["buffett"] and post("choose", trade).status == 400,
+                "one acknowledgement did not preserve trade gate")
+        ack("shadow").click()
+        expect(option).to_be_enabled()
+        expect(commit).to_be_disabled()
+        require(set(snapshot()["seen"]) == {"buffett", "shadow"}, "second acknowledgement missing")
 
-    # Reload through the actual browser; restore the saved demo and retain acknowledgements.
-    page.reload(wait_until="domcontentloaded")
-    expect(dialog).to_be_visible(timeout=20000)
-    expect(dialog).to_have_attribute("data-event-id", "SH17")
-    expect(ack("buffett")).to_have_text("의견 확인 완료")
-    expect(ack("shadow")).to_have_text("의견 확인 완료")
-    expect(option).to_be_enabled()
-    expect(commit).to_be_disabled()
-    option.check()
-    expect(commit).to_be_enabled()
-    restored = snapshot()
-    require(restored["id"] == sid and restored["account"] == initial and restored["decisions"] == [],
-            "reloading or selecting modified the ledger")
-    # Capture the actual request emitted by the browser's commit button.
-    with page.expect_response(lambda res: res.url == ORIGIN + "/api/duel/choose" and
-                              res.request.method == "POST") as submitted:
-        commit.click()
-    response = submitted.value
-    require(response.ok, "browser trade failed")
-    request = response.request.post_data_json
-    require(request["choice"] == choice and request["session_id"] == sid and
-            request["event_id"] == "SH17", "browser sent a different choice")
-    after = response.json()
-    reconciliation = GUARD["check_trade"](restored, after, choice)
-    require(after["decisions"][-1]["request_id"] == request["request_id"], "request ID mismatch")
-    expect(dialog).not_to_be_visible(timeout=20000)
-    expect(page.locator(".journal-row")).to_have_count(1)
-    expect(page.locator(".journal-row strong")).to_contain_text(choice + " ·")
-    expect(page.locator(".outcome")).to_contain_text(str(reconciliation["quantity"]) + "주")
-    for key in ("cash", "equity"):
-        shown = "$" + format(GUARD["amount"](after["account"][key]), ",.2f")
-        expect(page.locator(".account-totals")).to_contain_text(shown)
-    require(snapshot() == after, "stored trade differs from browser response")
-    duplicate = post("choose", request)
-    require(duplicate.ok and duplicate.json() == after, "duplicate request changed state")
-    conflict = post("choose", dict(request, choice="B" if choice == "A" else "A"))
-    require(conflict.status == 409 and snapshot() == after, "conflicting request changed state")
-    page.reload(wait_until="domcontentloaded")
-    expect(page.locator(".journal-row")).to_have_count(1, timeout=20000)
-    require(snapshot() == after, "committed trade not preserved on reload")
-    require(len(service.calls) - calls_before == 2, "unexpected generation retry")
+        # Reload through the actual browser; restore the saved demo and retain acknowledgements.
+        page.reload(wait_until="domcontentloaded")
+        expect(dialog).to_be_visible(timeout=20000)
+        expect(dialog).to_have_attribute("data-event-id", eid)
+        expect(ack("buffett")).to_have_text("의견 확인 완료")
+        expect(ack("shadow")).to_have_text("의견 확인 완료")
+        expect(option).to_be_enabled()
+        expect(commit).to_be_disabled()
+        option.check()
+        expect(commit).to_be_enabled()
+        restored = snapshot()
+        require(restored["id"] == sid and restored["account"] == initial and restored["decisions"] == state["decisions"],
+                "reloading or selecting modified the ledger")
+        # Capture the actual request emitted by the browser's commit button.
+        with page.expect_response(lambda res: res.url == ORIGIN + "/api/duel/choose" and
+                                  res.request.method == "POST") as submitted:
+            commit.click()
+        response = submitted.value
+        require(response.ok, "browser trade failed")
+        request = response.request.post_data_json
+        require(request["choice"] == choice and request["session_id"] == sid and
+                request["event_id"] == eid, "browser sent a different choice")
+        after = response.json()
+        reconciliation = GUARD["check_trade"](restored, after, choice)
+        require(after["decisions"][-1]["request_id"] == request["request_id"], "request ID mismatch")
+        expect(dialog).not_to_be_visible(timeout=20000)
+        expect(page.locator(".journal-row")).to_have_count(index + 1)
+        expect(page.locator(".journal-row strong").last).to_contain_text(choice + " ·")
+        expect(page.locator(".outcome")).to_contain_text(str(reconciliation["quantity"]) + "주")
+        for key in ("cash", "equity"):
+            shown = "$" + format(GUARD["amount"](after["account"][key]), ",.2f")
+            expect(page.locator(".account-totals")).to_contain_text(shown)
+        require(snapshot() == after, "stored trade differs from browser response")
+        duplicate = post("choose", request)
+        require(duplicate.ok and duplicate.json() == after, "duplicate request changed state")
+        conflict = post("choose", dict(request, choice="B" if choice == "A" else "A"))
+        require(conflict.status == 409 and snapshot() == after, "conflicting request changed state")
+        page.reload(wait_until="domcontentloaded")
+        expect(page.locator(".journal-row")).to_have_count(index + 1, timeout=20000)
+        require(snapshot() == after, "committed trade not preserved on reload")
+        cases.append({"case": eid, "choice": choice, "outputs": mentors, "evidence": evidence,
+                      "trade": reconciliation, "idempotent_replay": True,
+                      "conflicting_request_rejected": True, "committed_trade_preserved_on_reload": True})
+        requests.append(request)
+        if index < len(choices) - 1:
+            require(after["phase"] == "outcome" and after["summary"] is None, "premature completion")
+            with page.expect_response(lambda res: res.url == ORIGIN + "/api/duel/advance" and
+                                      res.request.method == "POST") as progressed:
+                page.locator("#step").click()
+            advancement = progressed.value
+            require(advancement.ok, "browser advance failed")
+            following = advancement.json()
+            advances.append(GUARD["check_advance"](after, following, index + 1))
+            expect(dialog).to_be_visible(timeout=20000)
+            expect(dialog).to_have_attribute("data-event-id", GUARD["CASES"][index + 1])
+            require(snapshot() == following, "advance persistence mismatch")
+            stale = post("advance", {"session_id": sid, "revision": after["revision"]})
+            require(stale.status == 409 and snapshot() == following, "stale advance changed state")
+    final = snapshot()
+    completion = GUARD["check_completion"](starting, final, choices)
+    require(len({row["request_id"] for row in requests}) == 3, "browser reused a trade ID")
+    summary = page.locator("#season-summary")
+    expect(summary).to_be_visible(timeout=20000)
+    expect(summary.locator(".summary-subtitle")).to_contain_text("3번의 선택")
+    for key in ("initial_equity", "final_equity", "no_trade_equity", "initial_cash", "final_cash", "fees"):
+        shown = "$" + format(GUARD["amount"](completion[key]), ",.2f")
+        expect(summary).to_contain_text(shown)
+    for key in ("total_pnl", "choice_effect", "realized_pnl", "unrealized_pnl"):
+        value = GUARD["amount"](completion[key])
+        shown = ("+" if value >= 0 else "-") + "$" + format(abs(value), ",.2f")
+        expect(summary).to_contain_text(shown)
+    expect(summary.locator(".summary-profile")).to_contain_text(completion["label"])
+    expect(summary.locator(".summary-profile")).to_contain_text(
+        f'매수 {completion["buy_count"]}회 · 매도 {completion["sell_count"]}회')
+    expect(summary.locator("tbody tr")).to_have_count(len(final["summary"]["positions_changes"]))
+    for row in final["summary"]["positions_changes"]:
+        cells = summary.locator("tbody tr").filter(has_text=row["name"]).locator("td")
+        expect(cells).to_have_text([row["name"], f'{row["initial_qty"]}주', f'{row["final_qty"]}주',
+                                   ("+" if row["quantity_change"] > 0 else "") + f'{row["quantity_change"]}주'])
+    require(post("advance", {"session_id": sid, "revision": final["revision"]}).status == 409,
+            "advance accepted after completion")
+    for request in requests:
+        require(post("choose", request).json() == final, "historical retry changed final state")
+    require(snapshot() == final, "completed ledger changed")
+    summary.locator("#summary-close").click()
+    expect(summary).not_to_be_visible()
+    page.locator("#show-summary").click()
+    expect(summary).to_be_visible()
+    require(len(service.calls) - calls_before == 6, "unexpected fixture generation count")
     require(not errors and not asset_errors, "browser page or asset errors: " + repr(errors + asset_errors))
-    return {"status": "BROWSER_CPU_INTEGRATION_PASS", "scope": "real Chromium / HTTP; synthetic generation and encoders",
-            "case": "SH17", "choice": choice, "role_fixture_calls": len(service.calls) - calls_before,
-            "rag_status": evidence["rag_status"], "cookie_origin_checks": 2,
-            "early_trade_rejections": 2, "acknowledgements": 2, "reload_preserved_session": True,
-            "ledger_unchanged_before_commit": True, "trade": reconciliation,
-            "idempotent_replay": True, "conflicting_request_rejected": True,
-            "committed_trade_preserved_on_reload": True,
+    return {"status": "BROWSER_CPU_THREE_CASE_PASS", "scope": "real Chromium / HTTP; synthetic generation and encoders",
+            "choices": choices, "cases": cases, "advances": advances, "completion": completion,
+            "role_fixture_calls": len(service.calls) - calls_before,
+            "cookie_origin_checks": 2, "early_trade_rejections": 6, "acknowledgements": 6,
+            "stale_advance_rejections": 2, "post_completion_advance_rejected": True,
+            "historical_request_replays": 3, "summary_reopened": True,
             "page_errors": len(errors), "asset_errors": len(asset_errors),
             "gpu_inference_executed": False, "semantic_accuracy_verified": False,
             "production_approved": False}
@@ -225,16 +277,16 @@ def main():
                     browser = playwright.chromium.launch(headless=True)
                     try:
                         reports = []
-                        for choice in ("A", "B"):
-                            # Separate browser and saved session for each order direction.
+                        for choices in ("ABA", "BAB"):
+                            # Two independent complete paths; both directions at every event.
                             context = browser.new_context(viewport={"width": 1440, "height": 1000},
                                                           reduced_motion="reduce")
                             try:
-                                reports.append(exercise(context.new_page(), service, choice))
+                                reports.append(exercise(context.new_page(), service, choices))
                             finally:
                                 context.close()
-                        report = {"status": "BROWSER_CPU_TRADE_INTEGRATION_PASS",
-                                  "independent_demo_sessions": len(reports), "cases": reports,
+                        report = {"status": "BROWSER_CPU_THREE_CASE_INTEGRATION_PASS",
+                                  "independent_demo_sessions": len(reports), "sessions": reports,
                                   "gpu_inference_executed": False, "production_approved": False}
                     finally:
                         browser.close()
