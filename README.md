@@ -8,7 +8,7 @@
 
 [채점용 `LLMfinal` 폴더](LLMfinal/) · [실행 및 재현](#실행-및-재현) · [최종 발표 PPT](LLMfinal/presentation/final-presentation.pptx) · [날짜별 오류 해결](#날짜별-오류-해결)
 
-**채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** 최신 연구에서 선택한 **V10 Epoch 1**은 별도 API로 검증한 후보이며 기본 게임에 배포하지 않았습니다. [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
+**채점용 기본 실행은 V07 게임 + V04 LIGHT 가치 중심 멘토입니다.** V10 Epoch 1은 별도 게임 연결 실험, V12 Epoch 1은 B13에서 새로 학습한 비교 후보입니다. 두 모델 모두 채점용 게임에 배포하지 않았습니다. [B13 후속 연구 결과](B13-RESEARCH-20261215.md) · [데이터 목록](LLMfinal/docs/data-inventory.md) · [새 환경 재현 점검](LLMfinal/docs/reproduction-audit-20261215.md)
 
 ## 수업 제출 자료
 
@@ -20,7 +20,7 @@
 | 데이터 | [가상 사건 64개](LLMfinal/package/Step19_게임_실행/game_runtime/shareholder_v5/case_catalog.json) · [가상 재무제표](LLMfinal/package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 입력](LLMfinal/package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) · [V04 문답 48개](LLMfinal/training/TRAIN.json) · [전체 데이터 목록과 사용 단계](LLMfinal/docs/data-inventory.md) |
 | 실행·재현 | [환경별 실행 절차](LLMfinal/docs/reproduce.md) · [파일 및 저장된 평가 검증 코드](LLMfinal/verify_submission.py) |
 | 발표자료 | [최종 PPT 22장](LLMfinal/presentation/final-presentation.pptx) · 첫 장 학번을 제외한 공개본 |
-| 최신 실험 | [B12 · V10 Epoch 1](LLMfinal/research/2026-12-14/B12/) · 학습 문답 252개, 체크포인트 5개, 평가 자료와 학교 GPU 검증 보고 |
+| 후속 실험 | [B12 · V10 Epoch 1](LLMfinal/research/2026-12-14/B12/) · [B13 · V12 Epoch 1 비교](B13-RESEARCH-20261215.md) |
 
 <a href="LLMfinal/presentation/final-presentation.pptx"><img src="LLMfinal/presentation/presentation-cover.png" width="560" alt="최종 발표 표지: 투자 판단 비교를 위한 LLM 기반 멘토링 시스템"></a>
 
