@@ -67,6 +67,8 @@ jobs:
           python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements-smoke.txt
           python -m pip check
+      - name: Public V10 archived training audit (no private inputs)
+        run: python -X utf8 -B training/v10-epoch1/audit_v10_training.py --public --b12 research/2026-12-14/B12/B12_public_evidence.zip
       - name: Game and API smoke tests
         run: python -X utf8 -B prepare_runtime.py smoke
       - name: V10 checkpoint, public app and restore tests
