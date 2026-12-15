@@ -18,12 +18,15 @@ runtime/
 *.pdb
 .env
 .env.*
+# Allow a non-secret configuration template only.
+!.env.example
 local_logs/
 new_runs/
 game_runtime/base/
 local_4b/bin/
 local_4b/training/base_nf4/
 **/investment_sessions/
+**/v10_preview_sessions/
 **/sessions/
 **/profiles/
 **/contract_test_sessions/
