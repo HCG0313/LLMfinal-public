@@ -51,9 +51,9 @@ python -X utf8 -B prepare_runtime.py smoke
 python -X utf8 -B -m unittest -v test_v10_preview test_public_game test_prepare_runtime
 ```
 
-`Ran 16 tests`와 `OK`가 성공 기준입니다. 실제 게임 코드와 데이터로 API, 시연 3개 사건, 거래 처리와 결과 집계를 점검합니다. AI 답변만 테스트용으로 대체하며, GPU 추론이나 실제 답변 품질을 검증하는 테스트는 아닙니다.
+현재 smoke는 28개 테스트를 실행합니다. 모든 테스트가 실패·오류 없이 `OK`로 종료되어야 합니다. 실제 게임 코드와 데이터로 API, 시연 3개 사건, 거래 처리와 결과 집계를 점검합니다. AI 답변만 테스트용으로 대체하며, GPU 추론이나 실제 답변 품질을 검증하는 테스트는 아닙니다.
 
-추가 명령은 공개 앱 진입점, V10 체크포인트·복원·기본 실행 경로, 가상 계좌 확인을 점검합니다. 브라우저에서 JavaScript를 실행하거나 GPU 답변을 생성하는 테스트는 아닙니다. Windows에서 `py -3.12`가 없다면 설치된 64비트 Python 3.12의 실행 파일을 지정하여 같은 방식으로 가상환경을 만드세요.
+추가 명령은 25개 테스트로 공개 앱 진입점, V10 체크포인트·복원·기본 실행 경로, 모델 로딩 계약과 가상 계좌 확인을 점검합니다. 브라우저에서 JavaScript를 실행하거나 GPU 답변을 생성하는 테스트는 아닙니다. Windows에서 `py -3.12`가 없다면 설치된 64비트 Python 3.12의 실행 파일을 지정하여 같은 방식으로 가상환경을 만드세요.
 
 [제출 데이터 목록](data-inventory.md) · [2026-12-15 새 환경 점검](reproduction-audit-20261215.md)
 
@@ -118,12 +118,42 @@ python -X utf8 -B prepare_runtime.py evaluate --workspace ../../llmfinal-runtime
 | 작업 | 검증 내용 |
 | --- | --- |
 | 무결성 (Ubuntu) | Git에 등록된 Python 구문·JSON 형식, 주요 문서 12개의 로컬 링크 및 Markdown 제목 앵커, 제출 파일·저장 평가, 공개 B12 ZIP |
-| CPU (Ubuntu / Windows) | Python 3.12와 CPU PyTorch 2.6.0, 게임·API smoke, V10 체크포인트·공개 앱·복원 테스트 |
+| CPU (Ubuntu / Windows) | Python 3.12, CPU PyTorch 2.6.0, Node.js 22. 게임·API smoke, V10 및 복원, RAG, 금융 계산, 독립 생성, 과거 의견 계약, 차트·판단·V04 로더, UI 마크업 테스트 |
 
-자동 검증은 실제 GPU 생성, 브라우저 JavaScript 실행, 외부 모델 다운로드, 재학습 또는 금융 의미 채점이 아닙니다. 외부 링크와 역사 문서의 링크는 자동 검사 범위에서 제외합니다. 패키지의 기존 해시를 자동으로 수정하거나 테스트 실패를 무시하지 않습니다.
+자동 검증은 실제 GPU 생성, 실제 브라우저 화면 조작, 외부 모델 다운로드, 재학습 또는 금융 의미 채점이 아닙니다. 차트 테스트는 Node에서 브라우저용 계산 함수와 Python의 결과를 대조하고, 마크업 테스트는 Node VM에서 표시 함수를 격리 실행합니다. 외부 링크와 역사 문서의 링크는 자동 검사 범위에서 제외합니다. 패키지의 기존 해시를 자동으로 수정하거나 테스트 실패를 무시하지 않습니다.
 
 로컬에서도 저장소 최상위에서 다음 명령으로 구문·JSON·주요 링크를 검사할 수 있습니다.
 
 ```bash
 python -X utf8 -B .github/scripts/check_source.py
 ```
+
+### 전체 CPU 회귀 검사 범위
+
+현재 실행·복원 경로의 Python 테스트 모듈 19개와 JavaScript 검사 스크립트 2개를 대상으로 합니다. 보존된 연구 ZIP 내부의 스크립트 및 개별 학교 GPU 연구 실험까지 다시 실행하는 것이 아닙니다.
+
+| Python 테스트 그룹 | 운영체제별 등록 테스트 |
+| --- | ---: |
+| 게임·API smoke | 28 |
+| V10 체크포인트·공개 앱·복원 | 25 |
+| RAG 검색·정책·근거 전달 | 41 |
+| 금융 계산·재무제표·추세·가치평가·수치 진단 | 40 |
+| 독립 생성·생성 품질·압축 문맥 | 26 |
+| 과거 의견 계약(11)·차트(6)·판단(10)·V04 로더 및 표시(5) | 32 |
+| 합계 | 192 |
+
+위 수량은 실행 대상으로 등록된 테스트 메서드 수입니다. 실제 성공 여부는 해당 커밋의 Actions 로그에서 확인합니다. 과거 의견 계약 테스트의 강제 반대 선택은 보존된 이전 방식에 대한 검사이며, 현재 V10의 독립 생성은 같은 결론도 허용합니다.
+
+로컬 전체 검사에서 2절의 두 명령을 실행한 다음, Node.js 22를 PATH에서 사용할 수 있게 설치하고 같은 Python 가상환경을 사용합니다. Windows에서 가상환경을 활성화하지 않았다면 `$p = (Resolve-Path $p).Path`로 2절의 실행 파일 경로를 절대 경로로 바꾸고 아래의 각 `python`을 `& $p`로 대체합니다. `LLMfinal`에서 다음을 실행합니다.
+
+```bash
+cd package/Step19_게임_실행/game_runtime
+python -X utf8 -B -m unittest -v test_game_rag test_expanded_rag test_reviewed_rag_policy test_rag_connection
+python -X utf8 -B -m unittest -v test_game_finance test_game_statements test_game_trends test_game_valuation test_finance_grounding
+python -X utf8 -B -m unittest -v test_independent_mentors test_generation_quality test_compact_context
+python -X utf8 -B -m unittest -v test_investment_game.OpinionTests test_game_market test_game_judgment test_step198
+node test_finance_review_markup.cjs
+node test_generation_review_markup.cjs
+```
+
+Python 검사 결과는 Windows와 Linux 각각의 실행으로 집계하며, Node 스크립트 2개는 별도 결과로 표시합니다. 합성 인코더·테스트 응답·모의 체크포인트를 실제 학습 및 추론 결과로 간주하지 않습니다. 로컬 테스트는 일부 임시 세이브를 만들 수 있으므로 실제 운영 세이브가 없는 별도 검증 복제본에서 실행하는 것을 권장합니다.
