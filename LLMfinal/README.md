@@ -17,13 +17,13 @@
 | 폴더명 | `main/LLMfinal/` | 채점 대상 경로 유지 |
 | 실행 코드 | [게임 웹·API·계산·검색](package/Step19_게임_실행/game_runtime/) | 현재 V10 로더 및 게임 실행 코드 |
 | 실행 데이터 | [사건 카탈로그](package/Step19_게임_실행/game_runtime/shareholder_v5/case_catalog.json) · [가상 재무제표](package/Step19_게임_실행/game_runtime/fictional_financials.json) · [시장 자료](package/Step19_게임_실행/transfer_review_20261126/snapshot/project/data/market/) | 게임에서 사용하는 실제 파일 |
-| 학습 코드·데이터·가중치 | [V10 학습 자료 안내](training/v10-epoch1/) · [공개 연구 ZIP](research/2026-12-14/B12/B12_public_evidence.zip) | 252문답·원본 학습 코드·체크포인트 포함. 원본 재학습 선행 ZIP 일부 누락 |
+| 학습 코드·데이터·가중치 | [V10 학습 자료 안내](training/v10-epoch1/) · [공개 연구 ZIP](research/2026-12-14/B12/B12_public_evidence.zip) | 252문답·원본 학습 코드·체크포인트 포함. 소유자 백업에서 원본 선행 파일 82개 복원, 공개 원본 의존성은 남음 |
 | 평가 자료 | [V04 비교 평가](package/모델_평가/) · [B12 후속 실험](research/2026-12-14/B12/) · [B13 비교](../B13-RESEARCH-20261215.md) | 비교 조건·저장 응답·채점 자료 또는 공개 연구 요약 |
 | 발표 | [기말 발표 PPTX 22장](presentation/final-presentation.pptx) · [발표 안내](presentation/) | 학번을 제외한 기존 공개 사본. V10 후속 업데이트 미반영 |
 | 검증 | [제출 검증 스크립트](verify_submission.py) · [실행 및 재현 절차](docs/reproduce.md) | 파일 확인, CPU 테스트, 새 GPU 실행을 분리 |
 | 출처·문제 해결 | [제3자 고지](docs/THIRD_PARTY_NOTICES.txt) · [개발 이력](docs/development-log.md) | 자체 산출물과 외부 구성요소, 확인된 오류와 남은 문제 구분 |
 
-**현재 제한:** V10의 새 CUDA 환경에서 실제 두 멘토 답변부터 가상 거래까지 연결하는 통합 검증은 미완료입니다. 공개본에 없는 학습 선행 파일 때문에 V10 원본 학습 스크립트를 그대로 재실행할 수 없습니다. 상세 내용은 [학습 재현 범위](training/v10-epoch1/#학습-재현-범위)와 [연구 공개 범위](research/)를 참고하세요.
+**현재 제한:** V10의 새 CUDA 환경에서 실제 두 멘토 답변부터 가상 거래까지 연결하는 통합 검증은 미완료입니다. 소유자 백업에서 V10 원본 학습 선행 자료를 복원했으나 개인정보 경로를 포함한 원본 전체는 공개하지 않았고 GPU 재학습도 아직 수행하지 않았습니다. [원본 입력 복원 기록](training/v10-epoch1/#원본-입력-복원-2026-12-15)을 확인하세요. 상세 내용은 [학습 재현 범위](training/v10-epoch1/#학습-재현-범위)와 [연구 공개 범위](research/)를 참고하세요.
 
 ## 재현
 
@@ -42,7 +42,7 @@ python -X utf8 -B verify_submission.py
 | 1. 제출 파일·저장 점수 | 위 명령 | 패키지 137개 파일의 해시, V10·V04 자료, PPT 및 V04 6문항 점수 재계산 |
 | 2. CPU 게임·API | [Windows/Linux 설치와 테스트](docs/reproduce.md#2-cpu에서-게임과-api-재현) | 실제 게임 코드 및 가상 거래 처리, 테스트용 멘토 답변 사용 |
 | 3. CUDA 실제 V10 게임 | [환경·모델 복원·실행](docs/reproduce.md#3-실제-v10-게임-실행) · [실제 답변·거래 검증](research/v10-game-preview/) | 호환 CUDA/BF16 GPU 필요. 현재 통합 검증은 미완료 |
-| 4. 연구 원본 학습 | [V10 학습 안내](training/v10-epoch1/) · [B12 공개 ZIP 검증](research/2026-12-14/B12/#로컬에서-확인하기) | 학습 입력과 가중치 확인 가능. 선행 파일 누락으로 원본 재학습은 제한 |
+| 4. 연구 원본 학습 | [V10 학습 안내](training/v10-epoch1/) · [B12 공개 ZIP 검증](research/2026-12-14/B12/#로컬에서-확인하기) | 공개 학습 입력·가중치 확인, 소유자 원본 복원 도구 제공. 공개 독립 재학습은 제한 |
 
 ## 데이터 구성
 
