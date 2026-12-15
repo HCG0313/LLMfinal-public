@@ -104,7 +104,7 @@ flowchart TB
 
 | 무엇을 검증했나 | 결과 | 해석 범위 |
 | --- | --- | --- |
-| V07 게임·API | **CPU 테스트 16개 통과** · [단일 사건 GPU 시연 기록](LLMfinal/docs/v07-verification-20261210.json) | CPU는 테스트용 답변을 사용했습니다. GPU 기록은 전체 시즌이 아닌 한 사건의 시연입니다. |
+| 과거 V07/V04 게임·API | **CPU 테스트 16개 통과** · [단일 사건 GPU 시연 기록](LLMfinal/docs/v07-verification-20261210.json) | CPU는 테스트용 답변을 사용했습니다. GPU 기록은 전체 시즌이 아닌 한 사건의 시연입니다. |
 | [기존 V04 답변 비교](LLMfinal/package/모델_평가/) | 6문항에서 기본 **16/18점**, V04 **10/18점** | 이 평가에서는 추가학습이 답변 품질을 개선하지 못했습니다. |
 | [V10 Epoch 1 후속 실험](LLMfinal/research/2026-12-14/B12/) | V04 대비 판단 라벨 **8/16 → 15/16**, 대조 상황 쌍 **2/8 → 7/8** | 위의 6문항 평가와는 다른 실험입니다. 모델 자체 금융 수치는 **2/7**만 일치했습니다. |
 | [B12 격리 GPU 실험](LLMfinal/research/2026-12-14/B12/) | 4개 상황에서 생성한 응답 **8/8 기술 검사 통과** | 의미 정확도나 전체 게임 플레이의 검증은 아닙니다. |
@@ -113,4 +113,4 @@ flowchart TB
 
 ## 검증 근거 및 출처
 
-[실행·재현 검증 기록](LLMfinal/docs/reproduction-audit-20261213.md) · [외부 모델과 자료 출처](LLMfinal/docs/THIRD_PARTY_NOTICES.txt)
+[현재 모델과 검증 범위](LLMfinal/docs/reproduce.md#모델-버전과-검증-범위) · [12월 13일 V04 감사](LLMfinal/docs/reproduction-audit-20261213.md) · [12월 15일 V04 공개 복제 감사](LLMfinal/docs/reproduction-audit-20261215.md) · [외부 모델과 자료 출처](LLMfinal/docs/THIRD_PARTY_NOTICES.txt)
