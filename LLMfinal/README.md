@@ -9,7 +9,8 @@
 | 실행 코드 | [게임 웹·API·금융 계산·검색](package/) |
 | 실행 데이터 | [가상 사건 64개, 시장 입력, 가상 재무제표, 검색 근거](docs/data-inventory.md) |
 | 학습과 모델 | [V10 문답 252개·학습 코드·LoRA 가중치](training/v10-epoch1/) |
-| 평가와 답변 | [기존 V04 비교 원문·점수](package/모델_평가/MODEL_EVALUATION.md) · [V10 평가 결과](research/2026-12-14/B12/) · [실행 증거](research/v10-game-preview/) |
+| 초기 참고 자료 | [참고 카드 19개 원문·출처](package/Step19_게임_실행/game_runtime/shareholder_v5/evidence_cards.json): 버크셔 해서웨이 주주서한 기반 해설 14개와 Investor.gov 기반 교육 해설 5개. V10 학습 문답 252개와 별도 집계입니다. |
+| 평가와 답변 | [같은 질문의 V04·V10 답변 전문과 채점 기준](research/2026-12-14/B12/response-example.md) · [V10 전체 평가](research/2026-12-14/B12/) · [실행 증거](research/v10-game-preview/) · [과거 V04 비교](package/모델_평가/MODEL_EVALUATION.md) |
 | 발표자료 | [기말 발표 PPTX 22장](presentation/final-presentation.pptx) · [발표 안내](presentation/) |
 | 개발 이력과 출처 | [날짜별 문제 해결](docs/development-log.md) · [외부 구성요소와 자료 고지](docs/THIRD_PARTY_NOTICES.txt) |
 
